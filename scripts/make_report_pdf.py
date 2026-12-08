@@ -578,6 +578,52 @@ def main() -> None:
         )
     )
 
+    integration_path = project / "results/integration_comparison.csv"
+    integration_rows = [["Shot", "Old image", "New image", "Old loc.", "New loc."]]
+    with integration_path.open(newline="", encoding="utf-8") as stream:
+        for row in csv.DictReader(stream):
+            integration_rows.append(
+                [
+                    row["shot"],
+                    f"{100*float(row['old_image_auroc']):.2f}",
+                    f"{100*float(row['new_image_auroc']):.2f}",
+                    f"{100*float(row['old_pixel_auroc']):.2f}",
+                    f"{100*float(row['new_pixel_auroc']):.2f}",
+                ]
+            )
+    integration_table = fit_table(
+        integration_rows,
+        [0.55 * inch, 0.83 * inch, 0.83 * inch, 0.75 * inch, 0.75 * inch],
+        font_size=6.8,
+    )
+    story.append(
+        KeepTogether(
+            [
+                Paragraph(
+                    "<b>Table 2.</b> Original versus integrated Part 1 on the six "
+                    "required categories (the old RGB-only baseline was only run "
+                    "there). Image AUROC is directly comparable; localization also "
+                    "changes from the old patch grid to a 448-pixel grid.",
+                    caption,
+                ),
+                integration_table,
+                Spacer(1, 5),
+            ]
+        )
+    )
+    story.append(
+        Paragraph(
+            "The integration raises Part 1 image AUROC by 3.70-4.91 points, and the "
+            "integrated six-category mean agrees with the twelve-category run below "
+            "to within 0.2 points. Localization also rises, but that number combines "
+            "the stronger features with a more informative evaluation grid and is not "
+            "treated as a purely architectural gain. At the fixed 95th-percentile "
+            "calibration threshold, false-positive rate falls from 32.9-35.1% to "
+            "7.9-10.6%, while false-negative rate rises from 64.8-70.1% to 80.3-85.1%; "
+            "the integrated baseline trades recall for fewer false alarms.",
+            body,
+        )
+    )
     main_rows = [
         ["Method", "1-shot", "2-shot", "4-shot", "8-shot"],
         ["Image-level AUROC (%)", "", "", "", ""],
@@ -631,7 +677,7 @@ def main() -> None:
         KeepTogether(
             [
                 Paragraph(
-                    "<b>Table 3.</b> AUROC mean and standard deviation over seeds.",
+                    "<b>Table 3.</b> Metrics (%) mean and standard deviation over seeds, twelve categories.",
                     caption,
                 ),
                 main_table,
