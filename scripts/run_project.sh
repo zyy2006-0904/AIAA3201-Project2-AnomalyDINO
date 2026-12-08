@@ -6,6 +6,8 @@ PYTHON="${PYTHON:-$PROJECT_ROOT/.venv/bin/python}"
 CODE_ROOT="${CODE_ROOT:-$PROJECT_ROOT/code/AnomalyDINO}"
 DATA_ROOT="${DATA_ROOT:-$PROJECT_ROOT/data/VisA_pytorch/1cls}"
 RUN_ROOT="${RUN_ROOT:-/tmp/aiaa3201_runs}"
+SHOTS="${SHOTS:-1 2 4 8}"
+SEEDS="${SEEDS:-3}"
 
 mkdir -p "$RUN_ROOT"
 cd "$RUN_ROOT"
@@ -18,31 +20,34 @@ export DINOV2_HUB_DIR="${DINOV2_HUB_DIR:-$TORCH_HOME/hub/facebookresearch_dinov2
 "$PYTHON" "$PROJECT_ROOT/scripts/run_template_baseline.py" \
   --data-root "$DATA_ROOT" \
   --output "$RUN_ROOT/template_results" \
-  --shots 1 2 4 8 \
+  --shots $SHOTS \
   --seeds 0 1 2
 
-for variant in baseline improvement; do
-  extra=()
-  if [[ "$variant" == "improvement" ]]; then
-    extra=(--layer 9 11 --tag multilayer9-11)
-  else
-    extra=(--tag baseline)
-  fi
+run_variant() {
+  local tag="$1"
+  shift
   "$PYTHON" "$CODE_ROOT/run_anomalydino.py" \
     --dataset VisA \
     --model_name dinov2_vits14 \
     --data_root "$DATA_ROOT" \
-    --shots 1 2 4 8 \
-    --num_seeds 3 \
+    --shots $SHOTS \
+    --num_seeds "$SEEDS" \
     --preprocess agnostic \
     --resolution 448 \
     --eval_segm \
     --faiss_on_cpu \
-    "${extra[@]}"
-done
+    --tag "$tag" \
+    "$@"
+}
 
-for method_dir in dinov2_vits14_448 dinov2_vits14_448_layer9+11; do
-  for run_dir in "$RUN_ROOT/results_VisA/$method_dir"/*; do
+run_variant baseline
+run_variant multilayer9-11 --layer 9 11
+run_variant bgmask --mask_ref_images
+run_variant bgmask-multilayer --mask_ref_images --layer 9 11
+
+for method_dir in "$RUN_ROOT"/results_VisA/*/; do
+  [[ -d "$method_dir" ]] || continue
+  for run_dir in "$method_dir"*; do
     [[ -d "$run_dir" ]] || continue
     [[ "$run_dir" == *smoke* ]] && continue
     for seed in 0 1 2; do

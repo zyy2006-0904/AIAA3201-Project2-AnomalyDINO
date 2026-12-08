@@ -1,23 +1,33 @@
 \begin{table*}[t]
 \centering
 \small
-\caption{Unweighted category mean and standard deviation over seeds.
-Image AUROC is shown in the upper block and 448-pixel localization
-AUROC in the lower block.}
+\setlength{\tabcolsep}{4pt}
+\caption{Unweighted category mean and standard deviation over seeds,
+twelve VisA categories. Image AUROC is shown in the upper block,
+448-pixel localization AUROC in the middle block, and AUPRO at a
+0.30 false-positive-rate limit in the lower block.}
 \label{tab:main}
 \begin{tabular}{lcccc}
 \toprule
 Method & 1-shot & 2-shot & 4-shot & 8-shot \\
 \midrule
 \multicolumn{5}{l}{\emph{Image-level AUROC (\%)}}\\
-Template & 56.4 $\pm$ 1.1 & 57.6 $\pm$ 1.0 & 58.2 $\pm$ 3.4 & 60.7 $\pm$ 3.9 \\
-AnomalyDINO & 94.6 $\pm$ 1.0 & 95.3 $\pm$ 0.6 & 96.2 $\pm$ 0.5 & 96.6 $\pm$ 0.7 \\
-Multi-layer & 95.0 $\pm$ 0.7 & 95.7 $\pm$ 0.5 & 96.6 $\pm$ 0.6 & 97.0 $\pm$ 0.7 \\
+Template & 56.2 $\pm$ 1.5 & 57.7 $\pm$ 1.6 & 58.0 $\pm$ 3.0 & 59.8 $\pm$ 1.8 \\
+AnomalyDINO & 88.2 $\pm$ 0.4 & 90.6 $\pm$ 0.9 & 92.2 $\pm$ 0.8 & 93.0 $\pm$ 0.6 \\
+Multi-layer & 88.8 $\pm$ 0.6 & 90.9 $\pm$ 1.0 & 92.7 $\pm$ 0.9 & 93.4 $\pm$ 0.5 \\
+Background-suppressed & 87.0 $\pm$ 0.6 & 89.6 $\pm$ 1.1 & 91.7 $\pm$ 0.8 & 92.6 $\pm$ 0.7 \\
 \midrule
 \multicolumn{5}{l}{\emph{448-pixel localization AUROC (\%)}}\\
-Template & 56.9 $\pm$ 0.5 & 57.1 $\pm$ 0.8 & 57.8 $\pm$ 1.4 & 57.9 $\pm$ 0.5 \\
-AnomalyDINO & 98.1 $\pm$ 0.1 & 98.2 $\pm$ 0.1 & 98.4 $\pm$ 0.0 & 98.5 $\pm$ 0.0 \\
-Multi-layer & 98.0 $\pm$ 0.0 & 98.2 $\pm$ 0.0 & 98.3 $\pm$ 0.0 & 98.4 $\pm$ 0.0 \\
+Template & 68.8 $\pm$ 0.3 & 69.2 $\pm$ 0.6 & 69.8 $\pm$ 1.1 & 69.9 $\pm$ 0.5 \\
+AnomalyDINO & 97.8 $\pm$ 0.0 & 98.0 $\pm$ 0.1 & 98.2 $\pm$ 0.0 & 98.4 $\pm$ 0.0 \\
+Multi-layer & 97.9 $\pm$ 0.0 & 98.1 $\pm$ 0.0 & 98.3 $\pm$ 0.0 & 98.4 $\pm$ 0.0 \\
+Background-suppressed & 97.7 $\pm$ 0.0 & 98.0 $\pm$ 0.1 & 98.2 $\pm$ 0.0 & 98.3 $\pm$ 0.0 \\
+\midrule
+\multicolumn{5}{l}{\emph{AUPRO (0.30 FPR limit, \%)}}\\
+Template & 35.1 $\pm$ 0.7 & 35.2 $\pm$ 1.4 & 35.9 $\pm$ 2.0 & 35.6 $\pm$ 1.4 \\
+AnomalyDINO & 92.2 $\pm$ 0.1 & 93.0 $\pm$ 0.1 & 93.6 $\pm$ 0.0 & 94.2 $\pm$ 0.1 \\
+Multi-layer & 92.9 $\pm$ 0.0 & 93.7 $\pm$ 0.1 & 94.3 $\pm$ 0.1 & 94.8 $\pm$ 0.1 \\
+Background-suppressed & 91.7 $\pm$ 0.2 & 92.7 $\pm$ 0.1 & 93.4 $\pm$ 0.0 & 94.0 $\pm$ 0.1 \\
 \bottomrule
 \end{tabular}
 \end{table*}

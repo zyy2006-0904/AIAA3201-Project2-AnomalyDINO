@@ -15,7 +15,7 @@ from typing import Literal
 import cv2
 import numpy as np
 
-from .metrics import image_metrics, pixel_metrics
+from .metrics import aupro_metrics, image_metrics, pixel_metrics
 
 
 IMAGE_EXTENSIONS = {".png", ".jpg", ".jpeg", ".bmp", ".tif", ".tiff"}
@@ -325,6 +325,7 @@ def evaluate_class(
         "threshold": model.threshold,
         **image_metrics(scores, labels),
         **pixel_metrics(maps, masks),
+        **aupro_metrics(maps, masks),
         "mean_inference_seconds": float(np.mean(times)),
         "num_test_images": len(scores),
         "records": records,

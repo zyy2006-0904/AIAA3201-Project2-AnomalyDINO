@@ -16,6 +16,12 @@ CATEGORIES = (
     "cashew",
     "chewinggum",
     "fryum",
+    "macaroni1",
+    "macaroni2",
+    "pcb1",
+    "pcb2",
+    "pcb3",
+    "pcb4",
     "pipe_fryum",
 )
 CALIBRATION_COUNT = 20
@@ -41,6 +47,12 @@ def parse_args() -> argparse.Namespace:
         type=Path,
         default=Path.home() / "aiaa3201_project2/data/VisA_pytorch/1cls",
     )
+    parser.add_argument(
+        "--categories",
+        nargs="+",
+        default=list(CATEGORIES),
+        help="VisA categories to link (default: all twelve).",
+    )
     return parser.parse_args()
 
 
@@ -65,6 +77,7 @@ def image_name(path: Path) -> str:
 
 def main() -> None:
     args = parse_args()
+    categories = tuple(args.categories)
     args.output.mkdir(parents=True, exist_ok=True)
     counts = {
         category: {
@@ -73,7 +86,7 @@ def main() -> None:
             "test_anomaly": [],
             "masks": [],
         }
-        for category in CATEGORIES
+        for category in categories
     }
 
     with args.split_file.open(newline="", encoding="utf-8") as stream:
@@ -81,7 +94,7 @@ def main() -> None:
 
     for row in rows:
         category = row["object"]
-        if category not in CATEGORIES:
+        if category not in categories:
             continue
 
         split = row["split"]
@@ -126,7 +139,7 @@ def main() -> None:
         "source": str(args.source),
         "split_file": str(args.split_file),
         "output": str(args.output),
-        "categories": list(CATEGORIES),
+        "categories": list(categories),
         "calibration_count": CALIBRATION_COUNT,
         "calibration_policy": (
             "The first 20 lexicographically sorted training filenames per "
@@ -136,7 +149,7 @@ def main() -> None:
         "counts": {},
     }
 
-    for category in CATEGORIES:
+    for category in categories:
         for key in ("train_normal", "test_normal", "test_anomaly", "masks"):
             counts[category][key] = sorted(counts[category][key])
         train_count = len(counts[category]["train_normal"])

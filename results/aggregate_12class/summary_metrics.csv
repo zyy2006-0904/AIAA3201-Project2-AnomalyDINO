@@ -1,0 +1,81 @@
+method,method_label,shot,metric,mean,std,seed_count
+template,Template difference,1,mean_classification_au_roc,0.5616218096809682,0.01548721849355054,3
+template,Template difference,1,mean_classification_ap,0.6256598121146645,0.01989782194802964,3
+template,Template difference,1,mean_classification_f1,0.7323448500737083,0.002199697020981297,3
+template,Template difference,1,mean_segmentation_au_roc,0.6879125547555015,0.0029969012621226584,3
+template,Template difference,1,mean_au_pro,0.3514058746128865,0.007140566292716524,3
+template,Template difference,2,mean_classification_au_roc,0.5767840850751741,0.016060733161788725,3
+template,Template difference,2,mean_classification_ap,0.6419234972091038,0.006734834039873151,3
+template,Template difference,2,mean_classification_f1,0.7359708419501213,0.005229796015167814,3
+template,Template difference,2,mean_segmentation_au_roc,0.6919742549360999,0.005538662825639459,3
+template,Template difference,2,mean_au_pro,0.3521953223085299,0.014137253958926012,3
+template,Template difference,4,mean_classification_au_roc,0.5795385863586359,0.029983005423288703,3
+template,Template difference,4,mean_classification_ap,0.6334283300054353,0.018426978359961082,3
+template,Template difference,4,mean_classification_f1,0.73958694502107,0.0059019690972355035,3
+template,Template difference,4,mean_segmentation_au_roc,0.6976898158417787,0.010705621268564166,3
+template,Template difference,4,mean_au_pro,0.35864589333190483,0.019655975718629592,3
+template,Template difference,8,mean_classification_au_roc,0.5977607169050237,0.01840254468730927,3
+template,Template difference,8,mean_classification_ap,0.6486506489752232,0.008145918480534746,3
+template,Template difference,8,mean_classification_f1,0.7456978513640605,0.007130905070927947,3
+template,Template difference,8,mean_segmentation_au_roc,0.6992261804871927,0.005130551703133008,3
+template,Template difference,8,mean_au_pro,0.355987661015615,0.013780919747793292,3
+multilayer,Multi-layer AnomalyDINO,1,mean_classification_au_roc,0.8879444581958195,0.005571660056757072,3
+multilayer,Multi-layer AnomalyDINO,1,mean_classification_ap,0.8990014647502549,0.0037189983397889564,3
+multilayer,Multi-layer AnomalyDINO,1,mean_classification_f1,0.8587823149507959,0.001751878271588411,3
+multilayer,Multi-layer AnomalyDINO,1,mean_segmentation_au_roc,0.9788029983243084,0.00011669544555290297,3
+multilayer,Multi-layer AnomalyDINO,1,mean_au_pro,0.928707146203766,0.00013780182568912808,3
+multilayer,Multi-layer AnomalyDINO,2,mean_classification_au_roc,0.9088745966263293,0.009771057622389999,3
+multilayer,Multi-layer AnomalyDINO,2,mean_classification_ap,0.9154537205812633,0.00802959765879653,3
+multilayer,Multi-layer AnomalyDINO,2,mean_classification_f1,0.8754310929202455,0.004861196643732382,3
+multilayer,Multi-layer AnomalyDINO,2,mean_segmentation_au_roc,0.9808280132179288,0.0002715887892714309,3
+multilayer,Multi-layer AnomalyDINO,2,mean_au_pro,0.9366551181945327,0.0011919639854839346,3
+multilayer,Multi-layer AnomalyDINO,4,mean_classification_au_roc,0.9268847634763476,0.008879992800705751,3
+multilayer,Multi-layer AnomalyDINO,4,mean_classification_ap,0.9332245193240455,0.00787573016208627,3
+multilayer,Multi-layer AnomalyDINO,4,mean_classification_f1,0.8888915403833456,0.009499962068870329,3
+multilayer,Multi-layer AnomalyDINO,4,mean_segmentation_au_roc,0.9826875860788875,0.0003374411343525876,3
+multilayer,Multi-layer AnomalyDINO,4,mean_au_pro,0.9427397330606376,0.0011557748693088812,3
+multilayer,Multi-layer AnomalyDINO,8,mean_classification_au_roc,0.9335831912357903,0.0049508275726074325,3
+multilayer,Multi-layer AnomalyDINO,8,mean_classification_ap,0.9405380131299913,0.0014741157275334337,3
+multilayer,Multi-layer AnomalyDINO,8,mean_classification_f1,0.8978492762917506,0.00580248660733706,3
+multilayer,Multi-layer AnomalyDINO,8,mean_segmentation_au_roc,0.9839599188196589,0.00028345988310779534,3
+multilayer,Multi-layer AnomalyDINO,8,mean_au_pro,0.9475058888851725,0.0009227303709472996,3
+bgmask,Background-suppressed AnomalyDINO,1,mean_classification_au_roc,0.8703709662632929,0.006144990497416707,3
+bgmask,Background-suppressed AnomalyDINO,1,mean_classification_ap,0.8833469591916616,0.005011278743446963,3
+bgmask,Background-suppressed AnomalyDINO,1,mean_classification_f1,0.8400913975730756,0.0026180535005497535,3
+bgmask,Background-suppressed AnomalyDINO,1,mean_segmentation_au_roc,0.9773473944061323,0.00039599071849488255,3
+bgmask,Background-suppressed AnomalyDINO,1,mean_au_pro,0.9171109246969623,0.0015962756116261949,3
+bgmask,Background-suppressed AnomalyDINO,2,mean_classification_au_roc,0.8962949257425743,0.01096494652771454,3
+bgmask,Background-suppressed AnomalyDINO,2,mean_classification_ap,0.905954849916574,0.009400071910244018,3
+bgmask,Background-suppressed AnomalyDINO,2,mean_classification_f1,0.8597095916112228,0.00938684210889755,3
+bgmask,Background-suppressed AnomalyDINO,2,mean_segmentation_au_roc,0.9797535004301666,0.0006438209524719421,3
+bgmask,Background-suppressed AnomalyDINO,2,mean_au_pro,0.9269407752574242,0.0008136723831206527,3
+bgmask,Background-suppressed AnomalyDINO,4,mean_classification_au_roc,0.9169618170150349,0.008159801605565113,3
+bgmask,Background-suppressed AnomalyDINO,4,mean_classification_ap,0.924036973607175,0.006368948793875251,3
+bgmask,Background-suppressed AnomalyDINO,4,mean_classification_f1,0.8758605611623733,0.00731735802105801,3
+bgmask,Background-suppressed AnomalyDINO,4,mean_segmentation_au_roc,0.9816507010639747,0.0004771409013390607,3
+bgmask,Background-suppressed AnomalyDINO,4,mean_au_pro,0.9336774035079313,0.00021986485389541548,3
+bgmask,Background-suppressed AnomalyDINO,8,mean_classification_au_roc,0.9261042720938759,0.007207407655458687,3
+bgmask,Background-suppressed AnomalyDINO,8,mean_classification_ap,0.933349380396795,0.0031444019274678115,3
+bgmask,Background-suppressed AnomalyDINO,8,mean_classification_f1,0.8876850013651146,0.00788995376689669,3
+bgmask,Background-suppressed AnomalyDINO,8,mean_segmentation_au_roc,0.9832213419274424,0.0002019393292353973,3
+bgmask,Background-suppressed AnomalyDINO,8,mean_au_pro,0.9399350908143029,0.0006752966206998917,3
+anomalydino,AnomalyDINO,1,mean_classification_au_roc,0.8824595388705537,0.004003788311648425,3
+anomalydino,AnomalyDINO,1,mean_classification_ap,0.893348671036748,0.0015076982451206523,3
+anomalydino,AnomalyDINO,1,mean_classification_f1,0.8508072463349539,0.002453614393733181,3
+anomalydino,AnomalyDINO,1,mean_segmentation_au_roc,0.9783585888024904,0.0002748267673088801,3
+anomalydino,AnomalyDINO,1,mean_au_pro,0.9217535570468005,0.000995662356406969,3
+anomalydino,AnomalyDINO,2,mean_classification_au_roc,0.9057649981664833,0.008589588523012226,3
+anomalydino,AnomalyDINO,2,mean_classification_ap,0.9137111482203654,0.007752603772276345,3
+anomalydino,AnomalyDINO,2,mean_classification_f1,0.8687716430295898,0.007174943991712759,3
+anomalydino,AnomalyDINO,2,mean_segmentation_au_roc,0.9804713064366691,0.0006293366652746894,3
+anomalydino,AnomalyDINO,2,mean_au_pro,0.930180230573153,0.0007921481941213005,3
+anomalydino,AnomalyDINO,4,mean_classification_au_roc,0.9215151585991932,0.00753960423666663,3
+anomalydino,AnomalyDINO,4,mean_classification_ap,0.9296508948340659,0.007412000634811424,3
+anomalydino,AnomalyDINO,4,mean_classification_f1,0.8821737025964517,0.0069503402173618535,3
+anomalydino,AnomalyDINO,4,mean_segmentation_au_roc,0.9821169122234363,0.0004881132922764345,3
+anomalydino,AnomalyDINO,4,mean_au_pro,0.9359160577359313,0.00028849954083665563,3
+anomalydino,AnomalyDINO,8,mean_classification_au_roc,0.9295248303997067,0.006075270248215838,3
+anomalydino,AnomalyDINO,8,mean_classification_ap,0.9373602194187759,0.0027171547410249084,3
+anomalydino,AnomalyDINO,8,mean_classification_f1,0.8910282048324683,0.005561329001500034,3
+anomalydino,AnomalyDINO,8,mean_segmentation_au_roc,0.9835454789378439,0.00017223826892731115,3
+anomalydino,AnomalyDINO,8,mean_au_pro,0.9415612066968234,0.0006368472476204811,3

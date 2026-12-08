@@ -27,15 +27,19 @@ spatial anomaly map. The remaining difficulty is that last-layer semantic
 features are relatively coarse: they separate obvious semantic anomalies but
 can blur thin scratches, small missing parts, and low-contrast contamination.
 
-This project makes three contributions. First, it implements the required
+This project makes four contributions. First, it implements the required
 template-difference baseline and exposes how pose, illumination, and
 background changes dominate raw pixel differences. Second, it builds a
-reproducible AnomalyDINO pipeline on the six categories specified by the course
-project, with calibration data excluded from every few-shot reference pool.
-Third, it implements a controlled multi-layer feature-fusion variant and
-evaluates it with identical data, references, preprocessing, input resolution,
-and seeds. We report image AUROC/AP/F1, 448-pixel localization AUROC, latency,
-and peak GPU memory.
+reproducible AnomalyDINO pipeline on all twelve VisA categories, with
+calibration data excluded from every few-shot reference pool. Third, it
+implements and compares two controlled improvements under identical data,
+references, preprocessing, input resolution, and seeds: a multi-layer
+feature-fusion variant and a reference-side background-suppression variant
+that filters the memory bank with a PCA foreground mask. Fourth, it reports
+image AUROC, 448-pixel AUROC, AUPRO at a 0.30 false-positive-rate limit,
+latency, and peak GPU memory, and adds two optional extensions (a
+convolutional autoencoder and zero-shot AnomalyCLIP) that are kept in a
+separate regime from the few-shot rows.
 
 The full project also studies reliability. Rather than selecting a threshold
 from test labels, each category reserves the first 20 normal training images

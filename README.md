@@ -171,41 +171,87 @@ pytest -q tests
 
 ## Verified Results
 
-Mean image AUROC (%) over seeds 0, 1, and 2:
+All twelve VisA categories, mean over seeds 0, 1, and 2. Image AUROC (%):
 
 | Method | 1-shot | 2-shot | 4-shot | 8-shot |
 |---|---:|---:|---:|---:|
-| Integrated template difference | 56.4 | 57.6 | 58.2 | 60.7 |
-| AnomalyDINO | 94.6 | 95.3 | 96.2 | 96.6 |
-| Multi-layer AnomalyDINO | **95.0** | **95.7** | **96.6** | **97.0** |
-
-A note on reading the last two rows: the multi-layer fusion gains about 0.4
-image-AUROC points at every shot count, which is **smaller than the seed
-standard deviation** (0.5-0.7 points). The direction is consistent across all
-four shot settings, but we report it as a conservative, low-variance change
-rather than a significant improvement, and pixel AUROC in fact decreases by
-0.02-0.06 points. No per-seed paired deltas are stored in this repository, so a
-paired significance test cannot be reconstructed from the released results.
-
+| Integrated template difference | 56.2 | 57.7 | 58.0 | 59.8 |
+| AnomalyDINO | 88.2 | 90.6 | 92.2 | 93.0 |
+| Multi-layer AnomalyDINO | **88.8** | **90.9** | **92.7** | **93.4** |
+| Background-suppressed AnomalyDINO | 87.0 | 89.6 | 91.7 | 92.6 |
 
 448-pixel localization AUROC (%):
 
 | Method | 1-shot | 2-shot | 4-shot | 8-shot |
 |---|---:|---:|---:|---:|
-| Integrated template difference | 56.9 | 57.1 | 57.8 | 57.9 |
-| AnomalyDINO | **98.1** | **98.2** | **98.4** | **98.5** |
-| Multi-layer AnomalyDINO | 98.0 | 98.2 | 98.3 | 98.4 |
+| Integrated template difference | 68.8 | 69.2 | 69.8 | 69.9 |
+| AnomalyDINO | 97.8 | 98.0 | 98.2 | 98.4 |
+| Multi-layer AnomalyDINO | **97.9** | **98.1** | **98.3** | 98.4 |
+| Background-suppressed AnomalyDINO | 97.7 | 98.0 | 98.2 | 98.3 |
+
+AUPRO at a 0.30 false-positive-rate limit (%):
+
+| Method | 1-shot | 2-shot | 4-shot | 8-shot |
+|---|---:|---:|---:|---:|
+| Integrated template difference | 35.1 | 35.2 | 35.9 | 35.6 |
+| AnomalyDINO | 92.2 | 93.0 | 93.6 | 94.2 |
+| Multi-layer AnomalyDINO | **92.9** | **93.7** | **94.3** | **94.8** |
+| Background-suppressed AnomalyDINO | 91.7 | 92.7 | 93.4 | 94.0 |
+
+Reading the improvements:
+
+- Multi-layer fusion gains 0.3-0.6 image-AUROC points and 0.6-0.7 AUPRO
+  points at every shot count. The AUPRO gain is well outside the seed standard
+  deviation (<= 0.1), which is why it is the stronger evidence.
+- Reference-side background suppression **loses** 0.4-1.2 image-AUROC points.
+  It is kept as a documented negative result; the loss concentrates on
+  `capsules` (-1.2) and `macaroni1` (-2.1), where the fixed PCA threshold
+  removes valid foreground patches from the memory bank.
+
+Optional extensions (different regimes, not comparable with the few-shot rows):
+
+| Method | Regime | Image AUROC | Pixel AUROC | AUPRO |
+|---|---|---:|---:|---:|
+| Convolutional autoencoder | 200 normal images/class | 65.8 | 80.4 | 60.8 |
+| AnomalyCLIP | zero-shot | 82.0 | 95.5 | 89.2 |
 
 The integrated Part 1 raises image AUROC by 3.70-4.91 points over the original
-RGB-only baseline. The multi-layer improvement adds another ~0.4 image-AUROC
-point, with a small 448-pixel localization trade-off of 0.02-0.06 points.
-
-At the fixed calibration threshold, Part 1 false-positive rate drops from
-32.9-35.1% to 7.9-10.6%; false-negative rate rises from 64.8-70.1% to
-80.3-85.1%. The integrated baseline is deliberately conservative and should be
-reported as a false-alarm/recall trade-off.
+RGB-only baseline on the six required categories. At the fixed calibration
+threshold, Part 1 false-positive rate drops from 32.9-35.1% to 7.9-10.6%;
+false-negative rate rises from 64.8-70.1% to 80.3-85.1%. The integrated
+baseline is deliberately conservative and should be reported as a
+false-alarm/recall trade-off.
 Detailed means, standard deviations, per-category metrics, failure cases, and
 efficiency measurements are under `results/` and `artifacts/`.
+
+## Optional extensions
+
+Both extensions are optional and use a different regime from the few-shot rows.
+
+```bash
+# Convolutional autoencoder: 200 normal images per class, 20 epochs
+python scripts/run_autoencoder.py \
+  --data-root data/VisA_pytorch/1cls \
+  --output results/aggregate_12class/autoencoder.json
+
+# AnomalyCLIP zero-shot: needs the upstream repository and its VisA checkpoint
+python scripts/make_anomalyclip_meta.py --data-root data/VisA_pytorch/1cls
+python scripts/run_anomalyclip.py \
+  --anomalyclip-root /path/to/AnomalyCLIP \
+  --data-root data/VisA_pytorch/1cls \
+  --checkpoint checkpoints/9_12_4_multiscale_visa/epoch_15.pth \
+  --out results/aggregate_12class/anomalyclip.json
+```
+
+The upstream `dataset.py` lists only the six required VisA categories. For the
+twelve-category run its `generate_class_info("visa")` object list must be
+extended to include `macaroni1`, `macaroni2`, and `pcb1`-`pcb4`; otherwise the
+dataset raises `KeyError` on the seventh category.
+
+The autoencoder sees two orders of magnitude more normal images than a
+few-shot reference set and still trails AnomalyDINO by about 22 image-AUROC
+points. AnomalyCLIP needs no reference images at all and is competitive with
+one-shot AnomalyDINO.
 
 ## Demo
 

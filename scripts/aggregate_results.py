@@ -19,6 +19,12 @@ CATEGORIES = (
     "cashew",
     "chewinggum",
     "fryum",
+    "macaroni1",
+    "macaroni2",
+    "pcb1",
+    "pcb2",
+    "pcb3",
+    "pcb4",
     "pipe_fryum",
 )
 SHOTS = (1, 2, 4, 8)
@@ -34,6 +40,8 @@ METHOD_LABELS = {
     "template": "Template difference",
     "anomalydino": "AnomalyDINO",
     "multilayer": "Multi-layer AnomalyDINO",
+    "bgmask": "Background-suppressed AnomalyDINO",
+    "bgmask_multilayer": "Background + multi-layer",
 }
 
 
@@ -43,6 +51,16 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--template-root", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     return parser.parse_args()
+
+
+def method_of(run_dir: str) -> str:
+    if "bgmask-multilayer" in run_dir:
+        return "bgmask_multilayer"
+    if "bgmask" in run_dir:
+        return "bgmask"
+    if "multilayer" in run_dir:
+        return "multilayer"
+    return "anomalydino"
 
 
 def official_runs(root: Path) -> dict[str, dict[int, dict[int, Path]]]:
@@ -57,8 +75,7 @@ def official_runs(root: Path) -> dict[str, dict[int, dict[int, Path]]]:
             continue
         shot = int(run_dir.split("-shot", 1)[0])
         seed = int(metrics_path.stem.split("=", 1)[1])
-        method = "multilayer" if "multilayer" in run_dir else "anomalydino"
-        runs[method][shot][seed] = metrics_path
+        runs[method_of(run_dir)][shot][seed] = metrics_path
     for metrics_path in root.glob(
         "results_VisA/dinov2_vits14_448*/*/metrics_448_seed=*.json"
     ):
@@ -67,8 +84,7 @@ def official_runs(root: Path) -> dict[str, dict[int, dict[int, Path]]]:
             continue
         shot = int(run_dir.split("-shot", 1)[0])
         seed = int(metrics_path.stem.rsplit("=", 1)[1])
-        method = "multilayer" if "multilayer" in run_dir else "anomalydino"
-        runs[method][shot][seed] = metrics_path
+        runs[method_of(run_dir)][shot][seed] = metrics_path
     return runs
 
 
@@ -91,18 +107,21 @@ def load_metrics(path: Path, method: str) -> dict:
             "mean_classification_ap": payload["mean_image_ap"],
             "mean_classification_f1": payload["mean_image_f1"],
             "mean_segmentation_au_roc": payload["mean_pixel_auroc"],
-            "mean_au_pro": None,
+            "mean_au_pro": payload.get("mean_aupro"),
             "categories": payload["categories"],
             "category_metric_names": {
                 "mean_classification_au_roc": "image_auroc",
                 "mean_classification_ap": "image_ap",
                 "mean_classification_f1": "image_f1",
                 "mean_segmentation_au_roc": "pixel_auroc",
-                "mean_au_pro": None,
+                "mean_au_pro": "aupro",
             },
         }
+    values = {name: payload.get(name) for name in METRICS}
+    if values.get("mean_au_pro") is None:
+        values["mean_au_pro"] = payload.get("mean_seg_au_pro")
     return {
-        **{name: payload.get(name) for name in METRICS},
+        **values,
         "categories": payload,
         "category_metric_names": {
             "mean_classification_au_roc": "classification_AUROC",
@@ -164,6 +183,8 @@ def main() -> None:
                 )
 
             for category in CATEGORIES:
+                if category not in loaded[0]["categories"]:
+                    continue
                 for metric in METRICS:
                     source_name = loaded[0]["category_metric_names"][metric]
                     if source_name is None:
@@ -208,7 +229,7 @@ def main() -> None:
     )
 
     plt.figure(figsize=(7, 4.5))
-    for method in ("template", "anomalydino", "multilayer"):
+    for method in ("template", "anomalydino", "multilayer", "bgmask"):
         if method not in summary:
             continue
         x = np.asarray(SHOTS)
@@ -235,7 +256,7 @@ def main() -> None:
     plt.close()
 
     plt.figure(figsize=(7, 4.5))
-    for method in ("template", "anomalydino", "multilayer"):
+    for method in ("template", "anomalydino", "multilayer", "bgmask"):
         if method not in summary:
             continue
         x = np.asarray(SHOTS)

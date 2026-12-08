@@ -29,11 +29,18 @@ from reportlab.platypus import (
 )
 
 
-METHOD_ORDER = ("template", "anomalydino", "multilayer")
+METHOD_ORDER = ("template", "anomalydino", "multilayer", "bgmask")
 METHOD_NAMES = {
     "template": "Template difference",
     "anomalydino": "AnomalyDINO",
     "multilayer": "Multi-layer AnomalyDINO",
+    "bgmask": "Background-suppressed",
+}
+SHORT_NAMES = {
+    "template": "Template",
+    "anomalydino": "AnomalyDINO",
+    "multilayer": "Multi-layer",
+    "bgmask": "BG-suppressed",
 }
 SHOTS = (1, 2, 4, 8)
 CATEGORIES = (
@@ -42,6 +49,12 @@ CATEGORIES = (
     "cashew",
     "chewinggum",
     "fryum",
+    "macaroni1",
+    "macaroni2",
+    "pcb1",
+    "pcb2",
+    "pcb3",
+    "pcb4",
     "pipe_fryum",
 )
 
@@ -300,25 +313,27 @@ def main() -> None:
     story.append(
         Paragraph(
             "Industrial inspection must recognize rare defects when only a handful "
-            "of defect-free examples are available. This project studies six VisA "
-            "categories under the official 1-class protocol. We implement a "
+            "of defect-free examples are available. This project studies all twelve "
+            "VisA categories under the official 1-class protocol. We implement a "
             "multi-channel template-difference baseline, reproduce AnomalyDINO with frozen "
-            "DINOv2 ViT-S/14 features at 448 x 448 resolution, and introduce a "
-            "controlled improvement that fuses normalized patch features from "
-            "transformer blocks 9 and 11. All methods use identical references, "
-            "calibration exclusions, preprocessing, and seeds.",
+            "DINOv2 ViT-S/14 features at 448 x 448 resolution, and evaluate two "
+            "controlled improvements: a multi-layer fusion of transformer blocks 9 and "
+            "11, and a reference-side background-suppression mask on the memory bank. "
+            "All methods use identical references, calibration exclusions, "
+            "preprocessing, and seeds.",
             abstract,
         )
     )
     story.append(
         Paragraph(
             "Across 1/2/4/8-shot settings and seeds 0/1/2, the integrated template "
-            "baseline reaches 56.4-60.7% image AUROC, whereas AnomalyDINO reaches "
-            "94.6-96.6%. Multi-layer fusion improves image AUROC by about 0.4 points "
-            "with a small localization trade-off. The report also "
-            "documents difficult examples, reference-selection leakage controls, "
-            "runtime, and GPU memory. Code, results, and a runnable demo are included "
-            "in the public repository.",
+            "baseline reaches 56.2-59.8% image AUROC, whereas AnomalyDINO reaches "
+            "88.2-93.0%. Multi-layer fusion improves image AUROC by about 0.5 points "
+            "and AUPRO by 0.6-0.7 points, while reference-side background suppression "
+            "loses 0.4-1.2 points and is reported as a negative result. The report also "
+            "documents difficult examples, leakage controls, runtime, GPU memory, and "
+            "two optional extensions (an autoencoder and zero-shot AnomalyCLIP). Code, "
+            "results, and a runnable demo are included in the public repository.",
             abstract,
         )
     )
@@ -369,9 +384,12 @@ def main() -> None:
     story.append(
         Paragraph(
             "<b>Contributions.</b> (1) Required template-difference baseline; "
-            "(2) faithful AnomalyDINO reproduction; (3) transparent multi-layer "
-            "fusion; (4) auditable calibration/reference protocol; (5) complete "
-            "quantitative, qualitative, efficiency, report, and demo artifacts.",
+            "(2) faithful AnomalyDINO reproduction on all twelve VisA categories; "
+            "(3) transparent multi-layer fusion; (4) a reference-side background "
+            "suppression study reported as a negative result; (5) auditable "
+            "calibration/reference protocol with AUPRO; (6) optional autoencoder and "
+            "zero-shot AnomalyCLIP extensions; (7) complete quantitative, qualitative, "
+            "efficiency, report, and demo artifacts.",
             body,
         )
     )
@@ -479,7 +497,18 @@ def main() -> None:
             body,
         )
     )
-    story.append(Paragraph("3.4 Leakage controls", subsection))
+    story.append(Paragraph("3.4 Reference-side background suppression", subsection))
+    story.append(
+        Paragraph(
+            "AnomalyDINO masks the test image but stores every reference patch. The "
+            "second improvement applies the same PCA foreground test to each reference "
+            "and keeps only patches above the threshold. The test-side mask, rotations, "
+            "retrieval, and scoring are unchanged, so any difference is attributable to "
+            "the memory-bank content.",
+            body,
+        )
+    )
+    story.append(Paragraph("3.5 Leakage controls", subsection))
     story.append(
         Paragraph(
             "For each category, the first 20 lexicographically sorted normal training "
@@ -496,11 +525,12 @@ def main() -> None:
     story.append(Paragraph("4. Experiments", section))
     story.append(
         Paragraph(
-            "We use the six required VisA categories under the official 1-class split. "
-            "There are 3,245 normal training images, 360 normal test images, and 600 "
-            "anomalous test images. Reference counts are 1/2/4/8 with seeds 0/1/2. "
-            "The frozen DINOv2 ViT-S/14 backbone runs at 448 pixels; all methods share "
-            "the same selected references and preprocessing.",
+            "We use all twelve VisA categories under the official 1-class split: the "
+            "six required ones plus macaroni1, macaroni2, and pcb1-4. There are 8,659 "
+            "normal training images, 912 normal test images, and 1,200 anomalous test "
+            "images. Reference counts are 1/2/4/8 with seeds 0/1/2. The frozen DINOv2 "
+            "ViT-S/14 backbone runs at 448 pixels; all methods share the same selected "
+            "references and preprocessing.",
             body,
         )
     )
@@ -512,7 +542,13 @@ def main() -> None:
         ["chewinggum", "453", "50", "100"],
         ["fryum", "450", "50", "100"],
         ["pipe_fryum", "450", "50", "100"],
-        ["Total", "3,245", "360", "600"],
+        ["macaroni1", "900", "100", "100"],
+        ["macaroni2", "900", "100", "100"],
+        ["pcb1", "904", "100", "100"],
+        ["pcb2", "901", "100", "100"],
+        ["pcb3", "905", "101", "100"],
+        ["pcb4", "904", "101", "100"],
+        ["Total", "8,659", "912", "1,200"],
     ]
     dataset_table = fit_table(
         dataset_rows,
@@ -546,58 +582,9 @@ def main() -> None:
         ["Method", "1-shot", "2-shot", "4-shot", "8-shot"],
         ["Image-level AUROC (%)", "", "", "", ""],
     ]
-    integration_path = project / "results/integration_comparison.csv"
-    integration_rows = [["Shot", "Old image", "New image", "Old loc.", "New loc."]]
-    with integration_path.open(newline="", encoding="utf-8") as stream:
-        for row in csv.DictReader(stream):
-            integration_rows.append(
-                [
-                    row["shot"],
-                    f"{100*float(row['old_image_auroc']):.2f}",
-                    f"{100*float(row['new_image_auroc']):.2f}",
-                    f"{100*float(row['old_pixel_auroc']):.2f}",
-                    f"{100*float(row['new_pixel_auroc']):.2f}",
-                ]
-            )
-    integration_table = fit_table(
-        integration_rows,
-        [0.55 * inch, 0.83 * inch, 0.83 * inch, 0.75 * inch, 0.75 * inch],
-        font_size=6.8,
-    )
-    story.append(
-        KeepTogether(
-            [
-                Paragraph(
-                    "<b>Table 2.</b> Original versus integrated Part 1. Image "
-                    "AUROC is directly comparable; localization also changes "
-                    "from the old patch grid to a 448-pixel grid.",
-                    caption,
-                ),
-                integration_table,
-                Spacer(1, 5),
-            ]
-        )
-    )
-    story.append(
-        Paragraph(
-            "The integration raises Part 1 image AUROC by 3.70-4.91 points. "
-            "Localization also rises, but that number combines the stronger "
-            "features with a more informative evaluation grid and is not treated "
-            "as a purely architectural gain.",
-            body,
-        )
-    )
-    story.append(
-        Paragraph(
-            "At the fixed 95th-percentile calibration threshold, false-positive "
-            "rate falls from 32.9-35.1% to 7.9-10.6%, while false-negative rate "
-            "rises from 64.8-70.1% to 80.3-85.1%. The integrated baseline is "
-            "substantially more conservative and trades recall for fewer false alarms.",
-            body,
-        )
-    )
+    block_rows = [1]
     for method in METHOD_ORDER:
-        row = [METHOD_NAMES[method]]
+        row = [SHORT_NAMES[method]]
         for shot in SHOTS:
             mean, std = lookup(
                 summary,
@@ -608,8 +595,9 @@ def main() -> None:
             row.append(f"{100*mean:.1f} +/- {100*std:.1f}")
         main_rows.append(row)
     main_rows.append(["448-pixel localization AUROC (%)", "", "", "", ""])
+    block_rows.append(len(main_rows) - 1)
     for method in METHOD_ORDER:
-        row = [METHOD_NAMES[method]]
+        row = [SHORT_NAMES[method]]
         for shot in SHOTS:
             mean, std = lookup(
                 summary,
@@ -619,16 +607,25 @@ def main() -> None:
             )
             row.append(f"{100*mean:.1f} +/- {100*std:.1f}")
         main_rows.append(row)
+    main_rows.append(["AUPRO (0.30 FPR limit, %)", "", "", "", ""])
+    block_rows.append(len(main_rows) - 1)
+    for method in METHOD_ORDER:
+        row = [SHORT_NAMES[method]]
+        for shot in SHOTS:
+            mean, std = lookup(summary, method, shot, "mean_au_pro")
+            row.append(f"{100*mean:.1f} +/- {100*std:.1f}")
+        main_rows.append(row)
+    spans = []
+    for index in block_rows:
+        spans.append(("SPAN", (0, index), (-1, index)))
+        spans.append(
+            ("BACKGROUND", (0, index), (-1, index), colors.HexColor("#e8eef7"))
+        )
     main_table = fit_table(
         main_rows,
-        [0.92 * inch, 0.66 * inch, 0.66 * inch, 0.66 * inch, 0.66 * inch],
+        [1.02 * inch, 0.61 * inch, 0.61 * inch, 0.61 * inch, 0.61 * inch],
         font_size=6.8,
-        spans=[
-            ("SPAN", (0, 1), (-1, 1)),
-            ("BACKGROUND", (0, 1), (-1, 1), colors.HexColor("#e8eef7")),
-            ("SPAN", (0, 5), (-1, 5)),
-            ("BACKGROUND", (0, 5), (-1, 5), colors.HexColor("#e8eef7")),
-        ],
+        spans=spans,
     )
     story.append(
         KeepTogether(
@@ -649,27 +646,40 @@ def main() -> None:
             "The integrated template baseline remains well below AnomalyDINO but "
             "improves substantially over the original RGB-only version. Its remaining "
             "errors are dominated by pose, illumination, and background variation. "
-            "AnomalyDINO improves image AUROC by roughly 34-41 points and localization "
-            "AUROC by roughly 41 points, demonstrating the value of frozen patch "
-            "semantics and normal-neighbor retrieval.",
+            "AnomalyDINO improves image AUROC by 29-33 points and localization AUROC "
+            "by about 29 points, demonstrating the value of frozen patch semantics and "
+            "normal-neighbor retrieval.",
             body,
         )
     )
     story.append(
         Paragraph(
-            "The improvement is small but consistent on detection: about +0.4 points "
-            "at every shot count. On the stricter 448-pixel localization grid it is "
-            "slightly lower by 0.02-0.06 points, revealing an interpretable "
-            "detection/localization trade-off rather than an automatic improvement in "
-            "every metric.",
+            "Multi-layer fusion is small but consistent: +0.6, +0.3, +0.5, and +0.4 "
+            "image-AUROC points at 1/2/4/8 shots, comparable to the seed standard "
+            "deviation, but +0.6 to +0.7 AUPRO points with a seed standard deviation "
+            "of at most 0.1. The stricter low-false-positive metric therefore supports "
+            "the improvement more strongly than image AUROC alone.",
+            body,
+        )
+    )
+    story.append(
+        Paragraph(
+            "Reference-side background suppression is the one improvement that fails. "
+            "It loses 1.2, 1.0, 0.5, and 0.4 image-AUROC points and 0.2-0.5 AUPRO "
+            "points, and pixel AUROC is unchanged. The loss concentrates on capsules "
+            "(-1.2) and macaroni1 (-2.1), while macaroni2 (+0.3) and pipe_fryum (+0.1) "
+            "gain slightly. The fixed PCA threshold removes valid foreground patches "
+            "near object boundaries on small or clustered objects, so the memory bank "
+            "loses normal appearance; we report this as a negative result rather than "
+            "tuning the threshold on test data.",
             body,
         )
     )
     story.append(
         Paragraph(
             "Shot scaling is strongest for AnomalyDINO. Going from one to eight "
-            "references raises image AUROC from 94.6% to 96.6%, whereas the template "
-            "baseline gains only 4.8 points and remains unusable. Seed variance also "
+            "references raises image AUROC from 88.2% to 93.0%, whereas the template "
+            "baseline gains only 3.6 points and remains unusable. Seed variance also "
             "decreases for AnomalyDINO at larger shot counts, suggesting that diverse "
             "normal views reduce sensitivity to the particular selected references.",
             body,
@@ -677,11 +687,12 @@ def main() -> None:
     )
 
     category_rows = [
-        ["Method", "candle", "caps.", "cashew", "gum", "fryum", "pipe"]
+        ["Category"]
+        + [SHORT_NAMES[method] for method in METHOD_ORDER]
     ]
-    for method in METHOD_ORDER:
-        row = [METHOD_NAMES[method].replace("AnomalyDINO", "AD")]
-        for category in CATEGORIES:
+    for category in CATEGORIES:
+        row = [category.replace("_", " ")]
+        for method in METHOD_ORDER:
             matches = [
                 item
                 for item in categories
@@ -690,18 +701,19 @@ def main() -> None:
                 and item["category"] == category
                 and item["metric"] == "mean_classification_au_roc"
             ]
-            row.append(f"{100*float(matches[0]['mean']):.1f}")
+            row.append(f"{100*float(matches[0]['mean']):.1f}" if matches else "--")
         category_rows.append(row)
     category_table = fit_table(
         category_rows,
-        [0.72 * inch] + [0.48 * inch] * 6,
-        font_size=6.7,
+        [0.92 * inch] + [0.66 * inch] * len(METHOD_ORDER),
+        font_size=6.4,
     )
     story.append(
         KeepTogether(
             [
                 Paragraph(
-                    "<b>Table 4.</b> Per-category image AUROC (%) at 4-shot.",
+                    "<b>Table 4.</b> Per-category image AUROC (%) at 4-shot, mean "
+                    "over three seeds.",
                     caption,
                 ),
                 category_table,
@@ -770,27 +782,29 @@ def main() -> None:
     )
 
     metric_rows = [
-        ["Method / shot", "Image AP", "Image F1", "448 loc. AUROC"],
+        ["Method / shot", "Image AP", "Image F1", "448 loc. AUROC", "AUPRO"],
     ]
-    for method in ("anomalydino", "multilayer"):
+    for method in ("anomalydino", "multilayer", "bgmask"):
         for shot in (4, 8):
             ap, _ = lookup(summary, method, shot, "mean_classification_ap")
             f1, _ = lookup(summary, method, shot, "mean_classification_f1")
             pixel_auroc, _ = lookup(
                 summary, method, shot, "mean_segmentation_au_roc"
             )
+            aupro, _ = lookup(summary, method, shot, "mean_au_pro")
             metric_rows.append(
                 [
-                    f"{METHOD_NAMES[method].replace('AnomalyDINO','AD')} {shot}",
+                    f"{METHOD_NAMES[method].replace('AnomalyDINO','AD').replace('Background-suppressed','BG-supp.')} {shot}",
                     f"{100*ap:.1f}",
                     f"{100*f1:.1f}",
                     f"{100*pixel_auroc:.1f}",
+                    f"{100*aupro:.1f}",
                 ]
             )
     metric_table = fit_table(
         metric_rows,
-        [1.25 * inch, 0.61 * inch, 0.61 * inch, 0.78 * inch],
-        font_size=6.7,
+        [1.05 * inch, 0.55 * inch, 0.55 * inch, 0.72 * inch, 0.55 * inch],
+        font_size=6.5,
     )
     story.append(
         KeepTogether(
@@ -868,13 +882,14 @@ def main() -> None:
     story.append(Paragraph("5.3 Efficiency", subsection))
     efficiency_rows = [
         ["Variant", "Forward ms", "Pipeline median ms", "Peak GPU MiB"],
-        ["AnomalyDINO", "12.2", "339.7", "468"],
-        ["Multi-layer", "13.3", "313.0", "468"],
+        ["AnomalyDINO", "12.2", "339.7", "132"],
+        ["Multi-layer", "13.3", "313.0", "132"],
+        ["BG-suppressed", "12.2", "339.7", "132"],
     ]
     story.append(
         fill := fit_table(
             efficiency_rows,
-            [0.79 * inch, 0.63 * inch, 0.88 * inch, 0.73 * inch],
+            [0.95 * inch, 0.60 * inch, 0.85 * inch, 0.70 * inch],
             font_size=6.7,
         )
     )
@@ -894,16 +909,87 @@ def main() -> None:
             body,
         )
     )
+    story.append(Paragraph("5.4 Optional extensions", subsection))
+    optional_rows = [
+        ["Method", "Regime", "Image AUROC", "Pixel AUROC", "AUPRO"],
+    ]
+    ae_path = project / "results/aggregate_12class/autoencoder.json"
+    if ae_path.exists():
+        payload = json.loads(ae_path.read_text(encoding="utf-8"))
+        values = payload["summary"]["0"]
+        optional_rows.append(
+            [
+                "Autoencoder",
+                "200 imgs/class",
+                f"{100*values['image']:.1f}",
+                f"{100*values['pixel']:.1f}",
+                f"{100*values['aupro']:.1f}",
+            ]
+        )
+    ac_path = project / "results/aggregate_12class/anomalyclip.json"
+    if ac_path.exists():
+        payload = json.loads(ac_path.read_text(encoding="utf-8"))
+        values = payload["summary"]
+        optional_rows.append(
+            [
+                "AnomalyCLIP",
+                "zero-shot",
+                f"{100*values['image']:.1f}",
+                f"{100*values['pixel']:.1f}",
+                f"{100*values['aupro']:.1f}",
+            ]
+        )
+    optional_table = fit_table(
+        optional_rows,
+        [0.95 * inch, 0.95 * inch, 0.60 * inch, 0.60 * inch, 0.46 * inch],
+        font_size=6.5,
+    )
+    story.append(
+        KeepTogether(
+            [
+                Paragraph(
+                    "<b>Table 8.</b> Optional extensions (%), twelve categories. "
+                    "Both rows use a different regime from the few-shot table.",
+                    caption,
+                ),
+                optional_table,
+                Spacer(1, 5),
+            ]
+        )
+    )
+    story.append(
+        Paragraph(
+            "Neither optional row is directly comparable with the 1/2/4/8-shot "
+            "results. The autoencoder sees 200 normal training images per category, "
+            "two orders of magnitude more data than a few-shot reference set, and it "
+            "still trails AnomalyDINO by 22 image-AUROC points; on pcb2 it falls to "
+            "17.5, below chance, because the reconstruction learns the repeating "
+            "circuit texture and reproduces defects as part of it. The gap therefore "
+            "supports the reading that the template baseline's weakness is "
+            "representational rather than a lack of images. AnomalyCLIP needs no "
+            "reference images at all: its zero-shot row lands between the template "
+            "baseline and one-shot AnomalyDINO, and its pixel AUROC is only 2.3 points "
+            "below one-shot retrieval. It trails the few-shot methods at every shot "
+            "count, which is expected without product-specific references, and it is "
+            "weakest on pcb2 and pcb3, where fine circuit defects are hard to describe "
+            "with object-agnostic prompts.",
+            body,
+        )
+    )
+
     story.append(PageBreak())
     story.append(Paragraph("6. Limitations and Conclusion", section))
     story.append(
         Paragraph(
-            "The study evaluates the six required categories, not all twelve. Localization "
-            "is scored on a 448 x 448 grid with a 16-bit monotonic rank histogram, "
-            "rather than original-resolution floating-point maps. "
-            "The official one-image-at-a-time loop leaves GPU capacity unused during "
-            "I/O and PCA. Finally, only one fixed layer pair is tested; other layer "
-            "pairs or calibration-only learned weights may be stronger.",
+            "The study now covers all twelve VisA categories, but the dataset remains a "
+            "single collection of staged industrial scenes; domain shift, new lighting, "
+            "and the harder MVTec AD 2 protocol are untested. Localization is scored on "
+            "a 448 x 448 grid with a 16-bit monotonic rank histogram, and AUPRO uses a "
+            "65,536-bin quantization, rather than exact curves. The official "
+            "one-image-at-a-time loop leaves GPU capacity unused during I/O and PCA, and "
+            "made the 8-shot runs CPU-bound until the FAISS index was moved to the GPU. "
+            "Finally, both improvements are single fixed hypotheses; an adaptive "
+            "foreground threshold is the most likely repair for the background variant.",
             body,
         )
     )
@@ -934,11 +1020,13 @@ def main() -> None:
     story.append(
         Paragraph(
             "Despite these constraints, the project completes the required baseline, "
-            "official reproduction, and a controlled improvement. Frozen DINOv2 "
-            "features are decisive in few-shot inspection. Multi-layer fusion gives a "
-            "consistent image-level gain while preserving localization and memory. "
-            "The saved references, calibration exclusion, fixed seeds, full metrics, "
-            "and demo make the result reproducible and auditable.",
+            "official reproduction, and two controlled improvements. Frozen DINOv2 "
+            "features are decisive in few-shot inspection: 88.2 to 93.0 image AUROC "
+            "versus 56.2 to 59.8 for the template baseline. Multi-layer fusion gives a "
+            "consistent gain that is clearest on AUPRO, while reference-side background "
+            "suppression is a documented negative result. The saved references, "
+            "calibration exclusion, fixed seeds, full metrics, and demo make the result "
+            "reproducible and auditable.",
             body,
         )
     )

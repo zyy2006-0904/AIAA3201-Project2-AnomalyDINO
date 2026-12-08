@@ -1,16 +1,20 @@
 \section{Experiments}
 
 \subsection{Dataset and Protocol}
-We use six VisA categories required by the project: candle, capsules, cashew,
-chewinggum, fryum, and pipe\_fryum. Table~\ref{tab:dataset} summarizes the
-official 1-class split. The original 1.9 GB dataset remains read-only. We build
-the AnomalyDINO directory layout with symlinks and store only metadata,
-selected references, prediction maps, and results.
+We use all twelve VisA categories: the six required ones (candle, capsules,
+cashew, chewinggum, fryum, pipe\_fryum) and the six optional ones (macaroni1,
+macaroni2, pcb1--pcb4). Table~\ref{tab:dataset} summarizes the official
+1-class split. The original 1.9 GB dataset remains read-only. We build the
+AnomalyDINO directory layout with symlinks and store only metadata, selected
+references, prediction maps, and results.
 
 \begin{table}[t]
 \centering
 \small
-\caption{VisA categories and official 1-class test counts.}
+\setlength{\tabcolsep}{3pt}
+\caption{VisA categories and official 1-class counts. The first six rows are
+the categories required by the handout; the last six are the optional
+extension to the full dataset.}
 \label{tab:dataset}
 \begin{tabular}{lrrr}
 \toprule
@@ -23,7 +27,14 @@ Chewinggum  & 453 & 50  & 100 \\
 Fryum       & 450 & 50  & 100 \\
 Pipe fryum  & 450 & 50  & 100 \\
 \midrule
-Total       & 3245 & 360 & 600 \\
+Macaroni1   & 900 & 100 & 100 \\
+Macaroni2   & 900 & 100 & 100 \\
+PCB1        & 904 & 100 & 100 \\
+PCB2        & 901 & 100 & 100 \\
+PCB3        & 905 & 101 & 100 \\
+PCB4        & 904 & 101 & 100 \\
+\midrule
+Total       & 8659 & 912 & 1200 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -36,10 +47,12 @@ category are excluded from these references.
 \subsection{Implementation Details}
 The backbone is the pretrained DINOv2 ViT-S/14 checkpoint with a 384-dimensional
 patch embedding and a smaller-edge size of 448 pixels. The backbone is frozen.
-Nearest-neighbor search uses exact L2 distance on normalized features and runs
-on CPU FAISS; the encoder runs on one NVIDIA RTX A6000. We use a batch size of
-one, matching the official implementation, and report whether feature
-extraction is included in timing.
+Nearest-neighbor search uses exact L2 distance on normalized features. The
+memory bank is searched with FAISS, on CPU for the low-shot runs and on GPU for
+the 8-shot runs, where the 65k-patch bank makes brute-force CPU search the
+bottleneck; both backends return identical exact distances. The encoder runs on
+one NVIDIA RTX A6000. We use a batch size of one, matching the official
+implementation, and report whether feature extraction is included in timing.
 
 The prediction outputs are evaluated per category and then averaged with equal
 category weight. Image AUROC is the main metric. Pixel AUROC uses all test
@@ -56,6 +69,13 @@ patch grid, so its maps are resampled to the same frame before scoring, whereas
 the template baseline is computed directly at that resolution. Excluding a
 border margin raises the template baseline's pixel AUROC by several points, so
 the common full frame is stated explicitly to keep the comparison like-for-like.
+
+AUPRO follows the reference implementation: 8-connected ground-truth regions,
+per-region overlap averaged over regions, integrated up to a 0.30
+false-positive-rate limit. To keep the 36 condition runs tractable, the score
+axis is quantized into 65,536 bins and the curve is accumulated from histogram
+counts instead of a full sort; on controlled arrays the difference from the
+exact curve is below $10^{-4}$.
 
 \subsection{Efficiency Protocol}
 Peak GPU memory is measured after resetting CUDA statistics and loading the

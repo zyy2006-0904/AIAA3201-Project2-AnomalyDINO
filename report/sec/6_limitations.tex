@@ -1,16 +1,20 @@
 \section{Limitations}
 
-The study has four limitations. First, evaluation uses six categories, as
-required by the course handout, rather than all twelve VisA categories.
-Second, AnomalyDINO processes one image at a time in the official code. This
-preserves exact reproduction but leaves substantial GPU capacity unused during
-image decoding, PCA masking, and CPU nearest-neighbor search. Third,
-localization maps are evaluated at $448\times448$ rather than original image
-resolution, and pixel AUROC uses a 16-bit monotonic rank histogram to keep the
-full experiment matrix tractable. Fourth, the
-multi-layer choice was fixed before test evaluation and is therefore not
-selected with test labels, but it is still a single architectural hypothesis;
-other layer pairs or learned scale weights may perform better.
+The study has four limitations. First, although we now evaluate all twelve VisA
+categories, the dataset remains a single collection of staged industrial scenes;
+we do not test domain shift, new lighting conditions, or the harder MVTec AD 2
+protocol. Second, AnomalyDINO processes one image at a time in the official
+code. This preserves exact reproduction but leaves substantial GPU capacity
+unused during image decoding, PCA masking, and nearest-neighbor search, and it
+made the 8-shot runs CPU-bound until the FAISS index was moved to the GPU.
+Third, localization maps are evaluated at $448\times448$ rather than original
+image resolution, pixel AUROC uses a 16-bit monotonic rank histogram, and AUPRO
+uses a 65,536-bin quantization; all three keep the full experiment matrix
+tractable but are approximations to the exact curves. Fourth, both improvements
+were fixed before test evaluation and are therefore not selected with test
+labels, but each is a single architectural hypothesis: other layer pairs,
+learned scale weights, or an adaptive masking threshold may perform better, and
+the fixed background threshold is the most likely reason that variant fails.
 
 The template baseline is intentionally simple. More powerful alignment,
 foreground segmentation, or SSIM could improve it, but would also make the

@@ -170,7 +170,7 @@ def get_dataset_info(dataset, preprocess, data_path=None):
             masking_default = {o: False for o in objects}
 
     elif dataset == "VisA":
-        objects = ["candle", "capsules", "cashew", "chewinggum", "fryum", "pipe_fryum"]
+        objects = ["candle", "capsules", "cashew", "chewinggum", "fryum", "macaroni1", "macaroni2", "pcb1", "pcb2", "pcb3", "pcb4", "pipe_fryum"]
         object_anomalies = {"candle": ["bad"],
                             "capsules": ["bad"],
                             "cashew": ["bad"],

@@ -1,5 +1,27 @@
 # Integration Changelog
 
+## Twelve-category rerun, AUPRO, and a second improvement
+
+- Extended every method from the six required VisA categories to all twelve
+  (`macaroni1`, `macaroni2`, `pcb1`-`pcb4` added).
+- Added `aupro_metrics` to `project_pipeline/metrics.py`: 8-connected regions,
+  per-region overlap, 0.30 FPR limit. The default path uses a 65,536-bin
+  histogram instead of a full `argsort`; it agrees with the reference
+  `compute_pro` implementation to 2e-8 and is about 7x faster.
+- `rescore_anomalydino_448.py` and the template baseline now emit AUPRO
+  alongside pixel AUROC.
+- Added a reference-side background-suppression variant (`--mask_ref_images`):
+  the PCA foreground mask is applied to the memory bank, not only to test
+  images.
+- Moved the 8-shot FAISS search from CPU to GPU. The 65k-patch bank made
+  brute-force CPU search the bottleneck (9.3 s/image vs 0.3 s/image); exact L2
+  results are unchanged.
+- Added optional extensions: `project_pipeline/autoencoder.py`,
+  `scripts/run_autoencoder.py`, `scripts/run_anomalyclip.py`, and
+  `scripts/make_anomalyclip_meta.py`.
+- Regenerated the report PDF from the twelve-category aggregates with three
+  metric blocks (image AUROC, 448-pixel AUROC, AUPRO).
+
 ## Multi-channel Part 1 baseline
 
 - Integrated RGB, grayscale, gradient, and SSIM difference channels from the

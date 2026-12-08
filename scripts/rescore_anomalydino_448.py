@@ -16,7 +16,7 @@ from scipy.ndimage import gaussian_filter
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from project_pipeline.metrics import image_metrics, pixel_metrics
+from project_pipeline.metrics import aupro_metrics, image_metrics, pixel_metrics
 
 
 def parse_args() -> argparse.Namespace:
@@ -100,11 +100,13 @@ def main() -> None:
 
         image_result = image_metrics(scores, labels)
         pixel_result = pixel_metrics(maps, masks)
+        pro_result = aupro_metrics(maps, masks)
         per_category[category] = {
             "classification_AUROC": image_result["image_auroc"],
             "classification_AP": image_result["image_ap"],
             "classification_F1": image_result["image_f1"],
             "seg_AUROC": pixel_result["pixel_auroc"],
+            "seg_AUPRO": pro_result["aupro"],
         }
 
     payload = {
@@ -120,6 +122,9 @@ def main() -> None:
         ),
         "mean_segmentation_au_roc": float(
             np.mean([row["seg_AUROC"] for row in per_category.values()])
+        ),
+        "mean_seg_au_pro": float(
+            np.mean([row["seg_AUPRO"] for row in per_category.values()])
         ),
         **per_category,
     }

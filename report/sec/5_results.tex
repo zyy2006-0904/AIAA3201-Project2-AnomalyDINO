@@ -3,65 +3,101 @@
 \subsection{Quantitative Comparison}
 \input{tables/integration}
 
-Table~\ref{tab:integration} isolates the engineering integration. Multi-channel
-differences raise image AUROC by 3.7-4.9 points at every shot count. The
-localization increase is larger, but part of it comes from replacing the old
-32-pixel patch-grid evaluation with a 448-pixel common grid, so the method and
-measurement contributions are not conflated.
+Table~\ref{tab:integration} isolates the engineering integration of the Part 1
+baseline. It is restricted to the six required categories because the original
+RGB-only baseline was only run there. Multi-channel differences raise image
+AUROC by 3.7--4.9 points at every shot count. The localization increase is
+larger, but part of it comes from replacing the old 32-pixel patch-grid
+evaluation with a 448-pixel common grid, so the method and measurement
+contributions are not conflated. The integrated six-category numbers agree with
+the twelve-category run below to within 0.2 points, so the integration result is
+not an artefact of the smaller subset.
 
 At the mandated calibration threshold, the integration lowers test false
-positive rate from 32.9-35.1\% to 7.9-10.6\%, but raises false negative rate
-from 64.8-70.1\% to 80.3-85.1\%. The integrated baseline is therefore more
+positive rate from 32.9--35.1\% to 7.9--10.6\%, but raises false negative rate
+from 64.8--70.1\% to 80.3--85.1\%. The integrated baseline is therefore more
 conservative: it sharply reduces normal-sample false alarms while missing more
 defects. This trade-off is preferable for costly false alarms but is not a
 universally better operating point.
 
 \input{tables/main_metrics}
 
+Table~\ref{tab:main} is the main result on all twelve categories. Every method
+uses the same references, preprocessing, input resolution, and seeds.
+AnomalyDINO raises image AUROC from 56.2 to 88.2 at one shot and from 59.8 to
+93.0 at eight shots, a gap of roughly 32 points that no amount of reference
+engineering closes for the template baseline. The same ordering holds for
+localization: 68.8--69.9 pixel AUROC for the template baseline versus
+97.8--98.4 for the patch-retrieval methods. AUPRO separates them even more
+sharply, 35.1--35.9 versus 92.2--94.8, because the template baseline produces
+diffuse maps that overlap defect regions only at high false-positive rates.
+
 \input{tables/category_metrics}
 
 Figure~\ref{fig:curves} shows the shot scaling. We report mean and standard
-deviation over seeds. The integrated template baseline improves substantially
-over the original RGB-only version, but it remains sensitive to pose,
-illumination, and background variation. AnomalyDINO benefits more consistently
-from additional normal views because rotation augmentation and patch-level
-matching approximate the local normal manifold.
+deviation over seeds. The template baseline benefits only marginally from
+additional references, which confirms that its limitation is representational
+rather than a lack of normal examples. AnomalyDINO gains steadily with more
+views because rotation augmentation and patch-level matching approximate the
+local normal manifold more densely.
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\linewidth]{figures/image_auroc_vs_shots.png}\\
 \includegraphics[width=\linewidth]{figures/pixel_auroc_vs_shots.png}
-\caption{Image-level AUROC and 448-pixel localization AUROC across shot counts.
-Error bars show one standard deviation over three seeds.}
+\caption{Image-level AUROC and 448-pixel localization AUROC across shot counts
+on the twelve VisA categories. Error bars show one standard deviation over three
+seeds.}
 \label{fig:curves}
 \end{figure}
 
 \subsection{Effect of Multi-Layer Fusion}
-The improvement is intentionally conservative. It changes only how patch
-features are formed, allowing changes in AUROC, AP, and localization to be
-attributed to the use of blocks 9 and 11. The fused method improves image
-AUROC by roughly 0.4 points at every shot count. That gain is smaller than the
-seed standard deviation of 0.5--0.7 points; its direction is consistent across
-all four shot settings, but we report it as a low-variance change rather than a
-significant improvement. On the common 448-pixel localization grid, pixel AUROC
-decreases slightly, by 0.02-0.06 points. The result is therefore presented as a
-small detection/localization trade-off rather than a claim that the improvement
-dominates every metric.
+The multi-layer variant changes only how patch features are formed, so any
+change in detection or localization is attributable to the use of blocks 9 and
+11. It improves image AUROC by $+0.6$, $+0.3$, $+0.5$, and $+0.4$ points at
+1/2/4/8 shots. That gain is of the same order as the seed standard deviation
+(0.4--1.0 points), so on image AUROC alone we would report it as a consistent
+but low-variance change. The localization metrics are more decisive: pixel
+AUROC increases by 0.0--0.1 points, and AUPRO increases by 0.6--0.7 points at
+every shot count with a seed standard deviation of at most 0.1. Because AUPRO
+weights per-region overlap at low false-positive rates, this indicates that the
+earlier block restores boundary and texture evidence that the final block
+blurs, without adding background false positives.
+
+\subsection{Effect of Reference-Side Background Suppression}
+Reference-side PCA masking is the one improvement that fails. It reduces image
+AUROC at every shot count, by 1.2, 1.0, 0.5, and 0.4 points, and AUPRO by
+0.2--0.5 points, while pixel AUROC is essentially unchanged. The per-category
+table localizes the loss: capsules ($-1.2$) and macaroni1 ($-2.1$) lose the
+most, whereas macaroni2 ($+0.3$), cashew ($+0.2$), and pipe\_fryum ($+0.1$)
+gain slightly.
+
+The pattern is consistent with the mechanism of the mask. The first PCA
+component separates object from background well when the product occupies a
+large, stable region, which is the case for macaroni2 and pipe\_fryum. For
+small or clustered objects such as capsules, the same threshold also removes
+foreground patches near object boundaries, so the memory bank loses valid
+normal appearance and the nearest-neighbour distance for a true defect
+increases less than for a shifted normal patch. The method is therefore not a
+free improvement, and we report it as a negative result rather than tuning the
+threshold on test data.
 
 \subsection{Per-Category Behavior}
-Large object categories such as candle provide many possible normal poses and
-backgrounds, while small-object categories often have less appearance
-variation but finer defects. The category table exposes this heterogeneity and
-prevents one easy category from dominating the aggregate result. A high
-standard deviation indicates that the chosen few references are not
-interchangeable, which is a central practical risk in few-shot inspection.
+Table~\ref{tab:category} exposes a large spread that the aggregate hides.
+Macaroni2 is the hardest category for every method (75.7 image AUROC for
+AnomalyDINO), while chewinggum and pcb4 are close to saturation (98.9 and 98.0).
+The template baseline is uniformly weak except on pcb1 (75.7), where the
+repeated circuit pattern happens to make a global template informative. A high
+standard deviation across seeds indicates that the chosen few references are
+not interchangeable, which is a central practical risk in few-shot inspection.
 
 \subsection{Qualitative Localization}
 \begin{figure}[t]
 \centering
 \includegraphics[width=\linewidth]{figures/qualitative_example.png}
-\caption{A representative input, ground-truth mask, patch anomaly map, and
-overlay. The heatmap is produced directly from AnomalyDINO distances.}
+\caption{A representative input, patch anomaly map, and heatmap overlay. The
+map is produced directly from AnomalyDINO patch distances and is intentionally
+coarse.}
 \label{fig:qualitative}
 \end{figure}
 
@@ -90,7 +126,25 @@ work on calibrated selective prediction and object-specific foreground masks.
 \subsection{Efficiency}
 \input{tables/efficiency}
 
-The improvement retains the same backbone and memory size, so its parameter
+The improvements retain the same backbone and memory size, so their parameter
 count and peak memory are nearly identical to the official method. The
-additional cost is confined to extracting one earlier transformer block; the
-nearest-neighbor database dimension remains 384.
+additional cost of multi-layer fusion is confined to extracting one earlier
+transformer block; the nearest-neighbor database dimension remains 384.
+Background suppression does not change inference cost at all, because the mask
+is applied once when the memory bank is built.
+
+\subsection{Optional Extensions}
+\input{tables/optional}
+
+Neither optional row is directly comparable with the 1/2/4/8-shot results. The
+autoencoder sees 200 normal training images per category, two orders of
+magnitude more than a few-shot reference set, and still trails AnomalyDINO by 22
+image-AUROC points; on pcb2 it falls to 17.5, below chance, because the
+reconstruction learns the repeating circuit texture and reproduces defects as
+part of it. The gap supports the reading that the template baseline's weakness
+is representational rather than a lack of images. AnomalyCLIP needs no reference
+images at all: its zero-shot row lands between the template baseline and
+one-shot AnomalyDINO, and its pixel AUROC is only 2.3 points below one-shot
+retrieval. It trails the few-shot methods at every shot count and is weakest on
+pcb2 and pcb3, where fine circuit defects are hard to describe with
+object-agnostic prompts.

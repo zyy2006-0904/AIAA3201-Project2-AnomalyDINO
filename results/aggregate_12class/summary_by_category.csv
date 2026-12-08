@@ -1,0 +1,961 @@
+method,method_label,shot,category,metric,mean,std,seed_count
+template,Template difference,1,candle,mean_classification_au_roc,0.4973666666666667,0.045127190620880976,3
+template,Template difference,1,candle,mean_classification_ap,0.5339021063398095,0.07127201703862242,3
+template,Template difference,1,candle,mean_classification_f1,0.6735309387410351,0.0061861546316077974,3
+template,Template difference,1,candle,mean_segmentation_au_roc,0.6521156132519718,0.012056183719731817,3
+template,Template difference,1,candle,mean_au_pro,0.22040614264520286,0.027949783415571257,3
+template,Template difference,1,capsules,mean_classification_au_roc,0.5933333333333334,0.05057749829057715,3
+template,Template difference,1,capsules,mean_classification_ap,0.6986738547757545,0.02664321341732931,3
+template,Template difference,1,capsules,mean_classification_f1,0.7726130148005148,0.0007140251277983928,3
+template,Template difference,1,capsules,mean_segmentation_au_roc,0.5369155572502168,0.005443538677698667,3
+template,Template difference,1,capsules,mean_au_pro,0.18187606432901823,0.019200272773473713,3
+template,Template difference,1,cashew,mean_classification_au_roc,0.5792,0.025114935795259353,3
+template,Template difference,1,cashew,mean_classification_ap,0.7323948755129889,0.021603334043773043,3
+template,Template difference,1,cashew,mean_classification_f1,0.8026903487005356,0.0033564821275903936,3
+template,Template difference,1,cashew,mean_segmentation_au_roc,0.40908093866229,0.004327281876791127,3
+template,Template difference,1,cashew,mean_au_pro,0.05241102504537426,0.04135497328847958,3
+template,Template difference,1,chewinggum,mean_classification_au_roc,0.5414666666666667,0.03881975442134243,3
+template,Template difference,1,chewinggum,mean_classification_ap,0.7052608293969951,0.0217769308691198,3
+template,Template difference,1,chewinggum,mean_classification_f1,0.8000000000000002,1.3597399555105182e-16,3
+template,Template difference,1,chewinggum,mean_segmentation_au_roc,0.20467923151379494,0.005170264972134876,3
+template,Template difference,1,chewinggum,mean_au_pro,0.09230818346579112,0.014669481690008746,3
+template,Template difference,1,fryum,mean_classification_au_roc,0.6386666666666666,0.08138460132809731,3
+template,Template difference,1,fryum,mean_classification_ap,0.7859014530820136,0.067857247799204,3
+template,Template difference,1,fryum,mean_classification_f1,0.8073059360730594,0.01265425247538907,3
+template,Template difference,1,fryum,mean_segmentation_au_roc,0.8688668850976384,0.011830032100882196,3
+template,Template difference,1,fryum,mean_au_pro,0.5624457975490067,0.013360665106422486,3
+template,Template difference,1,macaroni1,mean_classification_au_roc,0.5790666666666667,0.05474598919860094,3
+template,Template difference,1,macaroni1,mean_classification_ap,0.5786899855200985,0.059907348226181864,3
+template,Template difference,1,macaroni1,mean_classification_f1,0.6681761683260934,0.001307724539948804,3
+template,Template difference,1,macaroni1,mean_segmentation_au_roc,0.7660491965847575,0.009816670236673822,3
+template,Template difference,1,macaroni1,mean_au_pro,0.33563334394316696,0.07952349262154995,3
+template,Template difference,1,macaroni2,mean_classification_au_roc,0.6605,0.03161882350752475,3
+template,Template difference,1,macaroni2,mean_classification_ap,0.6493441847841251,0.02126678624293532,3
+template,Template difference,1,macaroni2,mean_classification_f1,0.706489251234845,0.019776784903080043,3
+template,Template difference,1,macaroni2,mean_segmentation_au_roc,0.8699002616884779,0.017472267820199967,3
+template,Template difference,1,macaroni2,mean_au_pro,0.5899229210818104,0.05439532882152205,3
+template,Template difference,1,pcb1,mean_classification_au_roc,0.7042333333333334,0.043336166574044536,3
+template,Template difference,1,pcb1,mean_classification_ap,0.6465115434280221,0.0566371677986643,3
+template,Template difference,1,pcb1,mean_classification_f1,0.7450607226120146,0.014947429888036433,3
+template,Template difference,1,pcb1,mean_segmentation_au_roc,0.7702367973873113,0.01710584714195117,3
+template,Template difference,1,pcb1,mean_au_pro,0.3823889676625694,0.0112974711591877,3
+template,Template difference,1,pcb2,mean_classification_au_roc,0.523,0.07944702637607029,3
+template,Template difference,1,pcb2,mean_classification_ap,0.5087714527427875,0.050411216322312075,3
+template,Template difference,1,pcb2,mean_classification_f1,0.6712983065566651,0.004013728361227983,3
+template,Template difference,1,pcb2,mean_segmentation_au_roc,0.7955222556443241,0.02372869300802641,3
+template,Template difference,1,pcb2,mean_au_pro,0.4867812621300647,0.04578334390281242,3
+template,Template difference,1,pcb3,mean_classification_au_roc,0.4803300330033003,0.05344786415068161,3
+template,Template difference,1,pcb3,mean_classification_ap,0.4873407658400655,0.03623928831114064,3
+template,Template difference,1,pcb3,mean_classification_f1,0.6682193376031784,0.004738631152000907,3
+template,Template difference,1,pcb3,mean_segmentation_au_roc,0.9117370857755175,0.0035872327076199913,3
+template,Template difference,1,pcb3,mean_au_pro,0.6427403047628081,0.027681915963863664,3
+template,Template difference,1,pcb4,mean_classification_au_roc,0.41016501650165016,0.12550993265519503,3
+template,Template difference,1,pcb4,mean_classification_ap,0.456014705373008,0.0934188501655694,3
+template,Template difference,1,pcb4,mean_classification_f1,0.668962137332643,0.00599711323835901,3
+template,Template difference,1,pcb4,mean_segmentation_au_roc,0.72787907691802,0.0033272633032440982,3
+template,Template difference,1,pcb4,mean_au_pro,0.3287314569877656,0.023054854222515964,3
+template,Template difference,1,pipe_fryum,mean_classification_au_roc,0.5321333333333333,0.00781366324673221,3
+template,Template difference,1,pipe_fryum,mean_classification_ap,0.7251119885803053,0.026342532730606997,3
+template,Template difference,1,pipe_fryum,mean_classification_f1,0.8037920389039149,0.004112337380756686,3
+template,Template difference,1,pipe_fryum,mean_segmentation_au_roc,0.741967757291699,0.007690705323449868,3
+template,Template difference,1,pipe_fryum,mean_au_pro,0.34122502575206015,0.04614546439889343,3
+template,Template difference,2,candle,mean_classification_au_roc,0.5804,0.15090248506900072,3
+template,Template difference,2,candle,mean_classification_ap,0.62521742733855,0.12497171360326555,3
+template,Template difference,2,candle,mean_classification_f1,0.6904533844189017,0.029986860775428264,3
+template,Template difference,2,candle,mean_segmentation_au_roc,0.6548315992666502,0.012786194632204295,3
+template,Template difference,2,candle,mean_au_pro,0.2600623612745851,0.043885785019692716,3
+template,Template difference,2,capsules,mean_classification_au_roc,0.5753888888888888,0.007918567023376365,3
+template,Template difference,2,capsules,mean_classification_ap,0.7075703266251931,0.028294645886399745,3
+template,Template difference,2,capsules,mean_classification_f1,0.7732983019510534,0.0037020054619767576,3
+template,Template difference,2,capsules,mean_segmentation_au_roc,0.5591649629896547,0.0405781245362319,3
+template,Template difference,2,capsules,mean_au_pro,0.22240478630837393,0.05066224466119835,3
+template,Template difference,2,cashew,mean_classification_au_roc,0.5861333333333333,0.04707879919170981,3
+template,Template difference,2,cashew,mean_classification_ap,0.7435510141696812,0.03459485199856146,3
+template,Template difference,2,cashew,mean_classification_f1,0.8043143842778129,0.0018511869920463937,3
+template,Template difference,2,cashew,mean_segmentation_au_roc,0.4001570812309237,0.0016105439513549944,3
+template,Template difference,2,cashew,mean_au_pro,0.022115104447789437,0.001353820963361531,3
+template,Template difference,2,chewinggum,mean_classification_au_roc,0.5681333333333334,0.03023265342859161,3
+template,Template difference,2,chewinggum,mean_classification_ap,0.724550268558498,0.0057503138835493335,3
+template,Template difference,2,chewinggum,mean_classification_f1,0.8027131255387688,0.0033457962308621626,3
+template,Template difference,2,chewinggum,mean_segmentation_au_roc,0.2084674056576388,0.004592751897522206,3
+template,Template difference,2,chewinggum,mean_au_pro,0.07751340365158411,0.02061041622127087,3
+template,Template difference,2,fryum,mean_classification_au_roc,0.6341333333333333,0.03577839198920663,3
+template,Template difference,2,fryum,mean_classification_ap,0.7821219689183151,0.020604055240042756,3
+template,Template difference,2,fryum,mean_classification_f1,0.8063172043010752,0.006251083846362066,3
+template,Template difference,2,fryum,mean_segmentation_au_roc,0.8696706383791172,0.006821638339659012,3
+template,Template difference,2,fryum,mean_au_pro,0.5754150022341417,0.015703966476860492,3
+template,Template difference,2,macaroni1,mean_classification_au_roc,0.5725000000000001,0.0202316583601048,3
+template,Template difference,2,macaroni1,mean_classification_ap,0.5691103992379393,0.02984537558714895,3
+template,Template difference,2,macaroni1,mean_classification_f1,0.6712174514163451,0.003940888612144166,3
+template,Template difference,2,macaroni1,mean_segmentation_au_roc,0.7718526407566492,0.0018044976441729725,3
+template,Template difference,2,macaroni1,mean_au_pro,0.2782837716159385,0.052239487543461395,3
+template,Template difference,2,macaroni2,mean_classification_au_roc,0.6461333333333333,0.01651978611645232,3
+template,Template difference,2,macaroni2,mean_classification_ap,0.6306085583244537,0.005852572969201062,3
+template,Template difference,2,macaroni2,mean_classification_f1,0.7096989976903095,0.010181890984741345,3
+template,Template difference,2,macaroni2,mean_segmentation_au_roc,0.8759084812421364,0.012338832197943404,3
+template,Template difference,2,macaroni2,mean_au_pro,0.6059546453320056,0.05965889649658958,3
+template,Template difference,2,pcb1,mean_classification_au_roc,0.7503333333333334,0.012737870046963622,3
+template,Template difference,2,pcb1,mean_classification_ap,0.6992250786051152,0.013811390284572442,3
+template,Template difference,2,pcb1,mean_classification_f1,0.7608916268507119,0.007856567416249984,3
+template,Template difference,2,pcb1,mean_segmentation_au_roc,0.7876283204122299,0.01893707387527202,3
+template,Template difference,2,pcb1,mean_au_pro,0.3957052527826381,0.014977180632353614,3
+template,Template difference,2,pcb2,mean_classification_au_roc,0.49906666666666677,0.06211290794459184,3
+template,Template difference,2,pcb2,mean_classification_ap,0.5026648777733702,0.05572869209468164,3
+template,Template difference,2,pcb2,mean_classification_f1,0.668158090976883,0.0025832226809379298,3
+template,Template difference,2,pcb2,mean_segmentation_au_roc,0.790856159769204,0.0129166216572039,3
+template,Template difference,2,pcb2,mean_au_pro,0.4844765208706307,0.03288171375052642,3
+template,Template difference,2,pcb3,mean_classification_au_roc,0.5229372937293729,0.05988473172150692,3
+template,Template difference,2,pcb3,mean_classification_ap,0.5212856837217054,0.03560453544372318,3
+template,Template difference,2,pcb3,mean_classification_f1,0.6674198111688358,0.003407561592196598,3
+template,Template difference,2,pcb3,mean_segmentation_au_roc,0.919440961922271,0.004189608446119733,3
+template,Template difference,2,pcb3,mean_au_pro,0.6431584300246135,0.03838987970042893,3
+template,Template difference,2,pcb4,mean_classification_au_roc,0.475049504950495,0.12680331416136437,3
+template,Template difference,2,pcb4,mean_classification_ap,0.48688217774487247,0.08137911099614277,3
+template,Template difference,2,pcb4,mean_classification_f1,0.6750258238736766,0.014635352792715647,3
+template,Template difference,2,pcb4,mean_segmentation_au_roc,0.7332584803811028,0.00261840650531445,3
+template,Template difference,2,pcb4,mean_au_pro,0.3460134997358,0.02005934262017611,3
+template,Template difference,2,pipe_fryum,mean_classification_au_roc,0.5112,0.026229754097207996,3
+template,Template difference,2,pipe_fryum,mean_classification_ap,0.7102941854915512,0.025773551708647112,3
+template,Template difference,2,pipe_fryum,mean_classification_f1,0.8021419009370817,0.001854940623902448,3
+template,Template difference,2,pipe_fryum,mean_segmentation_au_roc,0.732454327225621,0.008751536958154388,3
+template,Template difference,2,pipe_fryum,mean_au_pro,0.31524108942425877,0.016088704797684303,3
+template,Template difference,4,candle,mean_classification_au_roc,0.5798333333333333,0.12666058318724624,3
+template,Template difference,4,candle,mean_classification_ap,0.6093495132795642,0.0900727165282275,3
+template,Template difference,4,candle,mean_classification_f1,0.6834849809682938,0.014618342019691396,3
+template,Template difference,4,candle,mean_segmentation_au_roc,0.6667725616807484,0.01684584167895416,3
+template,Template difference,4,candle,mean_au_pro,0.2984372477905571,0.018113647293056315,3
+template,Template difference,4,capsules,mean_classification_au_roc,0.5875,0.05737329034005667,3
+template,Template difference,4,capsules,mean_classification_ap,0.6979322714751514,0.022295463463127635,3
+template,Template difference,4,capsules,mean_classification_f1,0.776646149329136,0.003905758175954822,3
+template,Template difference,4,capsules,mean_segmentation_au_roc,0.5637447628194637,0.05626594478184993,3
+template,Template difference,4,capsules,mean_au_pro,0.21276159811131415,0.053721731324687536,3
+template,Template difference,4,cashew,mean_classification_au_roc,0.5670666666666667,0.029111051738701082,3
+template,Template difference,4,cashew,mean_classification_ap,0.713135972214329,0.03516071881161316,3
+template,Template difference,4,cashew,mean_classification_f1,0.8048944375744641,0.004264539355951304,3
+template,Template difference,4,cashew,mean_segmentation_au_roc,0.399072259327755,0.0042489192430597384,3
+template,Template difference,4,cashew,mean_au_pro,0.01600121092882664,7.297931886866688e-05,3
+template,Template difference,4,chewinggum,mean_classification_au_roc,0.5859333333333333,0.015602991166226291,3
+template,Template difference,4,chewinggum,mean_classification_ap,0.7224672681104728,0.0013231542776195842,3
+template,Template difference,4,chewinggum,mean_classification_f1,0.8062511429905056,0.006627256071832072,3
+template,Template difference,4,chewinggum,mean_segmentation_au_roc,0.21880540863737538,0.007176185032161029,3
+template,Template difference,4,chewinggum,mean_au_pro,0.05845139684497768,0.014868430958477096,3
+template,Template difference,4,fryum,mean_classification_au_roc,0.6612,0.02982415128716992,3
+template,Template difference,4,fryum,mean_classification_ap,0.7859649836651843,0.007802315487316153,3
+template,Template difference,4,fryum,mean_classification_f1,0.8141115416471189,0.016747254711551546,3
+template,Template difference,4,fryum,mean_segmentation_au_roc,0.8762519015375855,0.002998946745918628,3
+template,Template difference,4,fryum,mean_au_pro,0.5806691750901809,0.007936912880005777,3
+template,Template difference,4,macaroni1,mean_classification_au_roc,0.5355,0.057113133340764954,3
+template,Template difference,4,macaroni1,mean_classification_ap,0.5400373127727905,0.0386439408246355,3
+template,Template difference,4,macaroni1,mean_classification_f1,0.6689346059445992,3.518244960334228e-05,3
+template,Template difference,4,macaroni1,mean_segmentation_au_roc,0.7724172393883082,0.016352738634064858,3
+template,Template difference,4,macaroni1,mean_au_pro,0.2713654304051183,0.04825155577932743,3
+template,Template difference,4,macaroni2,mean_classification_au_roc,0.6345999999999999,0.06461919219550796,3
+template,Template difference,4,macaroni2,mean_classification_ap,0.6112830234967485,0.06304122999577502,3
+template,Template difference,4,macaroni2,mean_classification_f1,0.7127177190152475,0.013761980900048964,3
+template,Template difference,4,macaroni2,mean_segmentation_au_roc,0.8795115525055882,0.006215912533927352,3
+template,Template difference,4,macaroni2,mean_au_pro,0.6095626914966042,0.05774649640245283,3
+template,Template difference,4,pcb1,mean_classification_au_roc,0.7568,0.014305243793798182,3
+template,Template difference,4,pcb1,mean_classification_ap,0.6884616003784784,0.031238644162626932,3
+template,Template difference,4,pcb1,mean_classification_f1,0.771875,0.005412658773652755,3
+template,Template difference,4,pcb1,mean_segmentation_au_roc,0.7964755680633261,0.010457311525799937,3
+template,Template difference,4,pcb1,mean_au_pro,0.4053655259301661,0.0077516559667878526,3
+template,Template difference,4,pcb2,mean_classification_au_roc,0.5004,0.027621911592067675,3
+template,Template difference,4,pcb2,mean_classification_ap,0.49675329953964004,0.025641775192813486,3
+template,Template difference,4,pcb2,mean_classification_f1,0.6757579497305525,0.00913269803998256,3
+template,Template difference,4,pcb2,mean_segmentation_au_roc,0.7952014855145105,0.02206564001391512,3
+template,Template difference,4,pcb2,mean_au_pro,0.4994167787874371,0.04844317655162967,3
+template,Template difference,4,pcb3,mean_classification_au_roc,0.5034983498349835,0.04458528453022203,3
+template,Template difference,4,pcb3,mean_classification_ap,0.507667889052981,0.019035636520533698,3
+template,Template difference,4,pcb3,mean_classification_f1,0.6674098848011892,0.0012872915700994885,3
+template,Template difference,4,pcb3,mean_segmentation_au_roc,0.9237054060670818,0.004150825541742045,3
+template,Template difference,4,pcb3,mean_au_pro,0.6474755756774205,0.021621046889418433,3
+template,Template difference,4,pcb4,mean_classification_au_roc,0.5301980198019802,0.1357478821242725,3
+template,Template difference,4,pcb4,mean_classification_ap,0.52215825271249,0.09393168405406592,3
+template,Template difference,4,pcb4,mean_classification_f1,0.6891700653481672,0.027635119008169718,3
+template,Template difference,4,pcb4,mean_segmentation_au_roc,0.7359330822830407,0.011902213437031442,3
+template,Template difference,4,pcb4,mean_au_pro,0.36029903605162295,0.013144436601436264,3
+template,Template difference,4,pipe_fryum,mean_classification_au_roc,0.5119333333333334,0.03709734941115517,3
+template,Template difference,4,pipe_fryum,mean_classification_ap,0.7059285733673931,0.04204298224897426,3
+template,Template difference,4,pipe_fryum,mean_classification_f1,0.8037898629035669,0.0009429713721031409,3
+template,Template difference,4,pipe_fryum,mean_segmentation_au_roc,0.7443865622765605,0.00889116335559258,3
+template,Template difference,4,pipe_fryum,mean_au_pro,0.34394505286863225,0.016135607182696805,3
+template,Template difference,8,candle,mean_classification_au_roc,0.6902333333333334,0.06913185469328395,3
+template,Template difference,8,candle,mean_classification_ap,0.7010532670506637,0.04159986395022901,3
+template,Template difference,8,candle,mean_classification_f1,0.7094483893584345,0.042731640968771946,3
+template,Template difference,8,candle,mean_segmentation_au_roc,0.6792614381137491,0.008579446471768917,3
+template,Template difference,8,candle,mean_au_pro,0.3163568082024451,0.009491756895185376,3
+template,Template difference,8,capsules,mean_classification_au_roc,0.651611111111111,0.09975001160308111,3
+template,Template difference,8,capsules,mean_classification_ap,0.7414337407417989,0.06878723774348579,3
+template,Template difference,8,capsules,mean_classification_f1,0.7845687868643392,0.017708147944037463,3
+template,Template difference,8,capsules,mean_segmentation_au_roc,0.5621501289736145,0.03310928778246309,3
+template,Template difference,8,capsules,mean_au_pro,0.21343869014475328,0.05404213304877233,3
+template,Template difference,8,cashew,mean_classification_au_roc,0.5898,0.037393582337080226,3
+template,Template difference,8,cashew,mean_classification_ap,0.7213549400616251,0.023215983616923286,3
+template,Template difference,8,cashew,mean_classification_f1,0.8037920389039149,0.004112337380756686,3
+template,Template difference,8,cashew,mean_segmentation_au_roc,0.3908945972494129,0.005377017349002037,3
+template,Template difference,8,cashew,mean_au_pro,0.020842974790931057,0.006067281416254931,3
+template,Template difference,8,chewinggum,mean_classification_au_roc,0.5388666666666667,0.0351848452225292,3
+template,Template difference,8,chewinggum,mean_classification_ap,0.6926847064792273,0.0215006110395266,3
+template,Template difference,8,chewinggum,mean_classification_f1,0.8064777327935223,0.005609881158117848,3
+template,Template difference,8,chewinggum,mean_segmentation_au_roc,0.22489140457031684,0.0018474830348347007,3
+template,Template difference,8,chewinggum,mean_au_pro,0.04047576452910223,0.00638294985225984,3
+template,Template difference,8,fryum,mean_classification_au_roc,0.6596666666666667,0.04420603277080319,3
+template,Template difference,8,fryum,mean_classification_ap,0.7767643947960279,0.014227208680245768,3
+template,Template difference,8,fryum,mean_classification_f1,0.8219163905285277,0.017183459801341904,3
+template,Template difference,8,fryum,mean_segmentation_au_roc,0.875040726871395,0.003139875694042333,3
+template,Template difference,8,fryum,mean_au_pro,0.5962603834410051,0.0064477104048029825,3
+template,Template difference,8,macaroni1,mean_classification_au_roc,0.5123666666666666,0.06281061481416438,3
+template,Template difference,8,macaroni1,mean_classification_ap,0.5168368535088472,0.05318101156010078,3
+template,Template difference,8,macaroni1,mean_classification_f1,0.6726984331591593,0.004709152993808467,3
+template,Template difference,8,macaroni1,mean_segmentation_au_roc,0.7731511348366634,0.013705184726720502,3
+template,Template difference,8,macaroni1,mean_au_pro,0.2609280267327871,0.04362077301501836,3
+template,Template difference,8,macaroni2,mean_classification_au_roc,0.6565333333333333,0.08437015665111287,3
+template,Template difference,8,macaroni2,mean_classification_ap,0.6149043788628606,0.07175961171372405,3
+template,Template difference,8,macaroni2,mean_classification_f1,0.7317852712589555,0.02509645300248843,3
+template,Template difference,8,macaroni2,mean_segmentation_au_roc,0.8756214987601535,0.005357932456842024,3
+template,Template difference,8,macaroni2,mean_au_pro,0.571200963702847,0.032255317843265185,3
+template,Template difference,8,pcb1,mean_classification_au_roc,0.7642333333333333,0.034762959214274816,3
+template,Template difference,8,pcb1,mean_classification_ap,0.7002499581571019,0.044208341411780976,3
+template,Template difference,8,pcb1,mean_classification_f1,0.7805595267152504,0.01661802092065396,3
+template,Template difference,8,pcb1,mean_segmentation_au_roc,0.7957027124014506,0.015529185785615563,3
+template,Template difference,8,pcb1,mean_au_pro,0.4094215888711057,0.0056652975054855975,3
+template,Template difference,8,pcb2,mean_classification_au_roc,0.5122333333333333,0.021712055023266067,3
+template,Template difference,8,pcb2,mean_classification_ap,0.5093128067366627,0.01038256787927833,3
+template,Template difference,8,pcb2,mean_classification_f1,0.6743013095596683,0.0011990041577820726,3
+template,Template difference,8,pcb2,mean_segmentation_au_roc,0.796428907249873,0.016680089831006877,3
+template,Template difference,8,pcb2,mean_au_pro,0.4903042508301206,0.0474512484900996,3
+template,Template difference,8,pcb3,mean_classification_au_roc,0.527953795379538,0.031602051688890305,3
+template,Template difference,8,pcb3,mean_classification_ap,0.536443539212156,0.011864103404525308,3
+template,Template difference,8,pcb3,mean_classification_f1,0.6732666478095778,0.007880864204306623,3
+template,Template difference,8,pcb3,mean_segmentation_au_roc,0.9255216573291222,0.005110268239429066,3
+template,Template difference,8,pcb3,mean_au_pro,0.6502794191600437,0.012347937102571373,3
+template,Template difference,8,pcb4,mean_classification_au_roc,0.556963696369637,0.0798315384743166,3
+template,Template difference,8,pcb4,mean_classification_ap,0.571464605283163,0.0637078048529872,3
+template,Template difference,8,pcb4,mean_classification_f1,0.6846313740051891,0.004824946164010918,3
+template,Template difference,8,pcb4,mean_segmentation_au_roc,0.7508404220433493,0.008010056018981502,3
+template,Template difference,8,pcb4,mean_au_pro,0.36747910950280493,0.0027259367385743037,3
+template,Template difference,8,pipe_fryum,mean_classification_au_roc,0.5126666666666667,0.017001568555087318,3
+template,Template difference,8,pipe_fryum,mean_classification_ap,0.7013045968125434,0.013381531941205853,3
+template,Template difference,8,pipe_fryum,mean_classification_f1,0.8049283154121865,0.004370519139160258,3
+template,Template difference,8,pipe_fryum,mean_segmentation_au_roc,0.7412095374472115,0.013169175118475054,3
+template,Template difference,8,pipe_fryum,mean_au_pro,0.33486395227943505,0.025387574765799985,3
+multilayer,Multi-layer AnomalyDINO,1,candle,mean_classification_au_roc,0.9044,0.021454370184183974,3
+multilayer,Multi-layer AnomalyDINO,1,candle,mean_classification_ap,0.9181775965341691,0.016929382834562644,3
+multilayer,Multi-layer AnomalyDINO,1,candle,mean_classification_f1,0.854039058377822,0.01590676319228551,3
+multilayer,Multi-layer AnomalyDINO,1,candle,mean_segmentation_au_roc,0.9853206185912091,0.0004943833044663065,3
+multilayer,Multi-layer AnomalyDINO,1,candle,mean_au_pro,0.9609179378767378,0.0015376995171981398,3
+multilayer,Multi-layer AnomalyDINO,1,capsules,mean_classification_au_roc,0.9748333333333333,0.008607167555783548,3
+multilayer,Multi-layer AnomalyDINO,1,capsules,mean_classification_ap,0.9861980978287411,0.004463122142761066,3
+multilayer,Multi-layer AnomalyDINO,1,capsules,mean_classification_f1,0.9350818843116661,0.01572385906882739,3
+multilayer,Multi-layer AnomalyDINO,1,capsules,mean_segmentation_au_roc,0.9547929415206524,0.002449083746792278,3
+multilayer,Multi-layer AnomalyDINO,1,capsules,mean_au_pro,0.9441062520171304,0.006937219169708848,3
+multilayer,Multi-layer AnomalyDINO,1,cashew,mean_classification_au_roc,0.9373333333333335,0.00801332224070225,3
+multilayer,Multi-layer AnomalyDINO,1,cashew,mean_classification_ap,0.9695722454922632,0.0052841263586888634,3
+multilayer,Multi-layer AnomalyDINO,1,cashew,mean_classification_f1,0.9194116671941167,0.01466069441092101,3
+multilayer,Multi-layer AnomalyDINO,1,cashew,mean_segmentation_au_roc,0.986828049406057,0.00028145280283853395,3
+multilayer,Multi-layer AnomalyDINO,1,cashew,mean_au_pro,0.9608309849016554,0.002383286570788634,3
+multilayer,Multi-layer AnomalyDINO,1,chewinggum,mean_classification_au_roc,0.9878,0.0050477717856496135,3
+multilayer,Multi-layer AnomalyDINO,1,chewinggum,mean_classification_ap,0.9945673283761806,0.001983810940071381,3
+multilayer,Multi-layer AnomalyDINO,1,chewinggum,mean_classification_f1,0.9699979997999799,0.0003000350034585978,3
+multilayer,Multi-layer AnomalyDINO,1,chewinggum,mean_segmentation_au_roc,0.9955957039839349,0.00011374591776320028,3
+multilayer,Multi-layer AnomalyDINO,1,chewinggum,mean_au_pro,0.9416095378535146,0.005741083406445002,3
+multilayer,Multi-layer AnomalyDINO,1,fryum,mean_classification_au_roc,0.9623333333333334,0.015850972630514888,3
+multilayer,Multi-layer AnomalyDINO,1,fryum,mean_classification_ap,0.9835565646292563,0.006471190313579324,3
+multilayer,Multi-layer AnomalyDINO,1,fryum,mean_classification_f1,0.9338192546314374,0.009867322828779246,3
+multilayer,Multi-layer AnomalyDINO,1,fryum,mean_segmentation_au_roc,0.9678346615929955,0.00047430685281868543,3
+multilayer,Multi-layer AnomalyDINO,1,fryum,mean_au_pro,0.9465300845858735,0.005934531154164176,3
+multilayer,Multi-layer AnomalyDINO,1,macaroni1,mean_classification_au_roc,0.8281333333333333,0.01796171855177928,3
+multilayer,Multi-layer AnomalyDINO,1,macaroni1,mean_classification_ap,0.8322897463248373,0.023440000584580623,3
+multilayer,Multi-layer AnomalyDINO,1,macaroni1,mean_classification_f1,0.7800615100763045,0.014070740472042544,3
+multilayer,Multi-layer AnomalyDINO,1,macaroni1,mean_segmentation_au_roc,0.9959723684007743,0.00030536453340543416,3
+multilayer,Multi-layer AnomalyDINO,1,macaroni1,mean_au_pro,0.9601495084666473,0.007489945617068015,3
+multilayer,Multi-layer AnomalyDINO,1,macaroni2,mean_classification_au_roc,0.6062166666666666,0.044901122851587275,3
+multilayer,Multi-layer AnomalyDINO,1,macaroni2,mean_classification_ap,0.5953822483620934,0.012550260143916555,3
+multilayer,Multi-layer AnomalyDINO,1,macaroni2,mean_classification_f1,0.6808401769618344,0.014172299635820918,3
+multilayer,Multi-layer AnomalyDINO,1,macaroni2,mean_segmentation_au_roc,0.9794747407012729,0.0016229585183847844,3
+multilayer,Multi-layer AnomalyDINO,1,macaroni2,mean_au_pro,0.9017731978195657,0.006382308539013891,3
+multilayer,Multi-layer AnomalyDINO,1,pcb1,mean_classification_au_roc,0.87575,0.008688066528290413,3
+multilayer,Multi-layer AnomalyDINO,1,pcb1,mean_classification_ap,0.881023869678752,0.01341357027495709,3
+multilayer,Multi-layer AnomalyDINO,1,pcb1,mean_classification_f1,0.8188893509854208,0.02490200135633387,3
+multilayer,Multi-layer AnomalyDINO,1,pcb1,mean_segmentation_au_roc,0.9910188610935456,0.0005294258881128393,3
+multilayer,Multi-layer AnomalyDINO,1,pcb1,mean_au_pro,0.9192647038408047,0.00965222196200202,3
+multilayer,Multi-layer AnomalyDINO,1,pcb2,mean_classification_au_roc,0.8294166666666666,0.039481208610341885,3
+multilayer,Multi-layer AnomalyDINO,1,pcb2,mean_classification_ap,0.837558080972344,0.03852614603738834,3
+multilayer,Multi-layer AnomalyDINO,1,pcb2,mean_classification_f1,0.7743456267035963,0.03790865210541226,3
+multilayer,Multi-layer AnomalyDINO,1,pcb2,mean_segmentation_au_roc,0.9611325579185307,0.0028913339743605313,3
+multilayer,Multi-layer AnomalyDINO,1,pcb2,mean_au_pro,0.8703269202437424,0.019051921262387275,3
+multilayer,Multi-layer AnomalyDINO,1,pcb3,mean_classification_au_roc,0.8467161716171616,0.04611806189670018,3
+multilayer,Multi-layer AnomalyDINO,1,pcb3,mean_classification_ap,0.8687132843890394,0.031657708437785134,3
+multilayer,Multi-layer AnomalyDINO,1,pcb3,mean_classification_f1,0.7826111941156189,0.04571500953236553,3
+multilayer,Multi-layer AnomalyDINO,1,pcb3,mean_segmentation_au_roc,0.9697958394398308,0.001172224565711444,3
+multilayer,Multi-layer AnomalyDINO,1,pcb3,mean_au_pro,0.8930043938021727,0.008285651234404091,3
+multilayer,Multi-layer AnomalyDINO,1,pcb4,mean_classification_au_roc,0.9699339933993398,0.0024778863821380832,3
+multilayer,Multi-layer AnomalyDINO,1,pcb4,mean_classification_ap,0.957092374824572,0.001987058788192152,3
+multilayer,Multi-layer AnomalyDINO,1,pcb4,mean_classification_f1,0.9423076923076924,0.0,3
+multilayer,Multi-layer AnomalyDINO,1,pcb4,mean_segmentation_au_roc,0.9669785962987092,0.0007709909884341273,3
+multilayer,Multi-layer AnomalyDINO,1,pcb4,mean_au_pro,0.8771434760292102,0.006443405650488123,3
+multilayer,Multi-layer AnomalyDINO,1,pipe_fryum,mean_classification_au_roc,0.9324666666666666,0.02180122320727289,3
+multilayer,Multi-layer AnomalyDINO,1,pipe_fryum,mean_classification_ap,0.9638861395908096,0.013504801802617126,3
+multilayer,Multi-layer AnomalyDINO,1,pipe_fryum,mean_classification_f1,0.9139823639440635,0.02170035391231189,3
+multilayer,Multi-layer AnomalyDINO,1,pipe_fryum,mean_segmentation_au_roc,0.9908910409441877,0.0007339224964074038,3
+multilayer,Multi-layer AnomalyDINO,1,pipe_fryum,mean_au_pro,0.968828757008137,0.0021923847796145282,3
+multilayer,Multi-layer AnomalyDINO,2,candle,mean_classification_au_roc,0.9177,0.0068942004612572525,3
+multilayer,Multi-layer AnomalyDINO,2,candle,mean_classification_ap,0.9265856658284363,0.004117606309620652,3
+multilayer,Multi-layer AnomalyDINO,2,candle,mean_classification_f1,0.8642244224422443,0.006155624254539652,3
+multilayer,Multi-layer AnomalyDINO,2,candle,mean_segmentation_au_roc,0.9866352482153454,0.0005523191022432605,3
+multilayer,Multi-layer AnomalyDINO,2,candle,mean_au_pro,0.9614084411219049,0.0035660757594518,3
+multilayer,Multi-layer AnomalyDINO,2,capsules,mean_classification_au_roc,0.981388888888889,0.006866450913546799,3
+multilayer,Multi-layer AnomalyDINO,2,capsules,mean_classification_ap,0.9896264461035362,0.0033382971455632265,3
+multilayer,Multi-layer AnomalyDINO,2,capsules,mean_classification_f1,0.9469678489535053,0.010775772214297447,3
+multilayer,Multi-layer AnomalyDINO,2,capsules,mean_segmentation_au_roc,0.9569625215553708,0.0015404895131808786,3
+multilayer,Multi-layer AnomalyDINO,2,capsules,mean_au_pro,0.9514258665356657,0.006542182097854906,3
+multilayer,Multi-layer AnomalyDINO,2,cashew,mean_classification_au_roc,0.9384333333333332,0.0017097758137642272,3
+multilayer,Multi-layer AnomalyDINO,2,cashew,mean_classification_ap,0.9704287482861303,0.000697971720341377,3
+multilayer,Multi-layer AnomalyDINO,2,cashew,mean_classification_f1,0.9160230888101082,0.006143228751411162,3
+multilayer,Multi-layer AnomalyDINO,2,cashew,mean_segmentation_au_roc,0.9899700591962829,0.0014553050082415687,3
+multilayer,Multi-layer AnomalyDINO,2,cashew,mean_au_pro,0.9659328378704292,0.005415900528284308,3
+multilayer,Multi-layer AnomalyDINO,2,chewinggum,mean_classification_au_roc,0.9887666666666667,0.0017616280348966042,3
+multilayer,Multi-layer AnomalyDINO,2,chewinggum,mean_classification_ap,0.9949157662501443,0.0007654048733785948,3
+multilayer,Multi-layer AnomalyDINO,2,chewinggum,mean_classification_f1,0.9651114539029811,0.005593730640836597,3
+multilayer,Multi-layer AnomalyDINO,2,chewinggum,mean_segmentation_au_roc,0.9957926237982524,9.927460074299453e-05,3
+multilayer,Multi-layer AnomalyDINO,2,chewinggum,mean_au_pro,0.9461410805235696,0.005206828011082416,3
+multilayer,Multi-layer AnomalyDINO,2,fryum,mean_classification_au_roc,0.9718666666666667,0.007489548272982369,3
+multilayer,Multi-layer AnomalyDINO,2,fryum,mean_classification_ap,0.9875243579024184,0.0029231297891050647,3
+multilayer,Multi-layer AnomalyDINO,2,fryum,mean_classification_f1,0.9413569378371914,0.0034534270466870538,3
+multilayer,Multi-layer AnomalyDINO,2,fryum,mean_segmentation_au_roc,0.9704719051981797,0.0011283676705919174,3
+multilayer,Multi-layer AnomalyDINO,2,fryum,mean_au_pro,0.9502650248980373,0.004761035089636342,3
+multilayer,Multi-layer AnomalyDINO,2,macaroni1,mean_classification_au_roc,0.8522833333333333,0.023671572261540513,3
+multilayer,Multi-layer AnomalyDINO,2,macaroni1,mean_classification_ap,0.8500770665940829,0.016383921518152992,3
+multilayer,Multi-layer AnomalyDINO,2,macaroni1,mean_classification_f1,0.8042701450954951,0.016576627018445082,3
+multilayer,Multi-layer AnomalyDINO,2,macaroni1,mean_segmentation_au_roc,0.9968960445148549,0.00037064510014361856,3
+multilayer,Multi-layer AnomalyDINO,2,macaroni1,mean_au_pro,0.9679402678809982,0.00344654164367505,3
+multilayer,Multi-layer AnomalyDINO,2,macaroni2,mean_classification_au_roc,0.6601166666666667,0.11191023560574492,3
+multilayer,Multi-layer AnomalyDINO,2,macaroni2,mean_classification_ap,0.6295608272098758,0.08267487113799225,3
+multilayer,Multi-layer AnomalyDINO,2,macaroni2,mean_classification_f1,0.7115152367154378,0.03307649893329095,3
+multilayer,Multi-layer AnomalyDINO,2,macaroni2,mean_segmentation_au_roc,0.9837095850602653,0.002475002499711224,3
+multilayer,Multi-layer AnomalyDINO,2,macaroni2,mean_au_pro,0.9165581398862955,0.00865265706935976,3
+multilayer,Multi-layer AnomalyDINO,2,pcb1,mean_classification_au_roc,0.9047,0.024318100254748516,3
+multilayer,Multi-layer AnomalyDINO,2,pcb1,mean_classification_ap,0.908571520155713,0.024599310202282162,3
+multilayer,Multi-layer AnomalyDINO,2,pcb1,mean_classification_f1,0.8443766578249337,0.022670775789322077,3
+multilayer,Multi-layer AnomalyDINO,2,pcb1,mean_segmentation_au_roc,0.991858662551436,0.00020966678492741103,3
+multilayer,Multi-layer AnomalyDINO,2,pcb1,mean_au_pro,0.9295230352043357,0.003548665602118121,3
+multilayer,Multi-layer AnomalyDINO,2,pcb2,mean_classification_au_roc,0.8668,0.011408001577839994,3
+multilayer,Multi-layer AnomalyDINO,2,pcb2,mean_classification_ap,0.8846002194404203,0.005321078665996095,3
+multilayer,Multi-layer AnomalyDINO,2,pcb2,mean_classification_f1,0.8067693208167309,0.01824484003990173,3
+multilayer,Multi-layer AnomalyDINO,2,pcb2,mean_segmentation_au_roc,0.9629884010665416,0.001888554686471915,3
+multilayer,Multi-layer AnomalyDINO,2,pcb2,mean_au_pro,0.8788131511155939,0.01233027397404962,3
+multilayer,Multi-layer AnomalyDINO,2,pcb3,mean_classification_au_roc,0.9023762376237624,0.016147722631434668,3
+multilayer,Multi-layer AnomalyDINO,2,pcb3,mean_classification_ap,0.9091729375223796,0.011638697725734013,3
+multilayer,Multi-layer AnomalyDINO,2,pcb3,mean_classification_f1,0.8335340386459298,0.02606589988194623,3
+multilayer,Multi-layer AnomalyDINO,2,pcb3,mean_segmentation_au_roc,0.9732094457444691,0.000606536440762906,3
+multilayer,Multi-layer AnomalyDINO,2,pcb3,mean_au_pro,0.9077029387624433,0.008108309629231085,3
+multilayer,Multi-layer AnomalyDINO,2,pcb4,mean_classification_au_roc,0.9753300330033002,0.0005430522333962151,3
+multilayer,Multi-layer AnomalyDINO,2,pcb4,mean_classification_ap,0.9629503594974596,0.00163256093941958,3
+multilayer,Multi-layer AnomalyDINO,2,pcb4,mean_classification_f1,0.9487002530480791,0.0031875791259605804,3
+multilayer,Multi-layer AnomalyDINO,2,pcb4,mean_segmentation_au_roc,0.9707571889699542,0.0019356128209804659,3
+multilayer,Multi-layer AnomalyDINO,2,pcb4,mean_au_pro,0.8907373991683,0.0042355906977280065,3
+multilayer,Multi-layer AnomalyDINO,2,pipe_fryum,mean_classification_au_roc,0.9467333333333334,0.021591047527466826,3
+multilayer,Multi-layer AnomalyDINO,2,pipe_fryum,mean_classification_ap,0.9714307321845611,0.013575967725555407,3
+multilayer,Multi-layer AnomalyDINO,2,pipe_fryum,mean_classification_f1,0.9223237109503072,0.014942974847255647,3
+multilayer,Multi-layer AnomalyDINO,2,pipe_fryum,mean_segmentation_au_roc,0.9906844727441931,0.0011978418622970858,3
+multilayer,Multi-layer AnomalyDINO,2,pipe_fryum,mean_au_pro,0.9734132353668187,0.004160097971735453,3
+multilayer,Multi-layer AnomalyDINO,4,candle,mean_classification_au_roc,0.9319333333333334,0.004105281151557502,3
+multilayer,Multi-layer AnomalyDINO,4,candle,mean_classification_ap,0.9404950072590573,0.004529216785031888,3
+multilayer,Multi-layer AnomalyDINO,4,candle,mean_classification_f1,0.8883408444408255,0.018593322957830623,3
+multilayer,Multi-layer AnomalyDINO,4,candle,mean_segmentation_au_roc,0.9877351919711588,0.00027577086601373154,3
+multilayer,Multi-layer AnomalyDINO,4,candle,mean_au_pro,0.9644715011344375,0.003185506683734007,3
+multilayer,Multi-layer AnomalyDINO,4,capsules,mean_classification_au_roc,0.9853333333333333,0.005198824653494142,3
+multilayer,Multi-layer AnomalyDINO,4,capsules,mean_classification_ap,0.9918108606060588,0.003460226312410574,3
+multilayer,Multi-layer AnomalyDINO,4,capsules,mean_classification_f1,0.9614794685990339,0.016606305445742722,3
+multilayer,Multi-layer AnomalyDINO,4,capsules,mean_segmentation_au_roc,0.9600743157587504,0.0009334251638234342,3
+multilayer,Multi-layer AnomalyDINO,4,capsules,mean_au_pro,0.9567256163042167,0.003982189191140176,3
+multilayer,Multi-layer AnomalyDINO,4,cashew,mean_classification_au_roc,0.9405000000000001,0.011920151005754944,3
+multilayer,Multi-layer AnomalyDINO,4,cashew,mean_classification_ap,0.96952826435304,0.004865390343328377,3
+multilayer,Multi-layer AnomalyDINO,4,cashew,mean_classification_f1,0.916195418240949,0.0061652729462352875,3
+multilayer,Multi-layer AnomalyDINO,4,cashew,mean_segmentation_au_roc,0.9914658507280394,0.0007826934725156957,3
+multilayer,Multi-layer AnomalyDINO,4,cashew,mean_au_pro,0.9619455621538687,0.001594916513911433,3
+multilayer,Multi-layer AnomalyDINO,4,chewinggum,mean_classification_au_roc,0.9904666666666667,0.002100793500878488,3
+multilayer,Multi-layer AnomalyDINO,4,chewinggum,mean_classification_ap,0.9957039205017107,0.0010548770304184703,3
+multilayer,Multi-layer AnomalyDINO,4,chewinggum,mean_classification_f1,0.9715709956802264,0.0074658289506167,3
+multilayer,Multi-layer AnomalyDINO,4,chewinggum,mean_segmentation_au_roc,0.9959752713174925,9.259942076827294e-05,3
+multilayer,Multi-layer AnomalyDINO,4,chewinggum,mean_au_pro,0.9466320258316397,0.004915524263790548,3
+multilayer,Multi-layer AnomalyDINO,4,fryum,mean_classification_au_roc,0.9767,0.008556284240252874,3
+multilayer,Multi-layer AnomalyDINO,4,fryum,mean_classification_ap,0.989615111108852,0.003823186143383563,3
+multilayer,Multi-layer AnomalyDINO,4,fryum,mean_classification_f1,0.9477709675729478,0.020212925154555694,3
+multilayer,Multi-layer AnomalyDINO,4,fryum,mean_segmentation_au_roc,0.9727890050426856,0.001205560304770748,3
+multilayer,Multi-layer AnomalyDINO,4,fryum,mean_au_pro,0.950370830190078,0.002596543334368053,3
+multilayer,Multi-layer AnomalyDINO,4,macaroni1,mean_classification_au_roc,0.8664000000000001,0.000217944947176946,3
+multilayer,Multi-layer AnomalyDINO,4,macaroni1,mean_classification_ap,0.8679855159631077,0.0045036369205328055,3
+multilayer,Multi-layer AnomalyDINO,4,macaroni1,mean_classification_f1,0.8130846721342172,0.007083109216630284,3
+multilayer,Multi-layer AnomalyDINO,4,macaroni1,mean_segmentation_au_roc,0.9973572146582623,0.00017475509067371064,3
+multilayer,Multi-layer AnomalyDINO,4,macaroni1,mean_au_pro,0.9711535466242828,0.0025653576468604978,3
+multilayer,Multi-layer AnomalyDINO,4,macaroni2,mean_classification_au_roc,0.7401333333333334,0.06412418290577535,3
+multilayer,Multi-layer AnomalyDINO,4,macaroni2,mean_classification_ap,0.7181611883114897,0.06286299682054138,3
+multilayer,Multi-layer AnomalyDINO,4,macaroni2,mean_classification_f1,0.7307175925925925,0.0180577366916197,3
+multilayer,Multi-layer AnomalyDINO,4,macaroni2,mean_segmentation_au_roc,0.9871607022503922,0.000984950562666081,3
+multilayer,Multi-layer AnomalyDINO,4,macaroni2,mean_au_pro,0.9393042540344104,0.011416666884903323,3
+multilayer,Multi-layer AnomalyDINO,4,pcb1,mean_classification_au_roc,0.9319666666666667,0.01714185909793142,3
+multilayer,Multi-layer AnomalyDINO,4,pcb1,mean_classification_ap,0.9355400853567845,0.017708437035979286,3
+multilayer,Multi-layer AnomalyDINO,4,pcb1,mean_classification_f1,0.8558342699078535,0.024398690387126463,3
+multilayer,Multi-layer AnomalyDINO,4,pcb1,mean_segmentation_au_roc,0.9924517169499188,0.00013472088714952085,3
+multilayer,Multi-layer AnomalyDINO,4,pcb1,mean_au_pro,0.9369192623170176,0.0009380582422101472,3
+multilayer,Multi-layer AnomalyDINO,4,pcb2,mean_classification_au_roc,0.8806333333333334,0.0072507470879443455,3
+multilayer,Multi-layer AnomalyDINO,4,pcb2,mean_classification_ap,0.9001901796054962,0.005784665274145013,3
+multilayer,Multi-layer AnomalyDINO,4,pcb2,mean_classification_f1,0.816919627457744,0.009638848701223173,3
+multilayer,Multi-layer AnomalyDINO,4,pcb2,mean_segmentation_au_roc,0.965255259955887,0.0002981054552202862,3
+multilayer,Multi-layer AnomalyDINO,4,pcb2,mean_au_pro,0.8911517780540924,0.0030809983995080947,3
+multilayer,Multi-layer AnomalyDINO,4,pcb3,mean_classification_au_roc,0.9253300330033003,0.020075483312383617,3
+multilayer,Multi-layer AnomalyDINO,4,pcb3,mean_classification_ap,0.9277578675904072,0.01839879698293496,3
+multilayer,Multi-layer AnomalyDINO,4,pcb3,mean_classification_f1,0.8553698246008357,0.010926777905686013,3
+multilayer,Multi-layer AnomalyDINO,4,pcb3,mean_segmentation_au_roc,0.9750622666950209,0.0010636514968428857,3
+multilayer,Multi-layer AnomalyDINO,4,pcb3,mean_au_pro,0.915270467198004,0.008432649083983728,3
+multilayer,Multi-layer AnomalyDINO,4,pcb4,mean_classification_au_roc,0.9846204620462046,0.008552377207522393,3
+multilayer,Multi-layer AnomalyDINO,4,pcb4,mean_classification_ap,0.9786602954576974,0.014009655615902826,3
+multilayer,Multi-layer AnomalyDINO,4,pcb4,mean_classification_f1,0.9612105711849958,0.012621668199737845,3
+multilayer,Multi-layer AnomalyDINO,4,pcb4,mean_segmentation_au_roc,0.9750133696111202,0.0020287756947431415,3
+multilayer,Multi-layer AnomalyDINO,4,pcb4,mean_au_pro,0.9037714248837446,0.007531155327311196,3
+multilayer,Multi-layer AnomalyDINO,4,pipe_fryum,mean_classification_au_roc,0.9686,0.017521415467935193,3
+multilayer,Multi-layer AnomalyDINO,4,pipe_fryum,mean_classification_ap,0.9832459357748453,0.010244596155760262,3
+multilayer,Multi-layer AnomalyDINO,4,pipe_fryum,mean_classification_f1,0.9482042321879246,0.013868127635251783,3
+multilayer,Multi-layer AnomalyDINO,4,pipe_fryum,mean_segmentation_au_roc,0.9919108680079199,0.00030379409017185357,3
+multilayer,Multi-layer AnomalyDINO,4,pipe_fryum,mean_au_pro,0.9751605280018598,0.003266570914183602,3
+multilayer,Multi-layer AnomalyDINO,8,candle,mean_classification_au_roc,0.9398666666666666,0.004289910643980061,3
+multilayer,Multi-layer AnomalyDINO,8,candle,mean_classification_ap,0.9457390288765667,0.0041359744816779525,3
+multilayer,Multi-layer AnomalyDINO,8,candle,mean_classification_f1,0.8937074829931974,0.01698553091448836,3
+multilayer,Multi-layer AnomalyDINO,8,candle,mean_segmentation_au_roc,0.9880318267315236,0.0008499047255443855,3
+multilayer,Multi-layer AnomalyDINO,8,candle,mean_au_pro,0.9669683336812674,0.0017558247630937904,3
+multilayer,Multi-layer AnomalyDINO,8,capsules,mean_classification_au_roc,0.9838055555555556,0.009115894746926222,3
+multilayer,Multi-layer AnomalyDINO,8,capsules,mean_classification_ap,0.99114225535628,0.004483773000147569,3
+multilayer,Multi-layer AnomalyDINO,8,capsules,mean_classification_f1,0.9634983498349835,0.015060357386356332,3
+multilayer,Multi-layer AnomalyDINO,8,capsules,mean_segmentation_au_roc,0.962680285226812,0.0015780864093182558,3
+multilayer,Multi-layer AnomalyDINO,8,capsules,mean_au_pro,0.962896303058742,0.006938034915889642,3
+multilayer,Multi-layer AnomalyDINO,8,cashew,mean_classification_au_roc,0.9544,0.00914111590562121,3
+multilayer,Multi-layer AnomalyDINO,8,cashew,mean_classification_ap,0.9762502970005524,0.004323045511101331,3
+multilayer,Multi-layer AnomalyDINO,8,cashew,mean_classification_f1,0.9319155232436215,0.011259877091134069,3
+multilayer,Multi-layer AnomalyDINO,8,cashew,mean_segmentation_au_roc,0.9922920442754141,6.301306544908054e-05,3
+multilayer,Multi-layer AnomalyDINO,8,cashew,mean_au_pro,0.964848590503515,0.002376422234733815,3
+multilayer,Multi-layer AnomalyDINO,8,chewinggum,mean_classification_au_roc,0.9903333333333334,0.0020816659994661968,3
+multilayer,Multi-layer AnomalyDINO,8,chewinggum,mean_classification_ap,0.9957030798726659,0.00089213310820135,3
+multilayer,Multi-layer AnomalyDINO,8,chewinggum,mean_classification_f1,0.9700295276451921,0.004687421337640252,3
+multilayer,Multi-layer AnomalyDINO,8,chewinggum,mean_segmentation_au_roc,0.9959230257434665,0.0003334404614448325,3
+multilayer,Multi-layer AnomalyDINO,8,chewinggum,mean_au_pro,0.9489195384812303,0.00234560705953232,3
+multilayer,Multi-layer AnomalyDINO,8,fryum,mean_classification_au_roc,0.9832333333333333,0.006101092798288928,3
+multilayer,Multi-layer AnomalyDINO,8,fryum,mean_classification_ap,0.992330528416438,0.0026774610065292653,3
+multilayer,Multi-layer AnomalyDINO,8,fryum,mean_classification_f1,0.9540492212706729,0.010655208686267239,3
+multilayer,Multi-layer AnomalyDINO,8,fryum,mean_segmentation_au_roc,0.9750742542024008,0.00035153349395527844,3
+multilayer,Multi-layer AnomalyDINO,8,fryum,mean_au_pro,0.9537601695787886,0.00322482622189411,3
+multilayer,Multi-layer AnomalyDINO,8,macaroni1,mean_classification_au_roc,0.8749833333333333,0.0059833797584085335,3
+multilayer,Multi-layer AnomalyDINO,8,macaroni1,mean_classification_ap,0.8772413566808243,0.004715157537889177,3
+multilayer,Multi-layer AnomalyDINO,8,macaroni1,mean_classification_f1,0.8181710809932973,0.0075654946724087666,3
+multilayer,Multi-layer AnomalyDINO,8,macaroni1,mean_segmentation_au_roc,0.9976813403932939,0.00023794988308283388,3
+multilayer,Multi-layer AnomalyDINO,8,macaroni1,mean_au_pro,0.9739361083934642,0.0026899595931471508,3
+multilayer,Multi-layer AnomalyDINO,8,macaroni2,mean_classification_au_roc,0.7327666666666667,0.015015353253697898,3
+multilayer,Multi-layer AnomalyDINO,8,macaroni2,mean_classification_ap,0.7276256750977649,0.018440376543682704,3
+multilayer,Multi-layer AnomalyDINO,8,macaroni2,mean_classification_f1,0.7252790118868204,0.003302320277604348,3
+multilayer,Multi-layer AnomalyDINO,8,macaroni2,mean_segmentation_au_roc,0.9892816845379176,0.0006707612448402263,3
+multilayer,Multi-layer AnomalyDINO,8,macaroni2,mean_au_pro,0.9489087579734611,0.00515094929350682,3
+multilayer,Multi-layer AnomalyDINO,8,pcb1,mean_classification_au_roc,0.9432333333333333,0.002565800719723437,3
+multilayer,Multi-layer AnomalyDINO,8,pcb1,mean_classification_ap,0.9483468845139283,0.004452976640444542,3
+multilayer,Multi-layer AnomalyDINO,8,pcb1,mean_classification_f1,0.8750411527359869,0.0074286536481016985,3
+multilayer,Multi-layer AnomalyDINO,8,pcb1,mean_segmentation_au_roc,0.9927963308217155,2.9011151362140436e-05,3
+multilayer,Multi-layer AnomalyDINO,8,pcb1,mean_au_pro,0.9430900875501734,0.0017648413916826482,3
+multilayer,Multi-layer AnomalyDINO,8,pcb2,mean_classification_au_roc,0.8958499999999999,0.0073923947405424364,3
+multilayer,Multi-layer AnomalyDINO,8,pcb2,mean_classification_ap,0.9154839363976351,0.007236883994811898,3
+multilayer,Multi-layer AnomalyDINO,8,pcb2,mean_classification_f1,0.8368708328322713,0.008618948500816568,3
+multilayer,Multi-layer AnomalyDINO,8,pcb2,mean_segmentation_au_roc,0.966121986846399,0.0009649512731844361,3
+multilayer,Multi-layer AnomalyDINO,8,pcb2,mean_au_pro,0.8965073069980791,0.00472656040876473,3
+multilayer,Multi-layer AnomalyDINO,8,pcb3,mean_classification_au_roc,0.9441914191419142,0.0032678267444188965,3
+multilayer,Multi-layer AnomalyDINO,8,pcb3,mean_classification_ap,0.9457762154209385,0.0028505692896207786,3
+multilayer,Multi-layer AnomalyDINO,8,pcb3,mean_classification_f1,0.8854506604506605,0.014941199153866963,3
+multilayer,Multi-layer AnomalyDINO,8,pcb3,mean_segmentation_au_roc,0.9768293318950594,0.0004040833019276766,3
+multilayer,Multi-layer AnomalyDINO,8,pcb3,mean_au_pro,0.9218348108035913,0.003033974786624091,3
+multilayer,Multi-layer AnomalyDINO,8,pcb4,mean_classification_au_roc,0.9898679867986799,0.0038376183129110366,3
+multilayer,Multi-layer AnomalyDINO,8,pcb4,mean_classification_ap,0.9874395529111489,0.006235551375530097,3
+multilayer,Multi-layer AnomalyDINO,8,pcb4,mean_classification_f1,0.9661986076084851,0.004667680590087585,3
+multilayer,Multi-layer AnomalyDINO,8,pcb4,mean_segmentation_au_roc,0.9781646195469199,0.0009178746363602573,3
+multilayer,Multi-layer AnomalyDINO,8,pcb4,mean_au_pro,0.9143020506285402,0.002259654355782349,3
+multilayer,Multi-layer AnomalyDINO,8,pipe_fryum,mean_classification_au_roc,0.9704666666666667,0.017654838807911397,3
+multilayer,Multi-layer AnomalyDINO,8,pipe_fryum,mean_classification_ap,0.9833773470151529,0.010473512722352401,3
+multilayer,Multi-layer AnomalyDINO,8,pipe_fryum,mean_classification_f1,0.953979864005818,0.014296857892141768,3
+multilayer,Multi-layer AnomalyDINO,8,pipe_fryum,mean_segmentation_au_roc,0.992642295614985,0.00022576446757648582,3
+multilayer,Multi-layer AnomalyDINO,8,pipe_fryum,mean_au_pro,0.9740986089712164,0.003887851606260409,3
+bgmask,Background-suppressed AnomalyDINO,1,candle,mean_classification_au_roc,0.89475,0.032271775594162735,3
+bgmask,Background-suppressed AnomalyDINO,1,candle,mean_classification_ap,0.9104918354297532,0.02744976521477468,3
+bgmask,Background-suppressed AnomalyDINO,1,candle,mean_classification_f1,0.839198770877864,0.028349015321310726,3
+bgmask,Background-suppressed AnomalyDINO,1,candle,mean_segmentation_au_roc,0.9847401010150142,0.0006320374479196001,3
+bgmask,Background-suppressed AnomalyDINO,1,candle,mean_au_pro,0.9601466761631624,0.003376423653103689,3
+bgmask,Background-suppressed AnomalyDINO,1,capsules,mean_classification_au_roc,0.9635555555555556,0.01274791195683668,3
+bgmask,Background-suppressed AnomalyDINO,1,capsules,mean_classification_ap,0.9795045479411343,0.007176998242763222,3
+bgmask,Background-suppressed AnomalyDINO,1,capsules,mean_classification_f1,0.9213879070442279,0.011346019706125884,3
+bgmask,Background-suppressed AnomalyDINO,1,capsules,mean_segmentation_au_roc,0.9535478445598763,0.00305621385024479,3
+bgmask,Background-suppressed AnomalyDINO,1,capsules,mean_au_pro,0.9357676525073108,0.009105704058793818,3
+bgmask,Background-suppressed AnomalyDINO,1,cashew,mean_classification_au_roc,0.9256000000000001,0.008710912696153037,3
+bgmask,Background-suppressed AnomalyDINO,1,cashew,mean_classification_ap,0.9654640133897496,0.005390524092769077,3
+bgmask,Background-suppressed AnomalyDINO,1,cashew,mean_classification_f1,0.8955696833707304,0.013529289717346004,3
+bgmask,Background-suppressed AnomalyDINO,1,cashew,mean_segmentation_au_roc,0.9891902110418961,0.0005706884909145051,3
+bgmask,Background-suppressed AnomalyDINO,1,cashew,mean_au_pro,0.9568902042426831,0.0015611806258127468,3
+bgmask,Background-suppressed AnomalyDINO,1,chewinggum,mean_classification_au_roc,0.9832666666666667,0.0063508529610858885,3
+bgmask,Background-suppressed AnomalyDINO,1,chewinggum,mean_classification_ap,0.9924882879593088,0.0025851650378009823,3
+bgmask,Background-suppressed AnomalyDINO,1,chewinggum,mean_classification_f1,0.96505516086178,0.0004001734667750444,3
+bgmask,Background-suppressed AnomalyDINO,1,chewinggum,mean_segmentation_au_roc,0.9953660844163483,0.00033080822815305627,3
+bgmask,Background-suppressed AnomalyDINO,1,chewinggum,mean_au_pro,0.9361397787396375,0.006084035837055692,3
+bgmask,Background-suppressed AnomalyDINO,1,fryum,mean_classification_au_roc,0.9199333333333334,0.027057223311591577,3
+bgmask,Background-suppressed AnomalyDINO,1,fryum,mean_classification_ap,0.9617448908006213,0.017623047443316706,3
+bgmask,Background-suppressed AnomalyDINO,1,fryum,mean_classification_f1,0.9023249605849584,0.016599025824775748,3
+bgmask,Background-suppressed AnomalyDINO,1,fryum,mean_segmentation_au_roc,0.9650235745313626,0.0011955366069219646,3
+bgmask,Background-suppressed AnomalyDINO,1,fryum,mean_au_pro,0.9340059004958895,0.0073566012432430845,3
+bgmask,Background-suppressed AnomalyDINO,1,macaroni1,mean_classification_au_roc,0.7922333333333332,0.027145825338960237,3
+bgmask,Background-suppressed AnomalyDINO,1,macaroni1,mean_classification_ap,0.8051974866733653,0.030583404238020414,3
+bgmask,Background-suppressed AnomalyDINO,1,macaroni1,mean_classification_f1,0.7470256100020166,0.016551875967034415,3
+bgmask,Background-suppressed AnomalyDINO,1,macaroni1,mean_segmentation_au_roc,0.9920744625310856,0.0008731542073563861,3
+bgmask,Background-suppressed AnomalyDINO,1,macaroni1,mean_au_pro,0.9373294086137531,0.008671728741192758,3
+bgmask,Background-suppressed AnomalyDINO,1,macaroni2,mean_classification_au_roc,0.6648999999999999,0.04185603301795338,3
+bgmask,Background-suppressed AnomalyDINO,1,macaroni2,mean_classification_ap,0.6266777862298561,0.041292544528961375,3
+bgmask,Background-suppressed AnomalyDINO,1,macaroni2,mean_classification_f1,0.7001886033746892,0.022879541178254175,3
+bgmask,Background-suppressed AnomalyDINO,1,macaroni2,mean_segmentation_au_roc,0.974287927373341,0.004350021529876999,3
+bgmask,Background-suppressed AnomalyDINO,1,macaroni2,mean_au_pro,0.8765569641481145,0.005186937771064434,3
+bgmask,Background-suppressed AnomalyDINO,1,pcb1,mean_classification_au_roc,0.8455166666666667,0.014929361450957437,3
+bgmask,Background-suppressed AnomalyDINO,1,pcb1,mean_classification_ap,0.8579568143377174,0.013520350879874158,3
+bgmask,Background-suppressed AnomalyDINO,1,pcb1,mean_classification_f1,0.7917006242711121,0.027400434271133894,3
+bgmask,Background-suppressed AnomalyDINO,1,pcb1,mean_segmentation_au_roc,0.9917450787376684,0.0004630303044349577,3
+bgmask,Background-suppressed AnomalyDINO,1,pcb1,mean_au_pro,0.9140419885622006,0.014312443394434833,3
+bgmask,Background-suppressed AnomalyDINO,1,pcb2,mean_classification_au_roc,0.7957666666666666,0.04044379845332703,3
+bgmask,Background-suppressed AnomalyDINO,1,pcb2,mean_classification_ap,0.8000567224368732,0.041165615339726964,3
+bgmask,Background-suppressed AnomalyDINO,1,pcb2,mean_classification_f1,0.7573749620509168,0.02975952676549301,3
+bgmask,Background-suppressed AnomalyDINO,1,pcb2,mean_segmentation_au_roc,0.9583677259840409,0.004013180408396305,3
+bgmask,Background-suppressed AnomalyDINO,1,pcb2,mean_au_pro,0.8544543464949718,0.02352672393713555,3
+bgmask,Background-suppressed AnomalyDINO,1,pcb3,mean_classification_au_roc,0.77503300330033,0.010492753033511557,3
+bgmask,Background-suppressed AnomalyDINO,1,pcb3,mean_classification_ap,0.8003907548948842,0.015927383223717773,3
+bgmask,Background-suppressed AnomalyDINO,1,pcb3,mean_classification_f1,0.7282034524186991,0.007019071424320405,3
+bgmask,Background-suppressed AnomalyDINO,1,pcb3,mean_segmentation_au_roc,0.9673463193048217,0.001304614771197876,3
+bgmask,Background-suppressed AnomalyDINO,1,pcb3,mean_au_pro,0.8679166548144739,0.008360345126213026,3
+bgmask,Background-suppressed AnomalyDINO,1,pcb4,mean_classification_au_roc,0.9603630363036304,0.004208017859489974,3
+bgmask,Background-suppressed AnomalyDINO,1,pcb4,mean_classification_ap,0.9404459629855929,0.002062445618065824,3
+bgmask,Background-suppressed AnomalyDINO,1,pcb4,mean_classification_f1,0.9279584984125552,0.00878588265488937,3
+bgmask,Background-suppressed AnomalyDINO,1,pcb4,mean_segmentation_au_roc,0.9657966675533595,0.001834322802376822,3
+bgmask,Background-suppressed AnomalyDINO,1,pcb4,mean_au_pro,0.8690294376297173,0.00950770211073466,3
+bgmask,Background-suppressed AnomalyDINO,1,pipe_fryum,mean_classification_au_roc,0.9235333333333333,0.028701451763514185,3
+bgmask,Background-suppressed AnomalyDINO,1,pipe_fryum,mean_classification_ap,0.9597444072210816,0.017585279794605647,3
+bgmask,Background-suppressed AnomalyDINO,1,pipe_fryum,mean_classification_f1,0.9051085376073567,0.01864985928903557,3
+bgmask,Background-suppressed AnomalyDINO,1,pipe_fryum,mean_segmentation_au_roc,0.9906827358247726,0.0004513638811653055,3
+bgmask,Background-suppressed AnomalyDINO,1,pipe_fryum,mean_au_pro,0.9630520839516344,0.0027558939576270824,3
+bgmask,Background-suppressed AnomalyDINO,2,candle,mean_classification_au_roc,0.9145,0.014131171218267836,3
+bgmask,Background-suppressed AnomalyDINO,2,candle,mean_classification_ap,0.9247548971368827,0.009267010104376897,3
+bgmask,Background-suppressed AnomalyDINO,2,candle,mean_classification_f1,0.8585053971083383,0.01787514709264237,3
+bgmask,Background-suppressed AnomalyDINO,2,candle,mean_segmentation_au_roc,0.9862312612849878,0.0003221046676758549,3
+bgmask,Background-suppressed AnomalyDINO,2,candle,mean_au_pro,0.9621452336515534,0.0021947336381418388,3
+bgmask,Background-suppressed AnomalyDINO,2,capsules,mean_classification_au_roc,0.9594999999999999,0.016575584454250784,3
+bgmask,Background-suppressed AnomalyDINO,2,capsules,mean_classification_ap,0.975785989025697,0.011208260006678007,3
+bgmask,Background-suppressed AnomalyDINO,2,capsules,mean_classification_f1,0.9258255367422147,0.007062924860919709,3
+bgmask,Background-suppressed AnomalyDINO,2,capsules,mean_segmentation_au_roc,0.955310395311184,0.0024809162425120683,3
+bgmask,Background-suppressed AnomalyDINO,2,capsules,mean_au_pro,0.942825612510124,0.009990812327617962,3
+bgmask,Background-suppressed AnomalyDINO,2,cashew,mean_classification_au_roc,0.9321333333333333,0.0028378395538390016,3
+bgmask,Background-suppressed AnomalyDINO,2,cashew,mean_classification_ap,0.9675427759792686,0.0014543427828326882,3
+bgmask,Background-suppressed AnomalyDINO,2,cashew,mean_classification_f1,0.9023119942709417,0.003499825956415127,3
+bgmask,Background-suppressed AnomalyDINO,2,cashew,mean_segmentation_au_roc,0.9920719994383123,0.0011014059240433951,3
+bgmask,Background-suppressed AnomalyDINO,2,cashew,mean_au_pro,0.964002000818351,0.006018649423090776,3
+bgmask,Background-suppressed AnomalyDINO,2,chewinggum,mean_classification_au_roc,0.9842,0.001969771560359252,3
+bgmask,Background-suppressed AnomalyDINO,2,chewinggum,mean_classification_ap,0.9929334193837195,0.0007853530464402721,3
+bgmask,Background-suppressed AnomalyDINO,2,chewinggum,mean_classification_f1,0.9597129471383993,0.005260577012068359,3
+bgmask,Background-suppressed AnomalyDINO,2,chewinggum,mean_segmentation_au_roc,0.9954869545631494,0.0002464998824312934,3
+bgmask,Background-suppressed AnomalyDINO,2,chewinggum,mean_au_pro,0.9399314073285137,0.004811874574660347,3
+bgmask,Background-suppressed AnomalyDINO,2,fryum,mean_classification_au_roc,0.9356666666666666,0.03404545980499204,3
+bgmask,Background-suppressed AnomalyDINO,2,fryum,mean_classification_ap,0.968725118414425,0.019850203678640876,3
+bgmask,Background-suppressed AnomalyDINO,2,fryum,mean_classification_f1,0.9191470258136926,0.01818899762646563,3
+bgmask,Background-suppressed AnomalyDINO,2,fryum,mean_segmentation_au_roc,0.9680510774960988,0.0021005424410137706,3
+bgmask,Background-suppressed AnomalyDINO,2,fryum,mean_au_pro,0.9384352066805435,0.005307837449906713,3
+bgmask,Background-suppressed AnomalyDINO,2,macaroni1,mean_classification_au_roc,0.8203,0.023471685069461838,3
+bgmask,Background-suppressed AnomalyDINO,2,macaroni1,mean_classification_ap,0.8284650433396413,0.022101222235002882,3
+bgmask,Background-suppressed AnomalyDINO,2,macaroni1,mean_classification_f1,0.7638846653419517,0.020570680947974155,3
+bgmask,Background-suppressed AnomalyDINO,2,macaroni1,mean_segmentation_au_roc,0.993981250685488,0.0007710076774135268,3
+bgmask,Background-suppressed AnomalyDINO,2,macaroni1,mean_au_pro,0.9504895951736442,0.007782219021742723,3
+bgmask,Background-suppressed AnomalyDINO,2,macaroni2,mean_classification_au_roc,0.70595,0.09771925347647718,3
+bgmask,Background-suppressed AnomalyDINO,2,macaroni2,mean_classification_ap,0.6654848979478923,0.07564167068266528,3
+bgmask,Background-suppressed AnomalyDINO,2,macaroni2,mean_classification_f1,0.7274867907310792,0.061220938798104765,3
+bgmask,Background-suppressed AnomalyDINO,2,macaroni2,mean_segmentation_au_roc,0.9802238621824388,0.0024695392328693212,3
+bgmask,Background-suppressed AnomalyDINO,2,macaroni2,mean_au_pro,0.8963819754981633,0.004823141070147179,3
+bgmask,Background-suppressed AnomalyDINO,2,pcb1,mean_classification_au_roc,0.8854333333333333,0.023184980770605254,3
+bgmask,Background-suppressed AnomalyDINO,2,pcb1,mean_classification_ap,0.8932295347264437,0.025847417040577997,3
+bgmask,Background-suppressed AnomalyDINO,2,pcb1,mean_classification_f1,0.8145667856323967,0.020933225848410918,3
+bgmask,Background-suppressed AnomalyDINO,2,pcb1,mean_segmentation_au_roc,0.9924170387902956,0.00023803995645541956,3
+bgmask,Background-suppressed AnomalyDINO,2,pcb1,mean_au_pro,0.9243723164562132,0.008420963325971127,3
+bgmask,Background-suppressed AnomalyDINO,2,pcb2,mean_classification_au_roc,0.8375666666666667,0.024925104479888077,3
+bgmask,Background-suppressed AnomalyDINO,2,pcb2,mean_classification_ap,0.8544025530836866,0.018173676586805576,3
+bgmask,Background-suppressed AnomalyDINO,2,pcb2,mean_classification_f1,0.7807066077781467,0.0218824896923241,3
+bgmask,Background-suppressed AnomalyDINO,2,pcb2,mean_segmentation_au_roc,0.9606203900868829,0.0025340948121671744,3
+bgmask,Background-suppressed AnomalyDINO,2,pcb2,mean_au_pro,0.8617352668043483,0.016320353343903724,3
+bgmask,Background-suppressed AnomalyDINO,2,pcb3,mean_classification_au_roc,0.879851485148515,0.019513932193486672,3
+bgmask,Background-suppressed AnomalyDINO,2,pcb3,mean_classification_ap,0.8905286807780372,0.014377551359731998,3
+bgmask,Background-suppressed AnomalyDINO,2,pcb3,mean_classification_f1,0.8082922824302136,0.01743093082558461,3
+bgmask,Background-suppressed AnomalyDINO,2,pcb3,mean_segmentation_au_roc,0.9717532113649453,0.0007821321115064758,3
+bgmask,Background-suppressed AnomalyDINO,2,pcb3,mean_au_pro,0.887718572428858,0.011820952811955292,3
+bgmask,Background-suppressed AnomalyDINO,2,pcb4,mean_classification_au_roc,0.9662376237623763,0.0007139705495968763,3
+bgmask,Background-suppressed AnomalyDINO,2,pcb4,mean_classification_ap,0.9440427083280447,0.0038616754733209204,3
+bgmask,Background-suppressed AnomalyDINO,2,pcb4,mean_classification_f1,0.9424872861766064,0.0006406105622076674,3
+bgmask,Background-suppressed AnomalyDINO,2,pcb4,mean_segmentation_au_roc,0.9703910939343522,0.0032319453858348367,3
+bgmask,Background-suppressed AnomalyDINO,2,pcb4,mean_au_pro,0.883997788689313,0.010486860906327878,3
+bgmask,Background-suppressed AnomalyDINO,2,pipe_fryum,mean_classification_au_roc,0.9342,0.02080480713681336,3
+bgmask,Background-suppressed AnomalyDINO,2,pipe_fryum,mean_classification_ap,0.9655625808551503,0.012500173814403376,3
+bgmask,Background-suppressed AnomalyDINO,2,pipe_fryum,mean_classification_f1,0.9135877801706948,0.020256068027988558,3
+bgmask,Background-suppressed AnomalyDINO,2,pipe_fryum,mean_segmentation_au_roc,0.9905034700238646,0.0016022171200015085,3
+bgmask,Background-suppressed AnomalyDINO,2,pipe_fryum,mean_au_pro,0.9712543270494649,0.00635782291670108,3
+bgmask,Background-suppressed AnomalyDINO,4,candle,mean_classification_au_roc,0.9243666666666667,0.010951864377051684,3
+bgmask,Background-suppressed AnomalyDINO,4,candle,mean_classification_ap,0.9347578792620727,0.007685685509435202,3
+bgmask,Background-suppressed AnomalyDINO,4,candle,mean_classification_f1,0.8824091107283912,0.016637330193126482,3
+bgmask,Background-suppressed AnomalyDINO,4,candle,mean_segmentation_au_roc,0.9871649147016064,0.0001933884379479797,3
+bgmask,Background-suppressed AnomalyDINO,4,candle,mean_au_pro,0.9651606763607741,0.002567549461615624,3
+bgmask,Background-suppressed AnomalyDINO,4,capsules,mean_classification_au_roc,0.9686111111111111,0.014550041364329679,3
+bgmask,Background-suppressed AnomalyDINO,4,capsules,mean_classification_ap,0.9818366619988574,0.00880344046832518,3
+bgmask,Background-suppressed AnomalyDINO,4,capsules,mean_classification_f1,0.9288928914856956,0.019829850435603338,3
+bgmask,Background-suppressed AnomalyDINO,4,capsules,mean_segmentation_au_roc,0.9590844685415018,0.0011446468914959403,3
+bgmask,Background-suppressed AnomalyDINO,4,capsules,mean_au_pro,0.952305567164562,0.005639000382391808,3
+bgmask,Background-suppressed AnomalyDINO,4,cashew,mean_classification_au_roc,0.9354666666666667,0.01066083173740836,3
+bgmask,Background-suppressed AnomalyDINO,4,cashew,mean_classification_ap,0.9680575225278923,0.005689802651085681,3
+bgmask,Background-suppressed AnomalyDINO,4,cashew,mean_classification_f1,0.9067915615367038,0.011875241439168186,3
+bgmask,Background-suppressed AnomalyDINO,4,cashew,mean_segmentation_au_roc,0.9931494752151234,0.0006471641510621146,3
+bgmask,Background-suppressed AnomalyDINO,4,cashew,mean_au_pro,0.95881329525728,0.00549759685055807,3
+bgmask,Background-suppressed AnomalyDINO,4,chewinggum,mean_classification_au_roc,0.9878,0.0017776388834631093,3
+bgmask,Background-suppressed AnomalyDINO,4,chewinggum,mean_classification_ap,0.9944910835691291,0.0008666248643239259,3
+bgmask,Background-suppressed AnomalyDINO,4,chewinggum,mean_classification_f1,0.9666188262246479,0.005074088247935798,3
+bgmask,Background-suppressed AnomalyDINO,4,chewinggum,mean_segmentation_au_roc,0.995671434727306,9.833964586128532e-05,3
+bgmask,Background-suppressed AnomalyDINO,4,chewinggum,mean_au_pro,0.941018707602071,0.0037615836089759033,3
+bgmask,Background-suppressed AnomalyDINO,4,fryum,mean_classification_au_roc,0.9668,0.0074538580614337355,3
+bgmask,Background-suppressed AnomalyDINO,4,fryum,mean_classification_ap,0.9851625253274533,0.003249184338383114,3
+bgmask,Background-suppressed AnomalyDINO,4,fryum,mean_classification_f1,0.9399700803209838,0.0054576662139399585,3
+bgmask,Background-suppressed AnomalyDINO,4,fryum,mean_segmentation_au_roc,0.9709996370223384,0.002061825296894077,3
+bgmask,Background-suppressed AnomalyDINO,4,fryum,mean_au_pro,0.9389588460129733,0.0025973937134288164,3
+bgmask,Background-suppressed AnomalyDINO,4,macaroni1,mean_classification_au_roc,0.8429333333333333,0.00929950715539983,3
+bgmask,Background-suppressed AnomalyDINO,4,macaroni1,mean_classification_ap,0.8544115666913377,0.014177795423534438,3
+bgmask,Background-suppressed AnomalyDINO,4,macaroni1,mean_classification_f1,0.7789549622019801,0.01065273188668591,3
+bgmask,Background-suppressed AnomalyDINO,4,macaroni1,mean_segmentation_au_roc,0.9950484594092881,0.00034070117342594776,3
+bgmask,Background-suppressed AnomalyDINO,4,macaroni1,mean_au_pro,0.9569574232027332,0.00193888770179037,3
+bgmask,Background-suppressed AnomalyDINO,4,macaroni2,mean_classification_au_roc,0.7597666666666667,0.05778170846672268,3
+bgmask,Background-suppressed AnomalyDINO,4,macaroni2,mean_classification_ap,0.7236085307991053,0.03886241058191212,3
+bgmask,Background-suppressed AnomalyDINO,4,macaroni2,mean_classification_f1,0.745227532432614,0.03808538359565206,3
+bgmask,Background-suppressed AnomalyDINO,4,macaroni2,mean_segmentation_au_roc,0.9836975162244173,0.0008536816309528065,3
+bgmask,Background-suppressed AnomalyDINO,4,macaroni2,mean_au_pro,0.9246582107810571,0.008561257295366557,3
+bgmask,Background-suppressed AnomalyDINO,4,pcb1,mean_classification_au_roc,0.9065,0.020112931163806042,3
+bgmask,Background-suppressed AnomalyDINO,4,pcb1,mean_classification_ap,0.9109415193168192,0.021065230128498105,3
+bgmask,Background-suppressed AnomalyDINO,4,pcb1,mean_classification_f1,0.8323790961479881,0.02748340548532157,3
+bgmask,Background-suppressed AnomalyDINO,4,pcb1,mean_segmentation_au_roc,0.9928542562140827,0.00016019108619652224,3
+bgmask,Background-suppressed AnomalyDINO,4,pcb1,mean_au_pro,0.9309434716648273,0.0035734312632797007,3
+bgmask,Background-suppressed AnomalyDINO,4,pcb2,mean_classification_au_roc,0.8611000000000001,0.022083704399398187,3
+bgmask,Background-suppressed AnomalyDINO,4,pcb2,mean_classification_ap,0.8767976075375404,0.023745801939415,3
+bgmask,Background-suppressed AnomalyDINO,4,pcb2,mean_classification_f1,0.788601182099634,0.021805635414077755,3
+bgmask,Background-suppressed AnomalyDINO,4,pcb2,mean_segmentation_au_roc,0.9627697114444319,0.00033153947530748174,3
+bgmask,Background-suppressed AnomalyDINO,4,pcb2,mean_au_pro,0.8711685148795557,0.0010990607639670433,3
+bgmask,Background-suppressed AnomalyDINO,4,pcb3,mean_classification_au_roc,0.9052640264026403,0.01332688837143441,3
+bgmask,Background-suppressed AnomalyDINO,4,pcb3,mean_classification_ap,0.909757928248144,0.012473719326773679,3
+bgmask,Background-suppressed AnomalyDINO,4,pcb3,mean_classification_f1,0.8360918502467799,0.00921000291811249,3
+bgmask,Background-suppressed AnomalyDINO,4,pcb3,mean_segmentation_au_roc,0.9733826649944382,0.0012143175594653331,3
+bgmask,Background-suppressed AnomalyDINO,4,pcb3,mean_au_pro,0.8919144381414273,0.01421455518089341,3
+bgmask,Background-suppressed AnomalyDINO,4,pcb4,mean_classification_au_roc,0.98,0.008499295022576691,3
+bgmask,Background-suppressed AnomalyDINO,4,pcb4,mean_classification_ap,0.9673488235799876,0.016212887912182082,3
+bgmask,Background-suppressed AnomalyDINO,4,pcb4,mean_classification_f1,0.9608135285258964,0.009572792571331548,3
+bgmask,Background-suppressed AnomalyDINO,4,pcb4,mean_segmentation_au_roc,0.9742493464826517,0.001775991588990604,3
+bgmask,Background-suppressed AnomalyDINO,4,pcb4,mean_au_pro,0.898637519730736,0.006228202067663439,3
+bgmask,Background-suppressed AnomalyDINO,4,pipe_fryum,mean_classification_au_roc,0.9649333333333333,0.017895623301056953,3
+bgmask,Background-suppressed AnomalyDINO,4,pipe_fryum,mean_classification_ap,0.9812720344277608,0.010524839998214235,3
+bgmask,Background-suppressed AnomalyDINO,4,pipe_fryum,mean_classification_f1,0.9435761119971646,0.014052127193492301,3
+bgmask,Background-suppressed AnomalyDINO,4,pipe_fryum,mean_segmentation_au_roc,0.991736527790512,0.0004583888778036877,3
+bgmask,Background-suppressed AnomalyDINO,4,pipe_fryum,mean_au_pro,0.9735921712971777,0.004662353091466513,3
+bgmask,Background-suppressed AnomalyDINO,8,candle,mean_classification_au_roc,0.9318,0.0027221315177632746,3
+bgmask,Background-suppressed AnomalyDINO,8,candle,mean_classification_ap,0.9397526665781087,0.001715595979592806,3
+bgmask,Background-suppressed AnomalyDINO,8,candle,mean_classification_f1,0.8870599228402627,0.009925140598611642,3
+bgmask,Background-suppressed AnomalyDINO,8,candle,mean_segmentation_au_roc,0.9873645810244156,0.0009798735327968728,3
+bgmask,Background-suppressed AnomalyDINO,8,candle,mean_au_pro,0.9674813721343657,0.0011935014906276165,3
+bgmask,Background-suppressed AnomalyDINO,8,capsules,mean_classification_au_roc,0.9768888888888888,0.009430054396763941,3
+bgmask,Background-suppressed AnomalyDINO,8,capsules,mean_classification_ap,0.9869742081383176,0.005571773445845451,3
+bgmask,Background-suppressed AnomalyDINO,8,capsules,mean_classification_f1,0.9389262307903309,0.01569979656855743,3
+bgmask,Background-suppressed AnomalyDINO,8,capsules,mean_segmentation_au_roc,0.961761036601316,0.0013746645927888343,3
+bgmask,Background-suppressed AnomalyDINO,8,capsules,mean_au_pro,0.9605100661315316,0.004897208874583535,3
+bgmask,Background-suppressed AnomalyDINO,8,cashew,mean_classification_au_roc,0.9479333333333333,0.009582449234581649,3
+bgmask,Background-suppressed AnomalyDINO,8,cashew,mean_classification_ap,0.9743268841900097,0.0042862312836591705,3
+bgmask,Background-suppressed AnomalyDINO,8,cashew,mean_classification_f1,0.9300611834582474,0.012494542378617244,3
+bgmask,Background-suppressed AnomalyDINO,8,cashew,mean_segmentation_au_roc,0.9940195013464695,0.00017007577971021209,3
+bgmask,Background-suppressed AnomalyDINO,8,cashew,mean_au_pro,0.9612366613360307,0.0014110746244584763,3
+bgmask,Background-suppressed AnomalyDINO,8,chewinggum,mean_classification_au_roc,0.9876666666666667,0.003827967258654903,3
+bgmask,Background-suppressed AnomalyDINO,8,chewinggum,mean_classification_ap,0.994600251327103,0.0014977914780847788,3
+bgmask,Background-suppressed AnomalyDINO,8,chewinggum,mean_classification_f1,0.9698969896989699,0.00034644480599428006,3
+bgmask,Background-suppressed AnomalyDINO,8,chewinggum,mean_segmentation_au_roc,0.9956527824731344,0.000357681876278182,3
+bgmask,Background-suppressed AnomalyDINO,8,chewinggum,mean_au_pro,0.944122509488427,0.0014691483019164265,3
+bgmask,Background-suppressed AnomalyDINO,8,fryum,mean_classification_au_roc,0.9758,0.00892860571421991,3
+bgmask,Background-suppressed AnomalyDINO,8,fryum,mean_classification_ap,0.9889915413232099,0.003870969956269334,3
+bgmask,Background-suppressed AnomalyDINO,8,fryum,mean_classification_f1,0.9508645200587212,0.012674789455964553,3
+bgmask,Background-suppressed AnomalyDINO,8,fryum,mean_segmentation_au_roc,0.9738879052962175,0.00019480780255342882,3
+bgmask,Background-suppressed AnomalyDINO,8,fryum,mean_au_pro,0.9442434041170378,0.003600228081081226,3
+bgmask,Background-suppressed AnomalyDINO,8,macaroni1,mean_classification_au_roc,0.8530333333333333,0.016785435154720675,3
+bgmask,Background-suppressed AnomalyDINO,8,macaroni1,mean_classification_ap,0.8591591937543187,0.013694064534763635,3
+bgmask,Background-suppressed AnomalyDINO,8,macaroni1,mean_classification_f1,0.7923081291495008,0.014238683814952455,3
+bgmask,Background-suppressed AnomalyDINO,8,macaroni1,mean_segmentation_au_roc,0.9959410880341313,0.0005571223418773253,3
+bgmask,Background-suppressed AnomalyDINO,8,macaroni1,mean_au_pro,0.960985252306889,0.005092455149980556,3
+bgmask,Background-suppressed AnomalyDINO,8,macaroni2,mean_classification_au_roc,0.7564333333333333,0.018063383773073427,3
+bgmask,Background-suppressed AnomalyDINO,8,macaroni2,mean_classification_ap,0.7356993656878857,0.014324033746275742,3
+bgmask,Background-suppressed AnomalyDINO,8,macaroni2,mean_classification_f1,0.7421284359287107,0.016426708804257357,3
+bgmask,Background-suppressed AnomalyDINO,8,macaroni2,mean_segmentation_au_roc,0.9876058677937799,0.0010370535467261873,3
+bgmask,Background-suppressed AnomalyDINO,8,macaroni2,mean_au_pro,0.941878116890457,0.008048476381870475,3
+bgmask,Background-suppressed AnomalyDINO,8,pcb1,mean_classification_au_roc,0.9254666666666665,0.0031374086972107097,3
+bgmask,Background-suppressed AnomalyDINO,8,pcb1,mean_classification_ap,0.9335632476711916,0.005547222513056404,3
+bgmask,Background-suppressed AnomalyDINO,8,pcb1,mean_classification_f1,0.8511891705574532,0.005892016174760718,3
+bgmask,Background-suppressed AnomalyDINO,8,pcb1,mean_segmentation_au_roc,0.9932181308899967,5.719678821886201e-05,3
+bgmask,Background-suppressed AnomalyDINO,8,pcb1,mean_au_pro,0.9387256847402025,0.0006591335619497735,3
+bgmask,Background-suppressed AnomalyDINO,8,pcb2,mean_classification_au_roc,0.8789999999999999,0.011326076107814154,3
+bgmask,Background-suppressed AnomalyDINO,8,pcb2,mean_classification_ap,0.8976330163248502,0.01073114762723587,3
+bgmask,Background-suppressed AnomalyDINO,8,pcb2,mean_classification_f1,0.8187929530786674,0.018481789369599905,3
+bgmask,Background-suppressed AnomalyDINO,8,pcb2,mean_segmentation_au_roc,0.9641992144403667,0.0008740323855010196,3
+bgmask,Background-suppressed AnomalyDINO,8,pcb2,mean_au_pro,0.8778741305869646,0.004005523551102906,3
+bgmask,Background-suppressed AnomalyDINO,8,pcb3,mean_classification_au_roc,0.9267656765676566,0.0039669912082684645,3
+bgmask,Background-suppressed AnomalyDINO,8,pcb3,mean_classification_ap,0.9286999155428689,0.0026769898733896803,3
+bgmask,Background-suppressed AnomalyDINO,8,pcb3,mean_classification_f1,0.8542757195986469,0.012850961651607058,3
+bgmask,Background-suppressed AnomalyDINO,8,pcb3,mean_segmentation_au_roc,0.9755360625406876,8.87297652025133e-05,3
+bgmask,Background-suppressed AnomalyDINO,8,pcb3,mean_au_pro,0.902773016839856,0.004489292621180917,3
+bgmask,Background-suppressed AnomalyDINO,8,pcb4,mean_classification_au_roc,0.986996699669967,0.005496015732849093,3
+bgmask,Background-suppressed AnomalyDINO,8,pcb4,mean_classification_ap,0.9804606059557429,0.010534160520374147,3
+bgmask,Background-suppressed AnomalyDINO,8,pcb4,mean_classification_f1,0.9655155759478387,0.00495914570392752,3
+bgmask,Background-suppressed AnomalyDINO,8,pcb4,mean_segmentation_au_roc,0.9771350301894923,0.0004095911901355522,3
+bgmask,Background-suppressed AnomalyDINO,8,pcb4,mean_au_pro,0.9082251946879971,0.0002361752521686739,3
+bgmask,Background-suppressed AnomalyDINO,8,pipe_fryum,mean_classification_au_roc,0.9654666666666668,0.022171453117315814,3
+bgmask,Background-suppressed AnomalyDINO,8,pipe_fryum,mean_classification_ap,0.9803316682679335,0.013062561044658074,3
+bgmask,Background-suppressed AnomalyDINO,8,pipe_fryum,mean_classification_f1,0.9512011852740262,0.013513891601688735,3
+bgmask,Background-suppressed AnomalyDINO,8,pipe_fryum,mean_segmentation_au_roc,0.9923349024993012,0.00021499171457040465,3
+bgmask,Background-suppressed AnomalyDINO,8,pipe_fryum,mean_au_pro,0.9711656805118788,0.006929459301508515,3
+anomalydino,AnomalyDINO,1,candle,mean_classification_au_roc,0.9001166666666668,0.03129158566345481,3
+anomalydino,AnomalyDINO,1,candle,mean_classification_ap,0.9150238713400499,0.026593901530279702,3
+anomalydino,AnomalyDINO,1,candle,mean_classification_f1,0.8401696822488901,0.02688381046626924,3
+anomalydino,AnomalyDINO,1,candle,mean_segmentation_au_roc,0.9850354404204354,0.0005893680456078516,3
+anomalydino,AnomalyDINO,1,candle,mean_au_pro,0.9605513341119236,0.0032444256125021037,3
+anomalydino,AnomalyDINO,1,capsules,mean_classification_au_roc,0.9768888888888889,0.01025553147944692,3
+anomalydino,AnomalyDINO,1,capsules,mean_classification_ap,0.9870979139816901,0.005458677506939682,3
+anomalydino,AnomalyDINO,1,capsules,mean_classification_f1,0.941072756039834,0.015373325322166285,3
+anomalydino,AnomalyDINO,1,capsules,mean_segmentation_au_roc,0.9571412452933808,0.002474303099944441,3
+anomalydino,AnomalyDINO,1,capsules,mean_au_pro,0.9447304552170795,0.00907911329437242,3
+anomalydino,AnomalyDINO,1,cashew,mean_classification_au_roc,0.9357333333333333,0.005873102530463172,3
+anomalydino,AnomalyDINO,1,cashew,mean_classification_ap,0.9704765828338884,0.002020524503822019,3
+anomalydino,AnomalyDINO,1,cashew,mean_classification_f1,0.9115646258503401,0.011782658554890335,3
+anomalydino,AnomalyDINO,1,cashew,mean_segmentation_au_roc,0.9896917060373963,0.0008855175425555342,3
+anomalydino,AnomalyDINO,1,cashew,mean_au_pro,0.9591758930544619,0.00211081444859935,3
+anomalydino,AnomalyDINO,1,chewinggum,mean_classification_au_roc,0.9849999999999999,0.00504777178564964,3
+anomalydino,AnomalyDINO,1,chewinggum,mean_classification_ap,0.9932489236762484,0.0019418492256639225,3
+anomalydino,AnomalyDINO,1,chewinggum,mean_classification_f1,0.965158834724052,0.005127881682956316,3
+anomalydino,AnomalyDINO,1,chewinggum,mean_segmentation_au_roc,0.9954929112227915,0.0001899697819616362,3
+anomalydino,AnomalyDINO,1,chewinggum,mean_au_pro,0.9393656609062218,0.005672366122651895,3
+anomalydino,AnomalyDINO,1,fryum,mean_classification_au_roc,0.9572666666666666,0.01629273866890811,3
+anomalydino,AnomalyDINO,1,fryum,mean_classification_ap,0.9816408328179252,0.006755609784442443,3
+anomalydino,AnomalyDINO,1,fryum,mean_classification_f1,0.9271445801296547,0.01146672344548157,3
+anomalydino,AnomalyDINO,1,fryum,mean_segmentation_au_roc,0.9664008901235507,0.001538166066600219,3
+anomalydino,AnomalyDINO,1,fryum,mean_au_pro,0.9366179380664551,0.008053523446359671,3
+anomalydino,AnomalyDINO,1,macaroni1,mean_classification_au_roc,0.8298833333333334,0.019747805785284907,3
+anomalydino,AnomalyDINO,1,macaroni1,mean_classification_ap,0.8434191060554562,0.020800241851894666,3
+anomalydino,AnomalyDINO,1,macaroni1,mean_classification_f1,0.7791254033604096,0.022097186100390846,3
+anomalydino,AnomalyDINO,1,macaroni1,mean_segmentation_au_roc,0.9929131006238586,0.000767142428310343,3
+anomalydino,AnomalyDINO,1,macaroni1,mean_au_pro,0.9412879106873393,0.00852968484338004,3
+anomalydino,AnomalyDINO,1,macaroni2,mean_classification_au_roc,0.6473833333333333,0.031019523422085877,3
+anomalydino,AnomalyDINO,1,macaroni2,mean_classification_ap,0.6183342758367303,0.0042961734459574024,3
+anomalydino,AnomalyDINO,1,macaroni2,mean_classification_f1,0.692737962083218,0.015495635499233771,3
+anomalydino,AnomalyDINO,1,macaroni2,mean_segmentation_au_roc,0.9771603232657361,0.0034181431034800438,3
+anomalydino,AnomalyDINO,1,macaroni2,mean_au_pro,0.8878553397727909,0.007943606504928782,3
+anomalydino,AnomalyDINO,1,pcb1,mean_classification_au_roc,0.8537833333333333,0.015036317146606469,3
+anomalydino,AnomalyDINO,1,pcb1,mean_classification_ap,0.8627915998460379,0.014226382042497807,3
+anomalydino,AnomalyDINO,1,pcb1,mean_classification_f1,0.800500129759389,0.03335125769402963,3
+anomalydino,AnomalyDINO,1,pcb1,mean_segmentation_au_roc,0.9918793648894507,0.00041328103474679755,3
+anomalydino,AnomalyDINO,1,pcb1,mean_au_pro,0.9170448525532301,0.01391514595118434,3
+anomalydino,AnomalyDINO,1,pcb2,mean_classification_au_roc,0.8112833333333334,0.03978047050165867,3
+anomalydino,AnomalyDINO,1,pcb2,mean_classification_ap,0.8153284742107233,0.03975331358656917,3
+anomalydino,AnomalyDINO,1,pcb2,mean_classification_f1,0.7714272627701723,0.0414966174449794,3
+anomalydino,AnomalyDINO,1,pcb2,mean_segmentation_au_roc,0.9594664083918056,0.0037680358956717693,3
+anomalydino,AnomalyDINO,1,pcb2,mean_au_pro,0.8607863774675151,0.02281112041783934,3
+anomalydino,AnomalyDINO,1,pcb3,mean_classification_au_roc,0.8097359735973596,0.0529021800698688,3
+anomalydino,AnomalyDINO,1,pcb3,mean_classification_ap,0.8333328442888329,0.040408545272954635,3
+anomalydino,AnomalyDINO,1,pcb3,mean_classification_f1,0.7477815854952308,0.04080348832479239,3
+anomalydino,AnomalyDINO,1,pcb3,mean_segmentation_au_roc,0.9681035640977722,0.0010089115795017887,3
+anomalydino,AnomalyDINO,1,pcb3,mean_au_pro,0.8774388841559447,0.005493196691941083,3
+anomalydino,AnomalyDINO,1,pcb4,mean_classification_au_roc,0.961039603960396,0.003968741207718861,3
+anomalydino,AnomalyDINO,1,pcb4,mean_classification_ap,0.9411105029732458,0.0023022870063806617,3
+anomalydino,AnomalyDINO,1,pcb4,mean_classification_f1,0.9296782426396865,0.010349671505334137,3
+anomalydino,AnomalyDINO,1,pcb4,mean_segmentation_au_roc,0.966246613762376,0.0017199559980078131,3
+anomalydino,AnomalyDINO,1,pcb4,mean_au_pro,0.8723497039672963,0.008402075754613473,3
+anomalydino,AnomalyDINO,1,pipe_fryum,mean_classification_au_roc,0.9213999999999999,0.02784744153418761,3
+anomalydino,AnomalyDINO,1,pipe_fryum,mean_classification_ap,0.9583791245801456,0.016857193797056653,3
+anomalydino,AnomalyDINO,1,pipe_fryum,mean_classification_f1,0.9033258909185692,0.016512760994920564,3
+anomalydino,AnomalyDINO,1,pipe_fryum,mean_segmentation_au_roc,0.9907714975013292,0.00042925494873158657,3
+anomalydino,AnomalyDINO,1,pipe_fryum,mean_au_pro,0.9638383346013469,0.0024729603158133886,3
+anomalydino,AnomalyDINO,2,candle,mean_classification_au_roc,0.9191833333333334,0.01186110590684246,3
+anomalydino,AnomalyDINO,2,candle,mean_classification_ap,0.9279346794368711,0.007892755108544647,3
+anomalydino,AnomalyDINO,2,candle,mean_classification_f1,0.8591994817340954,0.015563500630270653,3
+anomalydino,AnomalyDINO,2,candle,mean_segmentation_au_roc,0.986439412728231,0.00034457653203645187,3
+anomalydino,AnomalyDINO,2,candle,mean_au_pro,0.9625122992293097,0.0025017008546368547,3
+anomalydino,AnomalyDINO,2,capsules,mean_classification_au_roc,0.9775555555555556,0.00703233273556532,3
+anomalydino,AnomalyDINO,2,capsules,mean_classification_ap,0.9869777134098153,0.0039596847012714695,3
+anomalydino,AnomalyDINO,2,capsules,mean_classification_f1,0.9419889003825755,0.010063870466237749,3
+anomalydino,AnomalyDINO,2,capsules,mean_segmentation_au_roc,0.9586467529136399,0.0018897491688972476,3
+anomalydino,AnomalyDINO,2,capsules,mean_au_pro,0.9512688392698601,0.008484638857337847,3
+anomalydino,AnomalyDINO,2,cashew,mean_classification_au_roc,0.9342,0.0019078784028339663,3
+anomalydino,AnomalyDINO,2,cashew,mean_classification_ap,0.9691129336708973,0.000773738365624905,3
+anomalydino,AnomalyDINO,2,cashew,mean_classification_f1,0.911965811965812,0.011562178853392054,3
+anomalydino,AnomalyDINO,2,cashew,mean_segmentation_au_roc,0.9923812972449038,0.0010830361841763511,3
+anomalydino,AnomalyDINO,2,cashew,mean_au_pro,0.9656759610109115,0.005922054476307915,3
+anomalydino,AnomalyDINO,2,chewinggum,mean_classification_au_roc,0.9857333333333332,0.002419366308216548,3
+anomalydino,AnomalyDINO,2,chewinggum,mean_classification_ap,0.9936217114967741,0.0009982706933135887,3
+anomalydino,AnomalyDINO,2,chewinggum,mean_classification_f1,0.9631452903727226,0.008122339723056685,3
+anomalydino,AnomalyDINO,2,chewinggum,mean_segmentation_au_roc,0.9955550518947316,0.00024497507450912134,3
+anomalydino,AnomalyDINO,2,chewinggum,mean_au_pro,0.9420026981448678,0.004765356586255709,3
+anomalydino,AnomalyDINO,2,fryum,mean_classification_au_roc,0.9701333333333334,0.009304479208066074,3
+anomalydino,AnomalyDINO,2,fryum,mean_classification_ap,0.9871264828020779,0.0037087919427917365,3
+anomalydino,AnomalyDINO,2,fryum,mean_classification_f1,0.9504626562666951,0.008889089399002082,3
+anomalydino,AnomalyDINO,2,fryum,mean_segmentation_au_roc,0.9693368343285402,0.002149316611488317,3
+anomalydino,AnomalyDINO,2,fryum,mean_au_pro,0.9409356865631165,0.00561415540814116,3
+anomalydino,AnomalyDINO,2,macaroni1,mean_classification_au_roc,0.8523833333333334,0.018114519958677747,3
+anomalydino,AnomalyDINO,2,macaroni1,mean_classification_ap,0.8603981901165394,0.018418310447890825,3
+anomalydino,AnomalyDINO,2,macaroni1,mean_classification_f1,0.7942939244663383,0.01716747590541275,3
+anomalydino,AnomalyDINO,2,macaroni1,mean_segmentation_au_roc,0.9945151465596863,0.0006682075537420575,3
+anomalydino,AnomalyDINO,2,macaroni1,mean_au_pro,0.9532530171277753,0.007417618037516698,3
+anomalydino,AnomalyDINO,2,macaroni2,mean_classification_au_roc,0.6999333333333334,0.0981000679578425,3
+anomalydino,AnomalyDINO,2,macaroni2,mean_classification_ap,0.6651077983731232,0.06873429592183801,3
+anomalydino,AnomalyDINO,2,macaroni2,mean_classification_f1,0.7193565145954257,0.05371321717753586,3
+anomalydino,AnomalyDINO,2,macaroni2,mean_segmentation_au_roc,0.982060038155006,0.0019603576269677,3
+anomalydino,AnomalyDINO,2,macaroni2,mean_au_pro,0.9044458111896633,0.0034339450472726874,3
+anomalydino,AnomalyDINO,2,pcb1,mean_classification_au_roc,0.8924666666666666,0.021918732475518166,3
+anomalydino,AnomalyDINO,2,pcb1,mean_classification_ap,0.8980653788106148,0.02417238904233158,3
+anomalydino,AnomalyDINO,2,pcb1,mean_classification_f1,0.826391576975078,0.016192621257176,3
+anomalydino,AnomalyDINO,2,pcb1,mean_segmentation_au_roc,0.9925111747611202,0.00023401552175964768,3
+anomalydino,AnomalyDINO,2,pcb1,mean_au_pro,0.9267486304516401,0.00787021072320705,3
+anomalydino,AnomalyDINO,2,pcb2,mean_classification_au_roc,0.8439666666666668,0.024200275480525755,3
+anomalydino,AnomalyDINO,2,pcb2,mean_classification_ap,0.8626463325697963,0.016322010082968297,3
+anomalydino,AnomalyDINO,2,pcb2,mean_classification_f1,0.7821412219003739,0.0260615332022557,3
+anomalydino,AnomalyDINO,2,pcb2,mean_segmentation_au_roc,0.9613055576236277,0.002590392879713429,3
+anomalydino,AnomalyDINO,2,pcb2,mean_au_pro,0.8660548749221118,0.017073705467970823,3
+anomalydino,AnomalyDINO,2,pcb3,mean_classification_au_roc,0.8941914191419141,0.018218247770884037,3
+anomalydino,AnomalyDINO,2,pcb3,mean_classification_ap,0.9041002176649836,0.015813263319116425,3
+anomalydino,AnomalyDINO,2,pcb3,mean_classification_f1,0.8206707708092856,0.02598952145768151,3
+anomalydino,AnomalyDINO,2,pcb3,mean_segmentation_au_roc,0.9718299323883689,0.0009938391010276073,3
+anomalydino,AnomalyDINO,2,pcb3,mean_au_pro,0.8913482593972822,0.012655311245105768,3
+anomalydino,AnomalyDINO,2,pcb4,mean_classification_au_roc,0.9666996699669967,0.0008002875018470067,3
+anomalydino,AnomalyDINO,2,pcb4,mean_classification_ap,0.944629453579371,0.0042438224492235945,3
+anomalydino,AnomalyDINO,2,pcb4,mean_classification_f1,0.9424872861766064,0.0006406105622076674,3
+anomalydino,AnomalyDINO,2,pcb4,mean_segmentation_au_roc,0.9705468614252984,0.0032632743696849936,3
+anomalydino,AnomalyDINO,2,pcb4,mean_au_pro,0.8864253644572875,0.010409212964202033,3
+anomalydino,AnomalyDINO,2,pipe_fryum,mean_classification_au_roc,0.9327333333333333,0.022642732461726715,3
+anomalydino,AnomalyDINO,2,pipe_fryum,mean_classification_ap,0.9648128867135206,0.013462943167401466,3
+anomalydino,AnomalyDINO,2,pipe_fryum,mean_classification_f1,0.9131562807100692,0.019629220073394637,3
+anomalydino,AnomalyDINO,2,pipe_fryum,mean_segmentation_au_roc,0.990527617216876,0.0016057468732901064,3
+anomalydino,AnomalyDINO,2,pipe_fryum,mean_au_pro,0.9714913251140093,0.006237052601349951,3
+anomalydino,AnomalyDINO,4,candle,mean_classification_au_roc,0.92795,0.010407569360806593,3
+anomalydino,AnomalyDINO,4,candle,mean_classification_ap,0.9387287709445863,0.008660397722080047,3
+anomalydino,AnomalyDINO,4,candle,mean_classification_f1,0.8865199890866836,0.014692646161042426,3
+anomalydino,AnomalyDINO,4,candle,mean_segmentation_au_roc,0.9873054011572927,0.0001655908574217278,3
+anomalydino,AnomalyDINO,4,candle,mean_au_pro,0.9652801353254675,0.0025683238664044095,3
+anomalydino,AnomalyDINO,4,capsules,mean_classification_au_roc,0.9806111111111111,0.007632775331375904,3
+anomalydino,AnomalyDINO,4,capsules,mean_classification_ap,0.9886875569123023,0.0043702012744048935,3
+anomalydino,AnomalyDINO,4,capsules,mean_classification_f1,0.9408677748129873,0.01815810518943154,3
+anomalydino,AnomalyDINO,4,capsules,mean_segmentation_au_roc,0.9615656734089527,0.0008348280001403986,3
+anomalydino,AnomalyDINO,4,capsules,mean_au_pro,0.9585045819593345,0.0043066229872373175,3
+anomalydino,AnomalyDINO,4,cashew,mean_classification_au_roc,0.9330666666666666,0.01345560601880618,3
+anomalydino,AnomalyDINO,4,cashew,mean_classification_ap,0.9672065578102326,0.0070541996758843855,3
+anomalydino,AnomalyDINO,4,cashew,mean_classification_f1,0.9144431094557252,0.0038694694502634623,3
+anomalydino,AnomalyDINO,4,cashew,mean_segmentation_au_roc,0.993319479691465,0.0006355817613788882,3
+anomalydino,AnomalyDINO,4,cashew,mean_au_pro,0.9602329375710977,0.005458039946358858,3
+anomalydino,AnomalyDINO,4,chewinggum,mean_classification_au_roc,0.9894999999999999,0.002080865204668508,3
+anomalydino,AnomalyDINO,4,chewinggum,mean_classification_ap,0.9952664160825053,0.0010144004551861882,3
+anomalydino,AnomalyDINO,4,chewinggum,mean_classification_f1,0.9699587385794283,0.004421010902445276,3
+anomalydino,AnomalyDINO,4,chewinggum,mean_segmentation_au_roc,0.9957283193764078,0.00010780793608227313,3
+anomalydino,AnomalyDINO,4,chewinggum,mean_au_pro,0.9425804459480963,0.0034197544995984747,3
+anomalydino,AnomalyDINO,4,fryum,mean_classification_au_roc,0.9741666666666667,0.01003809410861115,3
+anomalydino,AnomalyDINO,4,fryum,mean_classification_ap,0.9885853603464675,0.004176101218326494,3
+anomalydino,AnomalyDINO,4,fryum,mean_classification_f1,0.9487877202162917,0.00900315961373663,3
+anomalydino,AnomalyDINO,4,fryum,mean_segmentation_au_roc,0.9718172479404902,0.0019990307304081187,3
+anomalydino,AnomalyDINO,4,fryum,mean_au_pro,0.940559083468646,0.00256144196835367,3
+anomalydino,AnomalyDINO,4,macaroni1,mean_classification_au_roc,0.8636333333333334,0.0040565790184998625,3
+anomalydino,AnomalyDINO,4,macaroni1,mean_classification_ap,0.8756541384808418,0.007676742950179756,3
+anomalydino,AnomalyDINO,4,macaroni1,mean_classification_f1,0.8036656461015812,0.0031801480736787496,3
+anomalydino,AnomalyDINO,4,macaroni1,mean_segmentation_au_roc,0.995428512998918,0.00038179304155608324,3
+anomalydino,AnomalyDINO,4,macaroni1,mean_au_pro,0.9590805614880744,0.0017973049181909532,3
+anomalydino,AnomalyDINO,4,macaroni2,mean_classification_au_roc,0.7567833333333334,0.05559676999011126,3
+anomalydino,AnomalyDINO,4,macaroni2,mean_classification_ap,0.740529396960311,0.044504104221644504,3
+anomalydino,AnomalyDINO,4,macaroni2,mean_classification_f1,0.7375811585307425,0.0349136749446773,3
+anomalydino,AnomalyDINO,4,macaroni2,mean_segmentation_au_roc,0.9848764109023916,0.0008450961648051569,3
+anomalydino,AnomalyDINO,4,macaroni2,mean_au_pro,0.9296201445293789,0.007795826301452139,3
+anomalydino,AnomalyDINO,4,pcb1,mean_classification_au_roc,0.9124166666666667,0.01645344442155915,3
+anomalydino,AnomalyDINO,4,pcb1,mean_classification_ap,0.9157382446666361,0.01889322952047355,3
+anomalydino,AnomalyDINO,4,pcb1,mean_classification_f1,0.8437616862701462,0.019007091744903233,3
+anomalydino,AnomalyDINO,4,pcb1,mean_segmentation_au_roc,0.9929027072793755,0.00015812135619483082,3
+anomalydino,AnomalyDINO,4,pcb1,mean_au_pro,0.9323660744229527,0.0033763776877853667,3
+anomalydino,AnomalyDINO,4,pcb2,mean_classification_au_roc,0.8633333333333333,0.020138665132856618,3
+anomalydino,AnomalyDINO,4,pcb2,mean_classification_ap,0.8804310293377919,0.023089285317806386,3
+anomalydino,AnomalyDINO,4,pcb2,mean_classification_f1,0.7965007847902584,0.017260266001296733,3
+anomalydino,AnomalyDINO,4,pcb2,mean_segmentation_au_roc,0.9631163982176206,0.00023372476093914756,3
+anomalydino,AnomalyDINO,4,pcb2,mean_au_pro,0.8739277530357832,0.0012727507124697028,3
+anomalydino,AnomalyDINO,4,pcb3,mean_classification_au_roc,0.9125082508250825,0.01219886092852404,3
+anomalydino,AnomalyDINO,4,pcb3,mean_classification_ap,0.915759576616266,0.01210038496690969,3
+anomalydino,AnomalyDINO,4,pcb3,mean_classification_f1,0.8432624333134596,0.010697941738288917,3
+anomalydino,AnomalyDINO,4,pcb3,mean_segmentation_au_roc,0.9732985599192564,0.0014670083023835788,3
+anomalydino,AnomalyDINO,4,pcb3,mean_au_pro,0.8948308706617837,0.014140494315440823,3
+anomalydino,AnomalyDINO,4,pcb4,mean_classification_au_roc,0.9804125412541255,0.00895017924907999,3
+anomalydino,AnomalyDINO,4,pcb4,mean_classification_ap,0.9685214997763917,0.017591597207901766,3
+anomalydino,AnomalyDINO,4,pcb4,mean_classification_f1,0.9610523756460497,0.008317111711006001,3
+anomalydino,AnomalyDINO,4,pcb4,mean_segmentation_au_roc,0.9742777118801133,0.001800623564344205,3
+anomalydino,AnomalyDINO,4,pcb4,mean_au_pro,0.9002701460316023,0.006554424401885881,3
+anomalydino,AnomalyDINO,4,pipe_fryum,mean_classification_au_roc,0.9638,0.015615377036754509,3
+anomalydino,AnomalyDINO,4,pipe_fryum,mean_classification_ap,0.9807021900744574,0.009457439625549569,3
+anomalydino,AnomalyDINO,4,pipe_fryum,mean_classification_f1,0.939683014354067,0.00747197521738461,3
+anomalydino,AnomalyDINO,4,pipe_fryum,mean_segmentation_au_roc,0.991766523908952,0.0004528930823021406,3
+anomalydino,AnomalyDINO,4,pipe_fryum,mean_au_pro,0.9737399583889585,0.00459689299380836,3
+anomalydino,AnomalyDINO,8,candle,mean_classification_au_roc,0.9347333333333334,0.003484728588187763,3
+anomalydino,AnomalyDINO,8,candle,mean_classification_ap,0.942773748547585,0.0033503952405274004,3
+anomalydino,AnomalyDINO,8,candle,mean_classification_f1,0.8927210347477432,0.01255003701048194,3
+anomalydino,AnomalyDINO,8,candle,mean_segmentation_au_roc,0.9874887517290882,0.0009396616527844916,3
+anomalydino,AnomalyDINO,8,candle,mean_au_pro,0.9674197146356421,0.0011263947495607151,3
+anomalydino,AnomalyDINO,8,capsules,mean_classification_au_roc,0.9813055555555555,0.008796437620697076,3
+anomalydino,AnomalyDINO,8,capsules,mean_classification_ap,0.9891208003259616,0.005243810435203571,3
+anomalydino,AnomalyDINO,8,capsules,mean_classification_f1,0.9450436136615462,0.014566728758645968,3
+anomalydino,AnomalyDINO,8,capsules,mean_segmentation_au_roc,0.9636158461640963,0.0010947594882392262,3
+anomalydino,AnomalyDINO,8,capsules,mean_au_pro,0.9649174610930151,0.003908693891439161,3
+anomalydino,AnomalyDINO,8,cashew,mean_classification_au_roc,0.9462,0.007480641683706034,3
+anomalydino,AnomalyDINO,8,cashew,mean_classification_ap,0.9734753518984517,0.0035860484807213743,3
+anomalydino,AnomalyDINO,8,cashew,mean_classification_f1,0.9272050428711699,0.006741696022311852,3
+anomalydino,AnomalyDINO,8,cashew,mean_segmentation_au_roc,0.9941275723262386,0.00016208330357548892,3
+anomalydino,AnomalyDINO,8,cashew,mean_au_pro,0.962291390355981,0.001315311768992606,3
+anomalydino,AnomalyDINO,8,chewinggum,mean_classification_au_roc,0.9887333333333332,0.003300505011863052,3
+anomalydino,AnomalyDINO,8,chewinggum,mean_classification_ap,0.9950701882813604,0.001377374301530492,3
+anomalydino,AnomalyDINO,8,chewinggum,mean_classification_f1,0.9733333333333333,0.005773502691896262,3
+anomalydino,AnomalyDINO,8,chewinggum,mean_segmentation_au_roc,0.9956921147515149,0.00033702256178879314,3
+anomalydino,AnomalyDINO,8,chewinggum,mean_au_pro,0.9450916772712601,0.0015101177168127396,3
+anomalydino,AnomalyDINO,8,fryum,mean_classification_au_roc,0.9811000000000001,0.0103764155660806,3
+anomalydino,AnomalyDINO,8,fryum,mean_classification_ap,0.9915072872198837,0.004202036362329118,3
+anomalydino,AnomalyDINO,8,fryum,mean_classification_f1,0.9582236956727347,0.013536519364020729,3
+anomalydino,AnomalyDINO,8,fryum,mean_segmentation_au_roc,0.9744767621734102,0.00013473568384482701,3
+anomalydino,AnomalyDINO,8,fryum,mean_au_pro,0.9453876513329645,0.0034645624455847614,3
+anomalydino,AnomalyDINO,8,macaroni1,mean_classification_au_roc,0.8741166666666667,0.014103575196854637,3
+anomalydino,AnomalyDINO,8,macaroni1,mean_classification_ap,0.8823432586786134,0.009627049775420747,3
+anomalydino,AnomalyDINO,8,macaroni1,mean_classification_f1,0.8095907228971745,0.013337726436152768,3
+anomalydino,AnomalyDINO,8,macaroni1,mean_segmentation_au_roc,0.9962788702172293,0.0005139000009682261,3
+anomalydino,AnomalyDINO,8,macaroni1,mean_au_pro,0.9629181921697346,0.004819604977929581,3
+anomalydino,AnomalyDINO,8,macaroni2,mean_classification_au_roc,0.7548,0.009130854286429074,3
+anomalydino,AnomalyDINO,8,macaroni2,mean_classification_ap,0.7426847558327768,0.009741665504743835,3
+anomalydino,AnomalyDINO,8,macaroni2,mean_classification_f1,0.7372692868404704,0.005976589349681379,3
+anomalydino,AnomalyDINO,8,macaroni2,mean_segmentation_au_roc,0.988455295268652,0.0009354942223273454,3
+anomalydino,AnomalyDINO,8,macaroni2,mean_au_pro,0.9455673343015535,0.007198141827506027,3
+anomalydino,AnomalyDINO,8,pcb1,mean_classification_au_roc,0.9291499999999999,0.002683747380063912,3
+anomalydino,AnomalyDINO,8,pcb1,mean_classification_ap,0.9360587228041849,0.0053348280462746445,3
+anomalydino,AnomalyDINO,8,pcb1,mean_classification_f1,0.8565613104058171,0.008208519305381318,3
+anomalydino,AnomalyDINO,8,pcb1,mean_segmentation_au_roc,0.9932584685445774,6.560003244535595e-05,3
+anomalydino,AnomalyDINO,8,pcb1,mean_au_pro,0.9397515328019018,0.0007908452779611697,3
+anomalydino,AnomalyDINO,8,pcb2,mean_classification_au_roc,0.8818,0.008410856080090776,3
+anomalydino,AnomalyDINO,8,pcb2,mean_classification_ap,0.9017644404263973,0.009232072262471629,3
+anomalydino,AnomalyDINO,8,pcb2,mean_classification_f1,0.8198000195102918,0.008567416888105318,3
+anomalydino,AnomalyDINO,8,pcb2,mean_segmentation_au_roc,0.9643929549002923,0.0008338526556632721,3
+anomalydino,AnomalyDINO,8,pcb2,mean_au_pro,0.8799555900353403,0.0040859509643066845,3
+anomalydino,AnomalyDINO,8,pcb3,mean_classification_au_roc,0.9297029702970298,0.0010336937137534943,3
+anomalydino,AnomalyDINO,8,pcb3,mean_classification_ap,0.9307441295669528,0.000602338160406123,3
+anomalydino,AnomalyDINO,8,pcb3,mean_classification_f1,0.8524482300376185,0.003128129633740091,3
+anomalydino,AnomalyDINO,8,pcb3,mean_segmentation_au_roc,0.9753747545772322,0.00014085660664867514,3
+anomalydino,AnomalyDINO,8,pcb3,mean_au_pro,0.9048419532435981,0.003583724301704443,3
+anomalydino,AnomalyDINO,8,pcb4,mean_classification_au_roc,0.9877227722772277,0.005099730795911256,3
+anomalydino,AnomalyDINO,8,pcb4,mean_classification_ap,0.9827030524910496,0.009431890757330516,3
+anomalydino,AnomalyDINO,8,pcb4,mean_classification_f1,0.9701985123885523,0.004975855888547154,3
+anomalydino,AnomalyDINO,8,pcb4,mean_segmentation_au_roc,0.9770283117715856,0.0004110025884232909,3
+anomalydino,AnomalyDINO,8,pcb4,mean_au_pro,0.9092942692423086,0.00042729952586153717,3
+anomalydino,AnomalyDINO,8,pipe_fryum,mean_classification_au_roc,0.9649333333333333,0.021234249064502615,3
+anomalydino,AnomalyDINO,8,pipe_fryum,mean_classification_ap,0.9800768969520929,0.012572568639765807,3
+anomalydino,AnomalyDINO,8,pipe_fryum,mean_classification_f1,0.9499436556231687,0.016116981766391564,3
+anomalydino,AnomalyDINO,8,pipe_fryum,mean_segmentation_au_roc,0.9923560448302103,0.0002065814922207332,3
+anomalydino,AnomalyDINO,8,pipe_fryum,mean_au_pro,0.9712977138785835,0.006928669803887073,3

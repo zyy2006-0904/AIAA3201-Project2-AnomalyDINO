@@ -28,6 +28,12 @@ CATEGORIES = (
     "cashew",
     "chewinggum",
     "fryum",
+    "macaroni1",
+    "macaroni2",
+    "pcb1",
+    "pcb2",
+    "pcb3",
+    "pcb4",
     "pipe_fryum",
 )
 METRIC_KEYS = (
@@ -35,6 +41,7 @@ METRIC_KEYS = (
     "image_ap",
     "image_f1",
     "pixel_auroc",
+    "aupro",
     "mean_inference_seconds",
 )
 

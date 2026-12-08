@@ -13,6 +13,7 @@ METHOD_NAMES = {
     "template": "Template",
     "anomalydino": "AnomalyDINO",
     "multilayer": "Multi-layer",
+    "bgmask": "Background-suppressed",
 }
 SHOTS = (1, 2, 4, 8)
 CATEGORIES = (
@@ -21,6 +22,12 @@ CATEGORIES = (
     "cashew",
     "chewinggum",
     "fryum",
+    "macaroni1",
+    "macaroni2",
+    "pcb1",
+    "pcb2",
+    "pcb3",
+    "pcb4",
     "pipe_fryum",
 )
 
@@ -66,13 +73,21 @@ def main() -> None:
     summary = read_csv(args.summary)
     category_summary = read_csv(args.category_summary)
 
+    methods = [
+        method
+        for method in METHOD_NAMES
+        if any(row["method"] == method for row in summary)
+    ]
+
     lines = [
         r"\begin{table*}[t]",
         r"\centering",
         r"\small",
-        r"\caption{Unweighted category mean and standard deviation over seeds.",
-        r"Image AUROC is shown in the upper block and 448-pixel localization",
-        r"AUROC in the lower block.}",
+        r"\setlength{\tabcolsep}{4pt}",
+        r"\caption{Unweighted category mean and standard deviation over seeds,",
+        r"twelve VisA categories. Image AUROC is shown in the upper block,",
+        r"448-pixel localization AUROC in the middle block, and AUPRO at a",
+        r"0.30 false-positive-rate limit in the lower block.}",
         r"\label{tab:main}",
         r"\begin{tabular}{lcccc}",
         r"\toprule",
@@ -80,62 +95,65 @@ def main() -> None:
         r"\midrule",
         r"\multicolumn{5}{l}{\emph{Image-level AUROC (\%)}}\\",
     ]
-    for method in METHOD_NAMES:
+    for method in methods:
         cells = [
             metric_cell(
-                lookup(
-                    summary,
-                    method,
-                    shot,
-                    "mean_classification_au_roc",
-                )
+                lookup(summary, method, shot, "mean_classification_au_roc")
             )
             for shot in SHOTS
         ]
-        lines.append(
-            METHOD_NAMES[method] + " & " + " & ".join(cells) + r" \\"
-        )
+        lines.append(METHOD_NAMES[method] + " & " + " & ".join(cells) + r" \\")
     lines.extend(
         [
             r"\midrule",
             r"\multicolumn{5}{l}{\emph{448-pixel localization AUROC (\%)}}\\",
         ]
     )
-    for method in METHOD_NAMES:
+    for method in methods:
         cells = [
             metric_cell(
-                lookup(
-                    summary,
-                    method,
-                    shot,
-                    "mean_segmentation_au_roc",
-                )
+                lookup(summary, method, shot, "mean_segmentation_au_roc")
             )
             for shot in SHOTS
         ]
-        lines.append(
-            METHOD_NAMES[method] + " & " + " & ".join(cells) + r" \\"
-        )
+        lines.append(METHOD_NAMES[method] + " & " + " & ".join(cells) + r" \\")
+    lines.extend(
+        [
+            r"\midrule",
+            r"\multicolumn{5}{l}{\emph{AUPRO (0.30 FPR limit, \%)}}\\",
+        ]
+    )
+    for method in methods:
+        cells = [
+            metric_cell(lookup(summary, method, shot, "mean_au_pro"))
+            for shot in SHOTS
+        ]
+        lines.append(METHOD_NAMES[method] + " & " + " & ".join(cells) + r" \\")
     lines.extend([r"\bottomrule", r"\end{tabular}", r"\end{table*}"])
     (args.output / "main_metrics.tex").write_text(
         "\n".join(lines) + "\n",
         encoding="utf-8",
     )
 
+    header = "Category & " + " & ".join(
+        METHOD_NAMES[method] for method in methods
+    )
     lines = [
-        r"\begin{table*}[t]",
+        r"\begin{table}[t]",
         r"\centering",
         r"\small",
-        r"\caption{Per-category image AUROC (\%) at 4-shot, mean over three seeds.}",
+        r"\setlength{\tabcolsep}{3pt}",
+        r"\caption{Per-category image AUROC (\%) at 4-shot, mean over three",
+        r"seeds. The final row is the unweighted mean used in all tables.}",
         r"\label{tab:category}",
-        r"\begin{tabular}{lcccccc}",
+        r"\begin{tabular}{l" + "c" * len(methods) + "}",
         r"\toprule",
-        "Method & " + " & ".join(categories.replace("_", r"\_") for categories in CATEGORIES) + r" \\",
+        header + r" \\",
         r"\midrule",
     ]
-    for method in METHOD_NAMES:
+    for category in CATEGORIES:
         cells = []
-        for category in CATEGORIES:
+        for method in methods:
             matches = [
                 row
                 for row in category_summary
@@ -144,14 +162,25 @@ def main() -> None:
                 and row["category"] == category
                 and row["metric"] == "mean_classification_au_roc"
             ]
-            if not matches:
-                cells.append("--")
-            else:
-                cells.append(f"{100 * float(matches[0]['mean']):.1f}")
+            cells.append(
+                f"{100 * float(matches[0]['mean']):.1f}" if matches else "--"
+            )
         lines.append(
-            METHOD_NAMES[method] + " & " + " & ".join(cells) + r" \\"
+            category.replace("_", r"\_") + " & " + " & ".join(cells) + r" \\"
         )
-    lines.extend([r"\bottomrule", r"\end{tabular}", r"\end{table*}"])
+    mean_cells = [
+        metric_cell(lookup(summary, method, 4, "mean_classification_au_roc"))
+        for method in methods
+    ]
+    lines.extend(
+        [
+            r"\midrule",
+            "Mean & " + " & ".join(mean_cells) + r" \\",
+            r"\bottomrule",
+            r"\end{tabular}",
+            r"\end{table}",
+        ]
+    )
     (args.output / "category_metrics.tex").write_text(
         "\n".join(lines) + "\n",
         encoding="utf-8",

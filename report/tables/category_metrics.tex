@@ -1,15 +1,28 @@
-\begin{table*}[t]
+\begin{table}[t]
 \centering
 \small
-\caption{Per-category image AUROC (\%) at 4-shot, mean over three seeds.}
+\setlength{\tabcolsep}{3pt}
+\caption{Per-category image AUROC (\%) at 4-shot, mean over three
+seeds. The final row is the unweighted mean used in all tables.}
 \label{tab:category}
-\begin{tabular}{lcccccc}
+\begin{tabular}{lcccc}
 \toprule
-Method & candle & capsules & cashew & chewinggum & fryum & pipe\_fryum \\
+Category & Template & AnomalyDINO & Multi-layer & Background-suppressed \\
 \midrule
-Template & 58.0 & 58.8 & 56.7 & 58.6 & 66.1 & 51.2 \\
-AnomalyDINO & 92.8 & 98.1 & 93.3 & 98.9 & 97.4 & 96.4 \\
-Multi-layer & 93.2 & 98.5 & 94.1 & 99.0 & 97.7 & 96.9 \\
+candle & 58.0 & 92.8 & 93.2 & 92.4 \\
+capsules & 58.8 & 98.1 & 98.5 & 96.9 \\
+cashew & 56.7 & 93.3 & 94.1 & 93.5 \\
+chewinggum & 58.6 & 98.9 & 99.0 & 98.8 \\
+fryum & 66.1 & 97.4 & 97.7 & 96.7 \\
+macaroni1 & 53.5 & 86.4 & 86.6 & 84.3 \\
+macaroni2 & 63.5 & 75.7 & 74.0 & 76.0 \\
+pcb1 & 75.7 & 91.2 & 93.2 & 90.6 \\
+pcb2 & 50.0 & 86.3 & 88.1 & 86.1 \\
+pcb3 & 50.3 & 91.3 & 92.5 & 90.5 \\
+pcb4 & 53.0 & 98.0 & 98.5 & 98.0 \\
+pipe\_fryum & 51.2 & 96.4 & 96.9 & 96.5 \\
+\midrule
+Mean & 58.0 $\pm$ 3.0 & 92.2 $\pm$ 0.8 & 92.7 $\pm$ 0.9 & 91.7 $\pm$ 0.8 \\
 \bottomrule
 \end{tabular}
-\end{table*}
+\end{table}

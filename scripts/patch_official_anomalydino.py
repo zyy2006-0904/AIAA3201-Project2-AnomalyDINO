@@ -114,13 +114,21 @@ def replace_once(path: Path, old: str, new: str) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("repo", type=Path)
+    parser.add_argument(
+        "--categories",
+        choices=("6", "12"),
+        default="12",
+        help="Restrict the VisA object list to the six required categories (6) "
+        "or keep all twelve (12, default).",
+    )
     args = parser.parse_args()
 
     utils_path = args.repo / "src/utils.py"
     detection_path = args.repo / "src/detection.py"
     post_eval_path = args.repo / "src/post_eval.py"
     backbones_path = args.repo / "src/backbones.py"
-    replace_once(utils_path, TWELVE_CATEGORIES, SIX_CATEGORIES)
+    if args.categories == "6":
+        replace_once(utils_path, TWELVE_CATEGORIES, SIX_CATEGORIES)
     replace_once(
         detection_path,
         "import matplotlib.pyplot as plt\n",
@@ -165,7 +173,8 @@ def main() -> None:
     )
     replace_once(backbones_path, OLD_HUB_LOAD, NEW_HUB_LOAD)
     print(
-        "Patched AnomalyDINO for six categories, held-out calibration images, "
+        "Patched AnomalyDINO for "
+        f"{args.categories} VisA categories, held-out calibration images, "
         "and disk-safe patch-grid localization scoring."
     )
 

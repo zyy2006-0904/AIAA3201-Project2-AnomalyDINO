@@ -9,7 +9,7 @@ produce both a full anomaly map and an image score.
 \begin{figure*}[t]
 \centering
 \begin{tikzpicture}[
-  node distance=8mm and 10mm,
+  node distance=9mm and 30mm,
   box/.style={draw, rounded corners=2pt, align=center, minimum height=8mm,
               text width=23mm, font=\scriptsize},
   arr/.style={-{Latex[length=1.8mm]}, thick}
@@ -102,6 +102,17 @@ Everything else is unchanged: the same memory size, rotations, PCA mask,
 score aggregation, checkpoint, and evaluation code. This isolates the effect of
 multi-layer fusion. We expect the earlier layer to add boundary and texture
 sensitivity, while the final layer preserves stable object semantics.
+
+\subsection{Reference-Side Background Suppression}
+AnomalyDINO already applies a PCA foreground mask to test images, but every
+reference patch enters the memory bank. Our second improvement applies the same
+PCA mask to the reference images: for each reference, the first principal
+component of its own patch tokens is thresholded and only patches above the
+threshold are stored. This removes background patches whose appearance is
+dominated by the mounting surface or illumination rather than by the product.
+The change is confined to memory construction; the test-side mask, rotations,
+score aggregation, and retrieval are unchanged, so any difference is
+attributable to the content of the memory bank.
 
 \subsection{Avoiding Reference and Threshold Leakage}
 For every category, the first 20 lexicographically sorted normal training files
