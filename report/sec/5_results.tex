@@ -131,7 +131,7 @@ wire-thin defects.
 \subsection{Difficult Cases}
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.96\textwidth]{figures/failure_grid.png}
+\includegraphics[width=0.92\textwidth]{figures/failure_grid.png}
 \caption{Representative difficult examples selected from the actual test
 errors: low-scoring defects and high-scoring normal images. Rows are not
 constructed manually; cases are ranked by their unthresholded anomaly scores.}
@@ -168,10 +168,7 @@ clearest.
 Category difficulty is not explained by the number of training images. Candle
 has 900 normal images and remains hard for the template baseline (58.0), while
 pcb1, with 904, is its best category (75.7); the difference is that the circuit
-board has a rigid, repeated layout. At 4-shot the multi-layer gain reaches
-$+2.0$ on pcb1 and $+1.7$ on pcb2 but $-1.7$ on macaroni2, which is the
-same structure argument: thin printed traces reward the earlier block,
-deformable pasta texture does not. Conversely, macaroni2 is the hardest
+board has a rigid, repeated layout. Conversely, macaroni2 is the hardest
 category for every learned method (75.7) despite 900 training images, because
 its defects are small dark spots on a textured, deformable surface, which is
 also where the autoencoder collapses. Practical inspection effort should
@@ -184,9 +181,21 @@ points and its AUPRO standard deviation 0.7--2.0, whereas the learned methods
 stay at 0.4--1.1 and 0.0--0.2. With one to four references the template
 baseline's single closest reference dominates the map, so a reference with an
 unusual pose or exposure shifts every score; patch retrieval averages over
-thousands of normal patches, which makes its AUPRO almost seed-independent. In
-practice a single-seed template number can be off by three points, and AUPRO is
-the more reproducible metric to quote when the reference set is small.
+thousands of normal patches, which makes its AUPRO almost seed-independent.
+
+\subsection{Where the Improvement Does Not Help}
+The multi-layer gain is not uniform. At 4-shot it reaches $+2.0$ on pcb1,
+$+1.7$ on pcb2, and $+1.3$ on pcb3, but only $+0.1$ to $+0.7$ on the remaining
+categories and $-1.7$ on macaroni2. The pattern follows image structure.
+Printed circuit boards contain thin, repeated traces whose edges are exactly
+the high-frequency evidence that the final transformer block smooths away, so
+adding block 9 recovers it. Macaroni2 consists of deformable pasta with
+low-contrast dark spots: the earlier layer responds strongly to the pasta's own
+texture, which adds normal-patch variability to the memory bank and raises the
+distance of genuine defects relative to shifted normal patches. This is the
+same failure mode that limits the background-suppression variant, and it
+suggests that an earlier-layer weight should depend on how textured the object
+is rather than being fixed at one half.
 
 \subsection{Optional Extensions}
 \input{tables/optional}

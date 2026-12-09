@@ -11,15 +11,13 @@ low false-positive rates, while reference-side background suppression loses
 0.4--1.2 points and is reported as a negative result with a per-category
 explanation.
 
-The project also provides an auditable experimental protocol: the 20
-calibration images are excluded from reference selection, exact filenames are
-saved, test labels are used only for final scoring, and every method shares the
-same references and seeds. This design supports the quantitative report, the
-optional autoencoder and AnomalyCLIP comparisons, and the interactive OK/NG
-demonstration.
+The project also provides an auditable protocol: the 20 calibration
+images are excluded from reference selection, exact filenames are saved,
+test labels are used only for final scoring, and every method shares the
+same references and seeds. This design supports the quantitative report,
+the optional comparisons, and the interactive OK/NG demonstration.
 
-Future work should batch the frozen encoder for higher throughput, learn a
-small calibration-only weighting over transformer layers, replace the fixed
-foreground threshold with a calibration-derived one, and add selective
-prediction so that ambiguous products are deferred to human inspection instead
-of being forced into OK or NG.
+Future work should batch the frozen encoder, learn a calibration-only
+weighting over transformer layers, replace the fixed foreground threshold with
+a calibration-derived one, and add selective prediction so that ambiguous
+products are deferred to human inspection.
