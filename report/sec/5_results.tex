@@ -32,7 +32,28 @@ localization: 68.8--69.9 pixel AUROC for the template baseline versus
 sharply, 35.1--35.9 versus 92.2--94.8, because the template baseline produces
 diffuse maps that overlap defect regions only at high false-positive rates.
 
+\input{tables/six_categories}
+
+Table~\ref{tab:six} reports the same runs restricted to the six required
+categories. The AnomalyDINO row reproduces the earlier six-category run exactly
+(94.6/95.3/96.2/96.6), which validates the extended pipeline. Two numbers move
+with the subset: the template baseline's pixel AUROC drops from 68.8--69.9 to
+56.9--57.9 and its AUPRO from 35.1--35.9 to 24.2--25.4, because the six
+additional categories contain larger, easier-to-localize defects. The ranking
+and the sign of both improvements are unchanged.
+
 \input{tables/category_metrics}
+
+\input{tables/aupro_by_category}
+
+Localization quality is much more uniform across categories than detection:
+AnomalyDINO stays between 87.4 and 97.4 AUPRO, whereas its image AUROC spans
+75.7 to 98.9. The two worst localization scores are pcb2 (87.4) and pcb3
+(89.5), the same categories where multi-layer fusion gains most on detection,
+which suggests that thin traces are detected as anomalous but their response is
+spread along the trace instead of concentrated on the break. Capsules has the
+second-best image AUROC (98.1) but only 95.9 AUPRO, because small objects make a
+single false-positive patch costly at the 0.30 FPR limit.
 
 Figure~\ref{fig:curves} shows the shot scaling. We report mean and standard
 deviation over seeds. The template baseline benefits only marginally from
@@ -43,8 +64,8 @@ local normal manifold more densely.
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=\linewidth]{figures/image_auroc_vs_shots.png}\\
-\includegraphics[width=\linewidth]{figures/pixel_auroc_vs_shots.png}
+\includegraphics[width=0.92\linewidth]{figures/image_auroc_vs_shots.png}\\
+\includegraphics[width=0.92\linewidth]{figures/pixel_auroc_vs_shots.png}
 \caption{Image-level AUROC and 448-pixel localization AUROC across shot counts
 on the twelve VisA categories. Error bars show one standard deviation over three
 seeds.}
@@ -94,7 +115,7 @@ not interchangeable, which is a central practical risk in few-shot inspection.
 \subsection{Qualitative Localization}
 \begin{figure}[t]
 \centering
-\includegraphics[width=\linewidth]{figures/qualitative_example.png}
+\includegraphics[width=0.92\linewidth]{figures/qualitative_example.png}
 \caption{A representative input, patch anomaly map, and heatmap overlay. The
 map is produced directly from AnomalyDINO patch distances and is intentionally
 coarse.}
@@ -132,6 +153,40 @@ additional cost of multi-layer fusion is confined to extracting one earlier
 transformer block; the nearest-neighbor database dimension remains 384.
 Background suppression does not change inference cost at all, because the mask
 is applied once when the memory bank is built.
+
+\subsection{Discussion}
+The three metrics rank the methods identically, but they are not equally
+informative. Image AUROC saturates for the patch-retrieval methods while the
+template baseline stays near 69 at pixel level, and AUPRO widens that gap to
+almost 60 points. The reason is the shape of the error: template differences
+produce a diffuse response over the whole frame, so they only reach defect
+regions after a large fraction of normal pixels has already been accepted.
+AUPRO measures exactly that regime, which is why it is the most discriminative
+summary for this comparison and the one on which the multi-layer gain is
+clearest.
+
+Category difficulty is not explained by the number of training images. Candle
+has 900 normal images and remains hard for the template baseline (58.0), while
+pcb1, with 904, is its best category (75.7); the difference is that the circuit
+board has a rigid, repeated layout. At 4-shot the multi-layer gain reaches
+$+2.0$ on pcb1 and $+1.7$ on pcb2 but $-1.7$ on macaroni2, which is the
+same structure argument: thin printed traces reward the earlier block,
+deformable pasta texture does not. Conversely, macaroni2 is the hardest
+category for every learned method (75.7) despite 900 training images, because
+its defects are small dark spots on a textured, deformable surface, which is
+also where the autoencoder collapses. Practical inspection effort should
+therefore be allocated by defect contrast and pose variability, not by dataset
+size.
+
+Seed sensitivity separates the two families more clearly than the means. Across
+shot counts the template baseline's image-AUROC standard deviation is 1.5--3.0
+points and its AUPRO standard deviation 0.7--2.0, whereas the learned methods
+stay at 0.4--1.1 and 0.0--0.2. With one to four references the template
+baseline's single closest reference dominates the map, so a reference with an
+unusual pose or exposure shifts every score; patch retrieval averages over
+thousands of normal patches, which makes its AUPRO almost seed-independent. In
+practice a single-seed template number can be off by three points, and AUPRO is
+the more reproducible metric to quote when the reference set is small.
 
 \subsection{Optional Extensions}
 \input{tables/optional}

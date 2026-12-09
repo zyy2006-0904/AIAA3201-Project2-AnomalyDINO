@@ -258,20 +258,19 @@ one-shot AnomalyDINO.
 
 ## Report
 
-`report/AIAA3201_Project2_Report.pdf` is the submitted report. It is generated
-from the aggregated CSVs by:
+`report/AIAA3201_Project2_Report.pdf` is the submitted report, built from the
+CVPR LaTeX sources in `report/` (`main.tex`, `cvpr.sty`, `preamble.tex`,
+`sec/`, `tables/`, `main.bib`). It is 8 pages of body plus one references page,
+inside the 6-8 page limit. Build it with Overleaf (upload the `report/`
+directory and set `main.tex` as the main document) or locally with Tectonic:
 
 ```bash
-python scripts/make_report_pdf.py \
-  --project-root . \
-  --output report/AIAA3201_Project2_Report.pdf
+cd report
+tectonic -X compile main.tex
 ```
 
-The generator reproduces the CVPR two-column layout with ReportLab (letter
-paper, 11 pt Times body, 6.5 pages of body plus references). The CVPR-style
-LaTeX sources are kept in `report/main.tex`, `report/cvpr.sty`, and
-`report/sec/` for an Overleaf build; they carry the same tables and text but
-are not required to rebuild the submitted PDF.
+`scripts/make_report_pdf.py` is a ReportLab fallback that renders the same
+aggregated CSVs without a TeX installation; it is not the submitted file.
 
 ## Demo
 

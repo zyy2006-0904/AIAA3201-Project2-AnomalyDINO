@@ -1,0 +1,26 @@
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\caption{The six required categories only (the mandated protocol), mean over
+three seeds. Image AUROC is shown in the upper block and 448-pixel AUROC in
+the lower block.}
+\label{tab:six}
+\begin{tabular}{lcccc}
+\toprule
+Method & 1-shot & 2-shot & 4-shot & 8-shot \\
+\midrule
+\multicolumn{5}{l}{\emph{Image AUROC (\%)}}\\
+Template & 56.4 & 57.6 & 58.2 & 60.7 \\
+AnomalyDINO & 94.6 & 95.3 & 96.2 & 96.6 \\
+Multi-layer & 95.0 & 95.7 & 96.6 & 97.0 \\
+Background-suppressed & 93.5 & 94.3 & 95.8 & 96.4 \\
+\midrule
+\multicolumn{5}{l}{\emph{448-pixel AUROC (\%)}}\\
+Template & 56.9 & 57.1 & 57.8 & 57.9 \\
+AnomalyDINO & 98.1 & 98.2 & 98.4 & 98.5 \\
+Multi-layer & 98.0 & 98.2 & 98.3 & 98.4 \\
+Background-suppressed & 98.0 & 98.1 & 98.3 & 98.4 \\
+\bottomrule
+\end{tabular}
+\end{table}

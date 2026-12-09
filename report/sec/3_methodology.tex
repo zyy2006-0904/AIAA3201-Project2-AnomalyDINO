@@ -9,9 +9,9 @@ produce both a full anomaly map and an image score.
 \begin{figure*}[t]
 \centering
 \begin{tikzpicture}[
-  node distance=9mm and 30mm,
-  box/.style={draw, rounded corners=2pt, align=center, minimum height=8mm,
-              text width=23mm, font=\scriptsize},
+  node distance=10mm and 16mm,
+  box/.style={draw, rounded corners=2pt, align=center, minimum height=9mm,
+              text width=26mm, font=\scriptsize},
   arr/.style={-{Latex[length=1.8mm]}, thick}
 ]
 \node[box] (refs) {1/2/4/8\\normal references};
@@ -20,15 +20,15 @@ produce both a full anomaly map and an image score.
 \node[box, below=of refs] (test) {Test\\image};
 \node[box, right=of test] (enc2) {Frozen DINOv2\\patch encoder};
 \node[box, right=of enc2] (mask) {PCA background\\mask};
-\node[box, below=of memory] (knn) {Nearest-normal\\distance};
+\node[box, below=of mask] (knn) {Nearest-normal\\distance};
 \node[box, left=of knn] (map) {Patch anomaly\\map};
 \node[box, left=of map] (score) {Top-1\% score\\+ threshold};
 \draw[arr] (refs) -- (enc1);
 \draw[arr] (enc1) -- (memory);
 \draw[arr] (test) -- (enc2);
 \draw[arr] (enc2) -- (mask);
-\draw[arr] (memory) -- (knn);
-\draw[arr] (mask) |- (knn);
+\draw[arr] (mask) -- (knn);
+\draw[arr] (memory.east) -- ++(6mm,0) |- (knn.east);
 \draw[arr] (knn) -- (map);
 \draw[arr] (map) -- (score);
 \node[draw, dashed, fit={(enc1) (enc2)}, inner sep=3mm,
