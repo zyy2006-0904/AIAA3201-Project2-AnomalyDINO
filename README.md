@@ -222,7 +222,10 @@ false-negative rate rises from 64.8-70.1% to 80.3-85.1%. The integrated
 baseline is deliberately conservative and should be reported as a
 false-alarm/recall trade-off.
 Detailed means, standard deviations, per-category metrics, failure cases, and
-efficiency measurements are under `results/` and `artifacts/`.
+efficiency measurements are under `results/` and `artifacts/`. The twelve-class
+run also ships its reference filenames and per-image measurements under
+`results/raw_12class/` (432 reference JSON files and 36 measurement CSVs), so
+every reported number can be traced back to the exact references and scores.
 
 ## Optional extensions
 
@@ -252,6 +255,23 @@ The autoencoder sees two orders of magnitude more normal images than a
 few-shot reference set and still trails AnomalyDINO by about 22 image-AUROC
 points. AnomalyCLIP needs no reference images at all and is competitive with
 one-shot AnomalyDINO.
+
+## Report
+
+`report/AIAA3201_Project2_Report.pdf` is the submitted report. It is generated
+from the aggregated CSVs by:
+
+```bash
+python scripts/make_report_pdf.py \
+  --project-root . \
+  --output report/AIAA3201_Project2_Report.pdf
+```
+
+The generator reproduces the CVPR two-column layout with ReportLab (letter
+paper, 11 pt Times body, 6.5 pages of body plus references). The CVPR-style
+LaTeX sources are kept in `report/main.tex`, `report/cvpr.sty`, and
+`report/sec/` for an Overleaf build; they carry the same tables and text but
+are not required to rebuild the submitted PDF.
 
 ## Demo
 

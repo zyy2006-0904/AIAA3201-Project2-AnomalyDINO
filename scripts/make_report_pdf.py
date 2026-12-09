@@ -43,6 +43,7 @@ SHORT_NAMES = {
     "bgmask": "BG-suppressed",
 }
 SHOTS = (1, 2, 4, 8)
+SIX_CATEGORIES = ("candle", "capsules", "cashew", "chewinggum", "fryum", "pipe_fryum")
 CATEGORIES = (
     "candle",
     "capsules",
@@ -692,6 +693,68 @@ def main() -> None:
             ]
         )
     )
+    six_rows = [
+        ["Method", "1-shot", "2-shot", "4-shot", "8-shot"],
+        ["Image AUROC (%)", "", "", "", ""],
+    ]
+    six_blocks = [1]
+    for metric, heading in (
+        ("mean_classification_au_roc", None),
+        ("mean_segmentation_au_roc", "448-pixel AUROC (%)"),
+    ):
+        if heading is not None:
+            six_rows.append([heading, "", "", "", ""])
+            six_blocks.append(len(six_rows) - 1)
+        for method in METHOD_ORDER:
+            row = [SHORT_NAMES[method]]
+            for shot in SHOTS:
+                values = [
+                    float(item["mean"])
+                    for item in categories
+                    if item["method"] == method
+                    and int(item["shot"]) == shot
+                    and item["metric"] == metric
+                    and item["category"] in SIX_CATEGORIES
+                ]
+                row.append(f"{100*sum(values)/len(values):.1f}")
+            six_rows.append(row)
+    six_spans = []
+    for index in six_blocks:
+        six_spans.append(("SPAN", (0, index), (-1, index)))
+        six_spans.append(
+            ("BACKGROUND", (0, index), (-1, index), colors.HexColor("#e8eef7"))
+        )
+    six_table = fit_table(
+        six_rows,
+        [1.02 * inch, 0.61 * inch, 0.61 * inch, 0.61 * inch, 0.61 * inch],
+        font_size=6.8,
+        spans=six_spans,
+    )
+    story.append(
+        KeepTogether(
+            [
+                Paragraph(
+                    "<b>Table 4.</b> The six required categories only (the mandated "
+                    "protocol), mean over seeds.",
+                    caption,
+                ),
+                six_table,
+                Spacer(1, 4),
+            ]
+        )
+    )
+    story.append(
+        Paragraph(
+            "Restricted to the six required categories, the twelve-category pipeline "
+            "reproduces the earlier six-category run exactly for AnomalyDINO "
+            "(94.6/95.3/96.2/96.6), which validates the extended run. Two numbers move "
+            "when the subset changes: the template baseline's pixel AUROC drops from "
+            "68.8-69.9 to 56.9-57.9 and its AUPRO from 35.1-35.9 to 24.2-25.4, because "
+            "the six additional categories contain larger, easier-to-localize defects. "
+            "The ranking and the sign of both improvements are unchanged.",
+            body,
+        )
+    )
     story.append(Spacer(1, 6))
     story.append(Paragraph("5. Results and Discussion", section))
     story.append(
@@ -765,7 +828,7 @@ def main() -> None:
         KeepTogether(
             [
                 Paragraph(
-                    "<b>Table 4.</b> Per-category image AUROC (%) at 4-shot, mean "
+                    "<b>Table 5.</b> Per-category image AUROC (%) at 4-shot, mean "
                     "over three seeds.",
                     caption,
                 ),
@@ -863,7 +926,7 @@ def main() -> None:
         KeepTogether(
             [
                 Paragraph(
-                    "<b>Table 5.</b> Additional metrics at 4- and 8-shot (%).",
+                    "<b>Table 6.</b> Additional metrics at 4- and 8-shot (%).",
                     caption,
                 ),
                 metric_table,
@@ -923,7 +986,7 @@ def main() -> None:
         KeepTogether(
             [
                 Paragraph(
-                    "<b>Table 6.</b> Exact difficult cases selected in Figure 5.",
+                    "<b>Table 7.</b> Exact difficult cases selected in Figure 5.",
                     caption,
                 ),
                 failure_table,
@@ -948,7 +1011,7 @@ def main() -> None:
     )
     story.append(
         Paragraph(
-            "<b>Table 7.</b> Efficiency on an RTX A6000. Forward timing uses 50 "
+            "<b>Table 8.</b> Efficiency on an RTX A6000. Forward timing uses 50 "
             "synchronized passes. Pipeline timing includes loading, masks, and CPU "
             "FAISS; it is reported as a median because the server was shared.",
             caption,
@@ -1086,6 +1149,56 @@ def main() -> None:
         )
     )
 
+    aupro_rows = [
+        ["Category"]
+        + [SHORT_NAMES[method] for method in METHOD_ORDER]
+    ]
+    for category in CATEGORIES:
+        row = [category.replace("_", " ")]
+        for method in METHOD_ORDER:
+            match = [
+                item
+                for item in categories
+                if item["method"] == method
+                and int(item["shot"]) == 4
+                and item["category"] == category
+                and item["metric"] == "mean_au_pro"
+            ]
+            row.append(f"{100*float(match[0]['mean']):.1f}" if match else "--")
+        aupro_rows.append(row)
+    aupro_table = fit_table(
+        aupro_rows,
+        [0.92 * inch] + [0.66 * inch] * len(METHOD_ORDER),
+        font_size=6.4,
+    )
+    story.append(
+        KeepTogether(
+            [
+                Paragraph(
+                    "<b>Table 10.</b> Per-category AUPRO (%) at 4-shot, mean over "
+                    "three seeds.",
+                    caption,
+                ),
+                aupro_table,
+                Spacer(1, 5),
+            ]
+        )
+    )
+    story.append(
+        Paragraph(
+            "Localization quality is much more uniform across categories than "
+            "detection: AnomalyDINO stays between 87.4 and 97.4 AUPRO, whereas its "
+            "image AUROC spans 75.7 to 98.9. The two worst localization scores are "
+            "pcb2 (87.4) and pcb3 (89.5), the same categories where the multi-layer "
+            "variant gains most on detection, which suggests that thin traces are "
+            "detected as anomalous but their response is spread along the trace "
+            "instead of concentrated on the break. Capsules, by contrast, has the "
+            "second-best image AUROC (98.1) but only 95.9 AUPRO, because its small "
+            "objects make a single false-positive patch costly at the 0.30 FPR limit.",
+            body,
+        )
+    )
+
     story.append(Paragraph("5.5 Where the improvement does not help", subsection))
     story.append(
         Paragraph(
@@ -1145,7 +1258,7 @@ def main() -> None:
         KeepTogether(
             [
                 Paragraph(
-                    "<b>Table 8.</b> Optional extensions (%), twelve categories. "
+                    "<b>Table 11.</b> Optional extensions (%), twelve categories. "
                     "Both rows use a different regime from the few-shot table.",
                     caption,
                 ),
@@ -1208,8 +1321,8 @@ def main() -> None:
             "The data preparation keeps the shared VisA archive read-only and creates "
             "a symlinked official layout. The environment uses Python 3.10, PyTorch "
             "2.6.0 (CUDA 12.4), torchvision 0.21.0, and FAISS 1.14.1 with both CPU "
-            "and GPU backends for exact L2 search. The official "
-            "AnomalyDINO commit is dd35b0f1f6ff6146d196fe4efd3457a58ebcb1e0. The "
+            "and GPU backends for exact L2 search. The official AnomalyDINO commit "
+            "is pinned and recorded in the repository README. The "
             "project pins dependencies and stores the exact data-preparation patch, "
             "run commands, reference filenames, calibration images, per-image scores, "
             "inference times, metrics, figures, and demo inputs.",
@@ -1240,8 +1353,7 @@ def main() -> None:
         )
     )
 
-    story.append(NextPageTemplate("onecol"))
-    story.append(PageBreak())
+    story.append(Spacer(1, 10))
     story.append(Paragraph("References", section))
     refs = [
         "[1] P. Bergmann, M. Fauser, D. Sattlegger, and C. Steger. MVTec AD: A Comprehensive Real-World Dataset for Unsupervised Anomaly Detection. CVPR, 2019.",
