@@ -327,6 +327,14 @@ python demo/inspect_image.py \
 
 The command writes `result.json`, `input.png`, `heatmap.png`, and `overlay.png`.
 
+**Midterm demo recording.** The packaged recording and its four output files
+were produced for the midterm presentation: `anomaly_demo_midterm.mp4` and
+`midterm_demo_chewinggum_4shot/` inside `anomaly_demo.zip`. They show the
+4-shot chewinggum model from the six-category midterm run. The script above is
+the final version and works for any category in the twelve-category data root;
+the midterm numbers should not be compared with the final twelve-category
+tables.
+
 ## Acknowledgements
 
 This project uses [AnomalyDINO](https://github.com/dammsi/AnomalyDINO),
