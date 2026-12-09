@@ -197,6 +197,16 @@ same failure mode that limits the background-suppression variant, and it
 suggests that an earlier-layer weight should depend on how textured the object
 is rather than being fixed at one half.
 
+\input{tables/per_seed}
+
+Table~\ref{tab:persseed} breaks the means into seeds. The spread is widest at
+2-shot (up to 1.6 points for AnomalyDINO) and narrows to 0.6--1.0 at 8-shot,
+the expected effect of averaging over more references. The comparison does not
+depend on a lucky seed: multi-layer fusion is at least as good as AnomalyDINO
+in all twelve seed-shot pairs (one tie), and background suppression is worse in
+all twelve. The seed-level view is therefore stronger evidence than the means
+alone, whose gaps of 0.3--0.5 points sit inside the seed standard deviation.
+
 \subsection{Optional Extensions}
 \input{tables/optional}
 
