@@ -535,7 +535,7 @@ def main() -> None:
         Paragraph(
             "We use all twelve VisA categories under the official 1-class split: the "
             "six required ones plus macaroni1, macaroni2, and pcb1-4. There are 8,659 "
-            "normal training images, 912 normal test images, and 1,200 anomalous test "
+            "normal training images, 962 normal test images, and 1,200 anomalous test "
             "images. Reference counts are 1/2/4/8 with seeds 0/1/2. The frozen DINOv2 "
             "ViT-S/14 backbone runs at 448 pixels; all methods share the same selected "
             "references and preprocessing.",
@@ -556,7 +556,7 @@ def main() -> None:
         ["pcb2", "901", "100", "100"],
         ["pcb3", "905", "101", "100"],
         ["pcb4", "904", "101", "100"],
-        ["Total", "8,659", "912", "1,200"],
+        ["Total", "8,659", "962", "1,200"],
     ]
     dataset_table = fit_table(
         dataset_rows,

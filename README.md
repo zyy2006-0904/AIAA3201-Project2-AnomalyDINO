@@ -17,8 +17,10 @@ The project contains:
 
 1. The required normal-only template-difference baseline.
 2. A faithful AnomalyDINO reproduction using DINOv2 ViT-S/14 at 448 pixels.
-3. A controlled multi-layer DINOv2 feature-fusion improvement.
-4. Image-level and 448-pixel localization metrics over three seeds.
+3. A controlled multi-layer DINOv2 improvement and a documented
+   background-suppression negative result.
+4. Image AUROC, 448-pixel localization AUROC, and 0.30-FPR AUPRO over
+   three seeds.
 5. A single-image demo with anomaly score, OK/NG decision, and heatmap.
 
 ## Data
@@ -38,17 +40,26 @@ python scripts/prepare_visa_symlinks.py
 
 ## Environment
 
-Python 3.10.12, PyTorch 2.6.0 with CUDA 12.4, torchvision 0.21.0, FAISS 1.14.1, and
-the remaining dependencies in `requirements.txt` are sufficient. DINOv2 weights
-are downloaded by `torch.hub`.
+The reported runs used Python 3.10.12, PyTorch 2.6.0 with CUDA 12.4,
+torchvision 0.21.0, and FAISS-GPU 1.14.1 on an NVIDIA RTX A6000. The public
+`requirements.txt` uses the same PyTorch/torchvision versions with a CPU FAISS
+wheel so the project remains installable without a CUDA toolchain.
+DINOv2 weights are downloaded by `torch.hub`.
 
-`faiss-cpu` is pinned in `requirements.txt` so the environment installs without a
-GPU toolchain. Swapping in `faiss-gpu-cu12` and dropping `--faiss_on_cpu` is
-supported and much faster (the reported runs use the GPU index); the numbers do
-not change, only the runtime.
+For the exact GPU-FAISS environment, use `requirements-cuda.txt` instead.
+CPU and GPU FAISS return the same exact L2 neighbors, so the metrics do not
+change; only index construction and search time differ.
 
 ```bash
 pip install -r requirements.txt
+```
+
+For the exact reported CUDA environment:
+
+```bash
+pip install torch==2.6.0 torchvision==0.21.0 \
+  --index-url https://download.pytorch.org/whl/cu124
+pip install -r requirements-cuda.txt
 ```
 
 ## Official AnomalyDINO
@@ -152,11 +163,10 @@ for all rows, the comparison in the results table is like-for-like. Excluding a
 border margin would raise the baseline's pixel AUROC by several points, which is
 why the choice is stated explicitly rather than left implicit.
 
-**Not reported: AUPRO.** The handout marks AUPRO as optional and requires the
-official 0.30 FPR cap when it is reported. We do not report it: the six-class run
-takes several minutes per condition in the reference implementation, and the two
-required metrics (image AUROC, pixel AUROC) already separate the methods
-decisively.
+**AUPRO protocol.** We also report AUPRO, integrated to the official 0.30
+false-positive-rate limit. Ground-truth regions use 8-connectivity, overlap is
+averaged over regions within each category, and the score axis is quantized to
+65,536 bins for tractable full-matrix evaluation.
 
 Test labels are used only for final metric computation. They are not used for
 reference selection, thresholds, model selection, or score rescaling.
@@ -198,6 +208,27 @@ AUPRO at a 0.30 false-positive-rate limit (%):
 | Multi-layer AnomalyDINO | **92.9** | **93.7** | **94.3** | **94.8** |
 | Background-suppressed AnomalyDINO | 91.7 | 92.7 | 93.4 | 94.0 |
 
+The mandatory protocol is the six-category subset below. The twelve-category
+numbers are an optional extension and are not the required grading scope.
+
+Mandatory six-category image AUROC (%):
+
+| Method | 1-shot | 2-shot | 4-shot | 8-shot |
+|---|---:|---:|---:|---:|
+| Integrated template difference | 56.4 | 57.6 | 58.2 | 60.7 |
+| AnomalyDINO | 94.6 | 95.3 | 96.2 | 96.6 |
+| Multi-layer AnomalyDINO | **95.0** | **95.7** | **96.6** | **97.0** |
+| Background-suppressed AnomalyDINO | 93.5 | 94.3 | 95.8 | 96.4 |
+
+Mandatory six-category 448-pixel AUROC (%):
+
+| Method | 1-shot | 2-shot | 4-shot | 8-shot |
+|---|---:|---:|---:|---:|
+| Integrated template difference | 56.9 | 57.1 | 57.8 | 57.9 |
+| AnomalyDINO | **98.1** | **98.2** | **98.4** | **98.5** |
+| Multi-layer AnomalyDINO | 98.0 | 98.2 | 98.3 | 98.4 |
+| Background-suppressed AnomalyDINO | 98.0 | 98.1 | 98.3 | 98.4 |
+
 Reading the improvements:
 
 - Multi-layer fusion gains 0.3-0.6 image-AUROC points and 0.6-0.7 AUPRO
@@ -223,9 +254,19 @@ baseline is deliberately conservative and should be reported as a
 false-alarm/recall trade-off.
 Detailed means, standard deviations, per-category metrics, failure cases, and
 efficiency measurements are under `results/` and `artifacts/`. The twelve-class
-run also ships its reference filenames and per-image measurements under
-`results/raw_12class/` (432 reference JSON files and 36 measurement CSVs), so
-every reported number can be traced back to the exact references and scores.
+run ships 432 reference JSON files and 36 per-image measurement CSVs under
+`results/raw_12class/`. Image AUROC is therefore independently recomputable from
+the committed raw artifacts:
+
+```bash
+python scripts/audit_results.py
+```
+
+The audit verifies reference equality across the three AnomalyDINO variants,
+calibration exclusion, measurement counts, and every image-AUROC entry for
+those variants against the aggregate summary. Pixel maps are intentionally not
+committed because the full set is much larger; their per-category and aggregate
+AUROC/AUPRO values are included under `results/aggregate_12class/`.
 
 ## Optional extensions
 

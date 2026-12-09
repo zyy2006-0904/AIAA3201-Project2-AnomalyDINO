@@ -1,5 +1,22 @@
 # Integration Changelog
 
+## Final consistency and audit pass
+
+- Corrected the VisA test-normal total from 912 to 962.
+- Replaced stale "AUPRO not reported" documentation with the implemented
+  0.30-FPR protocol.
+- Added the mandatory six-category result tables to the README.
+- Clarified the six-versus-twelve-category differences and the single
+  slightly-negative multi-layer seed pair instead of claiming a tie.
+- Aligned the documented PyTorch/torchvision versions with the reported
+  environment and added `requirements-cuda.txt` for the exact FAISS backend.
+- Updated `scripts/run_project.sh` to select CPU/GPU FAISS by shot count
+  instead of forcing CPU for every run.
+- Added `scripts/audit_results.py`, which independently recalculates image
+  AUROC from the committed measurement CSVs and verifies all 144 reference
+  conditions.
+- Added AUPRO regression tests and refreshed the Chinese project summary.
+
 ## Twelve-category rerun, AUPRO, and a second improvement
 
 - Extended every method from the six required VisA categories to all twelve

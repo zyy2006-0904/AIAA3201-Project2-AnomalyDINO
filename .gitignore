@@ -16,3 +16,6 @@ report/*.out
 report/*.synctex.gz
 demo_outputs/
 work/
+
+# Canvas submission archive (built locally, not tracked)
+AIAA3201_Project2_Submission.zip

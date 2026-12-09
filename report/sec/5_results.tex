@@ -9,9 +9,10 @@ RGB-only baseline was only run there. Multi-channel differences raise image
 AUROC by 3.7--4.9 points at every shot count. The localization increase is
 larger, but part of it comes from replacing the old 32-pixel patch-grid
 evaluation with a 448-pixel common grid, so the method and measurement
-contributions are not conflated. The integrated six-category numbers agree with
-the twelve-category run below to within 0.2 points, so the integration result is
-not an artefact of the smaller subset.
+contributions are not conflated. The integrated six-category image-AUROC values
+differ from the twelve-category run by 0.1--0.3 points at 1/2/4 shots and by
+0.9 points at 8 shots, so the integration result is not an artefact of the
+smaller subset.
 
 At the mandated calibration threshold, the integration lowers test false
 positive rate from 32.9--35.1\% to 7.9--10.6\%, but raises false negative rate
@@ -64,8 +65,8 @@ local normal manifold more densely.
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.92\linewidth]{figures/image_auroc_vs_shots.png}\\
-\includegraphics[width=0.92\linewidth]{figures/pixel_auroc_vs_shots.png}
+\includegraphics[width=0.82\linewidth]{figures/image_auroc_vs_shots.png}\\
+\includegraphics[width=0.82\linewidth]{figures/pixel_auroc_vs_shots.png}
 \caption{Image-level AUROC and 448-pixel localization AUROC across shot counts
 on the twelve VisA categories. Error bars show one standard deviation over three
 seeds.}
@@ -115,7 +116,7 @@ not interchangeable, which is a central practical risk in few-shot inspection.
 \subsection{Qualitative Localization}
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.92\linewidth]{figures/qualitative_example.png}
+\includegraphics[width=0.82\linewidth]{figures/qualitative_example.png}
 \caption{A representative input, patch anomaly map, and heatmap overlay. The
 map is produced directly from AnomalyDINO patch distances and is intentionally
 coarse.}
@@ -131,7 +132,7 @@ wire-thin defects.
 \subsection{Difficult Cases}
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.92\textwidth]{figures/failure_grid.png}
+\includegraphics[width=0.70\textwidth]{figures/failure_grid.png}
 \caption{Representative difficult examples selected from the actual test
 errors: low-scoring defects and high-scoring normal images. Rows are not
 constructed manually; cases are ranked by their unthresholded anomaly scores.}
@@ -201,24 +202,19 @@ is rather than being fixed at one half.
 
 Table~\ref{tab:persseed} breaks the means into seeds. The spread is widest at
 2-shot (up to 1.6 points for AnomalyDINO) and narrows to 0.6--1.0 at 8-shot,
-the expected effect of averaging over more references. The comparison does not
-depend on a lucky seed: multi-layer fusion is at least as good as AnomalyDINO
-in all twelve seed-shot pairs (one tie), and background suppression is worse in
-all twelve. The seed-level view is therefore stronger evidence than the means
-alone, whose gaps of 0.3--0.5 points sit inside the seed standard deviation.
+the expected effect of averaging over more references. Multi-layer fusion is
+higher in 11 of the 12 seed-shot pairs; the remaining pair is lower by 0.04
+points, below the displayed precision. Background suppression is worse in all
+twelve pairs. The shot-level means are therefore more robust than any single
+seed, while the negative background-suppression result is uniform across seeds.
 
 \subsection{Optional Extensions}
 \input{tables/optional}
 
-Neither optional row is directly comparable with the 1/2/4/8-shot results. The
-autoencoder sees 200 normal training images per category, two orders of
-magnitude more than a few-shot reference set, and still trails AnomalyDINO by 22
-image-AUROC points; on pcb2 it falls to 17.5, below chance, because the
-reconstruction learns the repeating circuit texture and reproduces defects as
-part of it. The gap supports the reading that the template baseline's weakness
-is representational rather than a lack of images. AnomalyCLIP needs no reference
-images at all: its zero-shot row lands between the template baseline and
-one-shot AnomalyDINO, and its pixel AUROC is only 2.3 points below one-shot
-retrieval. It trails the few-shot methods at every shot count and is weakest on
-pcb2 and pcb3, where fine circuit defects are hard to describe with
-object-agnostic prompts.
+Neither optional row is directly comparable with the few-shot results. The
+single-seed autoencoder trains on 200 normal images per category and reaches
+65.8 image / 80.4 pixel AUROC, still about 22 points below AnomalyDINO; its
+pcb2 score of 17.5 shows that repeated circuit texture is reconstructed with
+the defect. Zero-shot AnomalyCLIP reaches 82.0 / 95.5 and falls between the
+template and one-shot retrieval methods, with its weakest detection on pcb2
+and pcb3.

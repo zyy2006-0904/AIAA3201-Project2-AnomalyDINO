@@ -1,23 +1,11 @@
 \section{Conclusion}
 
-We completed a reproducible few-shot anomaly-detection study on all twelve VisA
-categories. The template baseline demonstrates why raw pixel differences are
-unreliable under pose and appearance variation: it stays near 56--60 image
-AUROC regardless of how many references are added. AnomalyDINO provides a
-strong training-free detector by matching DINOv2 patch features against a small
-normal memory, reaching 88.2 image AUROC at one shot and 93.0 at eight shots.
-Multi-layer fusion adds a consistent $+0.5$ points and a clearer $+0.7$ AUPRO at
-low false-positive rates, while reference-side background suppression loses
-0.4--1.2 points and is reported as a negative result with a per-category
-explanation.
-
-The project also provides an auditable protocol: the 20 calibration
-images are excluded from reference selection, exact filenames are saved,
-test labels are used only for final scoring, and every method shares the
-same references and seeds. This design supports the quantitative report,
-the optional comparisons, and the interactive OK/NG demonstration.
-
-Future work should batch the frozen encoder, learn a calibration-only
-weighting over transformer layers, replace the fixed foreground threshold with
-a calibration-derived one, and add selective prediction so that ambiguous
-products are deferred to human inspection.
+We completed a reproducible 12-category VisA study. The template baseline
+stays near 56--60 image AUROC under pose and appearance variation.
+AnomalyDINO reaches 88.2 at one shot and 93.0 at eight shots; multi-layer
+fusion adds about $+0.5$ image AUROC and $+0.7$ AUPRO, while reference-side
+background suppression loses 0.4--1.2 points and is reported as a negative
+result. The protocol excludes calibration images, saves exact reference names,
+and shares references and seeds across methods. Future work includes batched
+encoding, calibration-only layer weighting, adaptive foreground masks, and
+selective prediction.

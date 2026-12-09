@@ -1,23 +1,14 @@
 \section{Limitations}
 
-The study has four limitations. First, although we now evaluate all twelve VisA
-categories, the dataset remains a single collection of staged industrial scenes;
-we do not test domain shift, new lighting conditions, or the harder MVTec AD 2
-protocol. Second, AnomalyDINO processes one image at a time in the official
-code. This preserves exact reproduction but leaves substantial GPU capacity
-unused during image decoding, PCA masking, and nearest-neighbor search, and it
-made the 8-shot runs CPU-bound until the FAISS index was moved to the GPU.
-Third, localization maps are evaluated at $448\times448$ rather than original
-image resolution, pixel AUROC uses a 16-bit monotonic rank histogram, and AUPRO
-uses a 65,536-bin quantization; all three keep the full experiment matrix
-tractable but are approximations to the exact curves. Fourth, both improvements
-were fixed before test evaluation and are therefore not selected with test
-labels, but each is a single architectural hypothesis: other layer pairs,
-learned scale weights, or an adaptive masking threshold may perform better, and
-the fixed background threshold is the most likely reason that variant fails.
+The study has four limitations. First, all twelve categories still come from
+one staged industrial dataset, so domain shift, new lighting, and MVTec AD 2
+are untested. Second, the official one-image inference loop leaves GPU capacity
+unused during decoding, PCA, and neighbor search. Third, localization uses a
+common $448\times448$ grid, a 16-bit AUROC histogram, and a 65,536-bin AUPRO
+curve; these are tractable approximations to exact curves. Fourth, both
+improvements are single hypotheses fixed before test evaluation. Other layer
+pairs or an adaptive mask threshold may perform better.
 
-The template baseline is intentionally simple. More powerful alignment,
-foreground segmentation, or SSIM could improve it, but would also make the
-comparison less interpretable. Its purpose is to expose the gap between raw
-pixel correspondence and foundation-model patch retrieval, not to maximize
-performance.
+The template baseline remains intentionally simple: its role is to expose the
+gap between raw pixel correspondence and foundation-model retrieval, not to
+maximize performance through alignment or segmentation.

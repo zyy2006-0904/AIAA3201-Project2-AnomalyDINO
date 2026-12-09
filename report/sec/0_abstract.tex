@@ -14,8 +14,8 @@ official 1-class split, reference filenames, calibration images, and random
 seeds, and are scored with image AUROC, 448-pixel AUROC, and AUPRO at a 0.30
 false-positive-rate limit. Frozen foundation features raise image AUROC from
 56.2 to 88.2 at one shot and to 93.0 at eight shots, far above the template
-baseline. Multi-layer fusion adds a small but consistent $+0.5$ points at every
-shot count, whereas reference-side background suppression consistently
+baseline. Multi-layer fusion adds about $+0.5$ image-AUROC points on average
+($+0.3$ to $+0.6$ across shot counts), whereas reference-side background suppression consistently
 \emph{reduces} image AUROC by 0.4--1.2 points, which we trace to foreground
 patches removed from the memory bank on small-object categories. The complete
 code, configuration files, saved reference lists, metrics, visualizations, and

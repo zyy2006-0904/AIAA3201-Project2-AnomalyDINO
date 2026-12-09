@@ -1,5 +1,5 @@
-torch==2.7.1
-torchvision==0.22.1
+torch==2.6.0
+torchvision==0.21.0
 opencv-python==4.11.0.86
 matplotlib==3.10.9
 Pillow==12.3.0

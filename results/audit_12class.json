@@ -1,0 +1,167 @@
+{
+  "status": "pass",
+  "tolerance": 1e-06,
+  "scope": "Image AUROC and reference protocol for AnomalyDINO, multi-layer, and background-suppressed variants. Pixel maps and AUPRO are not recomputed because the committed raw artifact omits .npy maps.",
+  "checks": {
+    "measurement_files": 36,
+    "measurement_files_expected": 36,
+    "measurement_row_errors": [],
+    "mean_mismatches": [],
+    "conditions": 144,
+    "reference_mismatches": [],
+    "calibration_leaks": [],
+    "reference_count_errors": []
+  },
+  "comparisons": {
+    "anomalydino": {
+      "1": {
+        "recomputed_mean": 0.8824595388705537,
+        "recomputed_std": 0.0040037883116483776,
+        "aggregate_mean": 0.8824595388705537,
+        "delta": 0.0,
+        "required_six_mean": 0.9460675925925925,
+        "per_seed": [
+          0.8834464658965896,
+          0.8858775715071506,
+          0.8780545792079208
+        ]
+      },
+      "2": {
+        "recomputed_mean": 0.9057649981664834,
+        "recomputed_std": 0.00858958852301217,
+        "aggregate_mean": 0.9057649981664833,
+        "delta": 1.1102230246251565e-16,
+        "required_six_mean": 0.9532564814814815,
+        "per_seed": [
+          0.9001661578657867,
+          0.9014742299229924,
+          0.915654606710671
+        ]
+      },
+      "4": {
+        "recomputed_mean": 0.9215151585991932,
+        "recomputed_std": 0.00753960423666663,
+        "aggregate_mean": 0.9215151585991932,
+        "delta": 0.0,
+        "required_six_mean": 0.9615157407407406,
+        "per_seed": [
+          0.9139900440044005,
+          0.9214862623762375,
+          0.9290691694169416
+        ]
+      },
+      "8": {
+        "recomputed_mean": 0.9295248303997067,
+        "recomputed_std": 0.006075270248215775,
+        "aggregate_mean": 0.9295248303997067,
+        "delta": 0.0,
+        "required_six_mean": 0.9661675925925927,
+        "per_seed": [
+          0.9267059543454347,
+          0.9364974834983498,
+          0.9253710533553354
+        ]
+      }
+    },
+    "multilayer": {
+      "1": {
+        "recomputed_mean": 0.8879444581958196,
+        "recomputed_std": 0.005571660056757197,
+        "aggregate_mean": 0.8879444581958195,
+        "delta": 1.1102230246251565e-16,
+        "required_six_mean": 0.9498611111111112,
+        "per_seed": [
+          0.8858552255225521,
+          0.8942587733773378,
+          0.8837193756875688
+        ]
+      },
+      "2": {
+        "recomputed_mean": 0.9088745966263293,
+        "recomputed_std": 0.009771057622389999,
+        "aggregate_mean": 0.9088745966263293,
+        "delta": 0.0,
+        "required_six_mean": 0.9574814814814815,
+        "per_seed": [
+          0.9057401540154015,
+          0.9010553905390539,
+          0.9198282453245324
+        ]
+      },
+      "4": {
+        "recomputed_mean": 0.9268847634763476,
+        "recomputed_std": 0.008879992800705751,
+        "aggregate_mean": 0.9268847634763476,
+        "delta": 0.0,
+        "required_six_mean": 0.9655888888888887,
+        "per_seed": [
+          0.9180313118811879,
+          0.9268319169416941,
+          0.9357910616061607
+        ]
+      },
+      "8": {
+        "recomputed_mean": 0.9335831912357903,
+        "recomputed_std": 0.004950827572607389,
+        "aggregate_mean": 0.9335831912357903,
+        "delta": 0.0,
+        "required_six_mean": 0.970350925925926,
+        "per_seed": [
+          0.9319335258525853,
+          0.9391482398239823,
+          0.9296678080308031
+        ]
+      }
+    },
+    "bgmask": {
+      "1": {
+        "recomputed_mean": 0.8703709662632929,
+        "recomputed_std": 0.006144990497416707,
+        "aggregate_mean": 0.8703709662632929,
+        "delta": 0.0,
+        "required_six_mean": 0.9351064814814816,
+        "per_seed": [
+          0.8772130363036305,
+          0.8685779565456544,
+          0.865321905940594
+        ]
+      },
+      "2": {
+        "recomputed_mean": 0.8962949257425743,
+        "recomputed_std": 0.01096494652771454,
+        "aggregate_mean": 0.8962949257425743,
+        "delta": 0.0,
+        "required_six_mean": 0.9433666666666668,
+        "per_seed": [
+          0.8912596947194719,
+          0.8887519801980198,
+          0.9088731023102311
+        ]
+      },
+      "4": {
+        "recomputed_mean": 0.9169618170150349,
+        "recomputed_std": 0.008159801605565113,
+        "aggregate_mean": 0.9169618170150349,
+        "delta": 0.0,
+        "required_six_mean": 0.9579962962962965,
+        "per_seed": [
+          0.9082726897689769,
+          0.9181509625962595,
+          0.924461798679868
+        ]
+      },
+      "8": {
+        "recomputed_mean": 0.926104272093876,
+        "recomputed_std": 0.007207407655458595,
+        "aggregate_mean": 0.9261042720938759,
+        "delta": 1.1102230246251565e-16,
+        "required_six_mean": 0.9642592592592591,
+        "per_seed": [
+          0.9240047854785479,
+          0.934128314081408,
+          0.9201797167216722
+        ]
+      }
+    }
+  }
+}
