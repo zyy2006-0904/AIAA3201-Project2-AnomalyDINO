@@ -38,7 +38,7 @@ python scripts/prepare_visa_symlinks.py
 
 ## Environment
 
-Python 3.10, PyTorch 2.7.1 with CUDA 12.6, torchvision 0.22.1, FAISS CPU, and
+Python 3.10.12, PyTorch 2.6.0 with CUDA 12.4, torchvision 0.21.0, FAISS 1.14.1, and
 the remaining dependencies in `requirements.txt` are sufficient. DINOv2 weights
 are downloaded by `torch.hub`.
 

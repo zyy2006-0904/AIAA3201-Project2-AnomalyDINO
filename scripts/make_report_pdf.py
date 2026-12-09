@@ -141,8 +141,8 @@ def main() -> None:
         "Body",
         parent=styles["BodyText"],
         fontName="Times-Roman",
-        fontSize=10.0,
-        leading=12.5,
+        fontSize=11.0,
+        leading=14.6,
         alignment=TA_JUSTIFY,
         spaceAfter=6.0,
     )
@@ -173,6 +173,7 @@ def main() -> None:
         alignment=TA_LEFT,
         spaceBefore=8,
         spaceAfter=5,
+        keepWithNext=True,
     )
     subsection = ParagraphStyle(
         "Subsection",
@@ -182,21 +183,22 @@ def main() -> None:
         leading=12.5,
         spaceBefore=5,
         spaceAfter=3,
+        keepWithNext=True,
     )
     caption = ParagraphStyle(
         "Caption",
         parent=body,
         fontName="Times-Roman",
-        fontSize=7.7,
-        leading=9,
+        fontSize=8.0,
+        leading=9.4,
         alignment=TA_CENTER,
         spaceAfter=7,
     )
     abstract = ParagraphStyle(
         "Abstract",
         parent=body,
-        fontSize=9.2,
-        leading=11.2,
+        fontSize=9.6,
+        leading=11.8,
         leftIndent=24,
         rightIndent=24,
         spaceAfter=10,
@@ -204,8 +206,8 @@ def main() -> None:
     reference = ParagraphStyle(
         "Reference",
         parent=body,
-        fontSize=7.2,
-        leading=8.8,
+        fontSize=7.5,
+        leading=9.1,
         leftIndent=12,
         firstLineIndent=-12,
         spaceAfter=2.4,
@@ -287,6 +289,11 @@ def main() -> None:
             PageTemplate(
                 id="twocol",
                 frames=[left_frame, right_frame],
+                onPage=page_header_footer,
+            ),
+            PageTemplate(
+                id="onecol",
+                frames=[first_frame],
                 onPage=page_header_footer,
             ),
         ]
@@ -458,7 +465,7 @@ def main() -> None:
         )
     )
 
-    story.append(PageBreak())
+    story.append(Spacer(1, 6))
     story.append(Paragraph("3. Method", section))
     story.append(Paragraph("3.1 Template-difference baseline", subsection))
     story.append(
@@ -521,7 +528,7 @@ def main() -> None:
         )
     )
 
-    story.append(PageBreak())
+    story.append(Spacer(1, 6))
     story.append(Paragraph("4. Experiments", section))
     story.append(
         Paragraph(
@@ -685,7 +692,7 @@ def main() -> None:
             ]
         )
     )
-    story.append(PageBreak())
+    story.append(Spacer(1, 6))
     story.append(Paragraph("5. Results and Discussion", section))
     story.append(
         Paragraph(
@@ -955,7 +962,151 @@ def main() -> None:
             body,
         )
     )
-    story.append(Paragraph("5.4 Optional extensions", subsection))
+    story.append(
+        Paragraph(
+            "AUPRO scales with references in the same way as image AUROC for the "
+            "learned methods (92.2 to 94.2 for AnomalyDINO) but stays flat for the "
+            "template baseline (35.1 to 35.6). Adding normal views therefore does not "
+            "repair the template baseline's localization, because the problem is the "
+            "diffuse response itself rather than the choice of reference.",
+            body,
+        )
+    )
+
+    story.append(Paragraph("5.4 Discussion", subsection))
+    delta_rows = [["Category", "AnomalyDINO", "BG-suppressed", "Delta"]]
+    for category in CATEGORIES:
+        values = {}
+        for method in ("anomalydino", "bgmask"):
+            match = [
+                item
+                for item in categories
+                if item["method"] == method
+                and int(item["shot"]) == 4
+                and item["category"] == category
+                and item["metric"] == "mean_classification_au_roc"
+            ]
+            values[method] = 100 * float(match[0]["mean"]) if match else float("nan")
+        delta_rows.append(
+            [
+                category,
+                f"{values['anomalydino']:.1f}",
+                f"{values['bgmask']:.1f}",
+                f"{values['bgmask'] - values['anomalydino']:+.1f}",
+            ]
+        )
+    delta_table = fit_table(
+        delta_rows,
+        [0.95 * inch, 0.78 * inch, 0.88 * inch, 0.62 * inch],
+        font_size=6.6,
+    )
+    story.append(
+        KeepTogether(
+            [
+                Paragraph(
+                    "<b>Table 9.</b> Per-category image AUROC (%) at 4-shot for the "
+                    "background-suppression ablation. Delta is BG minus AnomalyDINO.",
+                    caption,
+                ),
+                delta_table,
+                Spacer(1, 5),
+            ]
+        )
+    )
+    story.append(
+        Paragraph(
+            "The three metrics rank the methods identically, but they are not equally "
+            "informative. Image AUROC saturates for the patch-retrieval methods "
+            "(97.8-98.4 at pixel level) while the template baseline stays near 69, and "
+            "AUPRO widens that gap to almost 60 points. The reason is the shape of the "
+            "error: template differences produce a diffuse response over the whole "
+            "frame, so they only reach defect regions after a large fraction of normal "
+            "pixels has already been accepted. AUPRO measures exactly that regime, "
+            "which is why it is the most discriminative summary for this comparison "
+            "and the one on which the multi-layer gain is clearest.",
+            body,
+        )
+    )
+    story.append(
+        Paragraph(
+            "Category difficulty is not explained by the number of training images. "
+            "Candle has 900 normal images and remains hard for the template baseline "
+            "(58.0), while pcb1, with 904, is its best category (75.7); the difference "
+            "is that the circuit board has a rigid, repeated layout. Conversely, "
+            "macaroni2 is the hardest category for every learned method (75.7) despite "
+            "900 training images, because its defects are small dark spots on a "
+            "textured, deformable surface, which is also where the autoencoder "
+            "collapses. Practical inspection effort should therefore be allocated by "
+            "defect contrast and pose variability, not by dataset size.",
+            body,
+        )
+    )
+    story.append(
+        Paragraph(
+            "For deployment, four shots are the knee of the curve: AnomalyDINO moves "
+            "from 88.2 at one shot to 92.7 at four and only to 93.4 at eight, so the "
+            "extra references buy less than a point. The seed spread also stays around "
+            "0.5-1.0 points, which means reference selection still matters as much as "
+            "the fifth to eighth reference. Background suppression should not be "
+            "enabled with a fixed threshold; the per-category table shows it is "
+            "slightly positive on macaroni2 and pipe_fryum but clearly negative on "
+            "capsules and macaroni1, so a calibration-derived or object-specific "
+            "threshold would be needed before it can be recommended.",
+            body,
+        )
+    )
+
+    story.append(
+        Paragraph(
+            "Seed sensitivity separates the two families more clearly than the means. "
+            "Across shot counts the template baseline's image-AUROC standard deviation "
+            "is 1.5-3.0 points and its AUPRO standard deviation 0.7-2.0, whereas the "
+            "learned methods stay at 0.4-1.1 and 0.0-0.2. With one to four references "
+            "the template baseline's single closest reference dominates the map, so a "
+            "reference with an unusual pose or exposure shifts every score; patch "
+            "retrieval averages over thousands of normal patches, which makes its AUPRO "
+            "almost seed-independent. In practice this means a single-seed template "
+            "number can be off by three points, and AUPRO is the more reproducible "
+            "metric to quote when the reference set is small.",
+            body,
+        )
+    )
+
+    story.append(
+        Paragraph(
+            "The per-category numbers also show that detection and localization fail in "
+            "different places. On macaroni2 the image AUROC is the lowest of any "
+            "category (75.7) yet AUPRO is 93.0, because the few defects that are "
+            "detected are localized cleanly; on pcb2 the ordering reverses (86.3 image, "
+            "87.4 AUPRO, the lowest localization score), because the model reacts to a "
+            "defect but smears the response along the traces. A single aggregate metric "
+            "hides this split, and it implies that a threshold tuned on image scores "
+            "does not guarantee usable masks.",
+            body,
+        )
+    )
+
+    story.append(Paragraph("5.5 Where the improvement does not help", subsection))
+    story.append(
+        Paragraph(
+            "The multi-layer gain is not uniform. At 4-shot it reaches +2.0 on pcb1, "
+            "+1.7 on pcb2, and +1.3 on pcb3, but only +0.1 to +0.7 on the remaining "
+            "categories and -1.7 on macaroni2. The pattern follows image structure. "
+            "Printed circuit boards contain thin, repeated traces whose edges are "
+            "exactly the high-frequency evidence that the final transformer block "
+            "smooths away, so adding block 9 recovers it. Macaroni2 consists of "
+            "deformable pasta with low-contrast dark spots: the earlier layer responds "
+            "strongly to the pasta's own texture, which adds normal-patch variability "
+            "to the memory bank and raises the distance of genuine defects relative to "
+            "shifted normal patches. This is the same failure mode that limits the "
+            "background-suppression variant, and it suggests that an earlier-layer "
+            "weight should depend on how textured the object is rather than being fixed "
+            "at one half.",
+            body,
+        )
+    )
+
+    story.append(Paragraph("5.6 Optional extensions", subsection))
     optional_rows = [
         ["Method", "Regime", "Image AUROC", "Pixel AUROC", "AUPRO"],
     ]
@@ -1005,6 +1156,17 @@ def main() -> None:
     )
     story.append(
         Paragraph(
+            "AnomalyCLIP's per-class behaviour is similarly uneven: it reaches 97.2 on "
+            "chewinggum and 93.9 on pcb4 without any reference, but only 62.1 and 61.7 "
+            "on pcb2 and pcb3, where object-agnostic prompts cannot express the "
+            "difference between a normal and a broken trace. Its zero-shot strength is "
+            "concentrated on defects with a clear semantic signature (contamination, "
+            "missing parts) rather than on fine geometric ones.",
+            body,
+        )
+    )
+    story.append(
+        Paragraph(
             "Neither optional row is directly comparable with the 1/2/4/8-shot "
             "results. The autoencoder sees 200 normal training images per category, "
             "two orders of magnitude more data than a few-shot reference set, and it "
@@ -1023,7 +1185,7 @@ def main() -> None:
         )
     )
 
-    story.append(PageBreak())
+    story.append(Spacer(1, 6))
     story.append(Paragraph("6. Limitations and Conclusion", section))
     story.append(
         Paragraph(
@@ -1045,7 +1207,8 @@ def main() -> None:
         Paragraph(
             "The data preparation keeps the shared VisA archive read-only and creates "
             "a symlinked official layout. The environment uses Python 3.10, PyTorch "
-            "2.7.1 (CUDA 12.6), torchvision 0.22.1, and CPU FAISS 1.16. The official "
+            "2.6.0 (CUDA 12.4), torchvision 0.21.0, and FAISS 1.14.1 with both CPU "
+            "and GPU backends for exact L2 search. The official "
             "AnomalyDINO commit is dd35b0f1f6ff6146d196fe4efd3457a58ebcb1e0. The "
             "project pins dependencies and stores the exact data-preparation patch, "
             "run commands, reference filenames, calibration images, per-image scores, "
@@ -1077,6 +1240,7 @@ def main() -> None:
         )
     )
 
+    story.append(NextPageTemplate("onecol"))
     story.append(PageBreak())
     story.append(Paragraph("References", section))
     refs = [
